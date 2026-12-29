@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>清掃・点検の写真台帳を無料で作成｜作業前後を並べてExcelに出力｜前後帳</title>
+<meta name="description" content="清掃や補修の作業前後を3箇所6枚まで並べて、写真入りExcelを作成。撮影リストと照合して不足を表示できます。登録不要、写真はブラウザ内で処理。">
+<link rel="canonical" href="https://gomamonaka.github.io/webautolab-portfolio/photo-ledger/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Yu Gothic UI","Meiryo",sans-serif;background:#f3f6f5;color:#162f2f;line-height:1.55;--deep:#103e3b;--ink:#0b695e;--faint:#d1dedb}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid #c1d1ce;background:white;padding:9px 15px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:.94rem;font-weight:650;gap:7px;line-height:1.4;transition:background .15s}button:hover{background:#e4efeb}button:disabled{opacity:.55;cursor:wait}.main{background:#00685c;color:white;border-color:#00685c}.main:hover{background:#00483f}button svg{width:19px;height:19px}button:focus-visible,input:focus,textarea:focus{outline:3px solid #4ebea1;outline-offset:2px}.wrap{width:min(1160px,94%);margin:auto}header{background:var(--deep);color:white}header .wrap,.bar,.tools,.flex,.slotbar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;gap:10px;align-items:center;font-size:1.36rem;letter-spacing:.085em;font-weight:750}header .wrap{min-height:62px}.small,.quiet{font-size:.88rem;color:#466362}header .small{color:#d9f4ed;display:flex;align-items:center;gap:6px}.bar{margin:29px 0 20px}h1{font-size:clamp(1.61rem,3.1vw,2rem);line-height:1.24;margin:0 0 5px;letter-spacing:.02em}p{margin:0}.line{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.panel{background:white;border:1px solid var(--faint);border-radius:11px;box-shadow:0 2px 3px #143d3704;overflow:hidden}.meta{display:grid;grid-template-columns:1.65fr 1fr 1fr;gap:18px;padding:16px 20px}label{display:block;font-size:.87rem;color:#355451;font-weight:650}input,textarea{display:block;padding:8px 10px;border:1px solid #bccfcb;border-radius:5px;min-width:0;width:100%;background:#fff;font-size:1rem;font-weight:450;line-height:1.45;color:#102e2b}label input{margin-top:5px}.hint{padding:11px 20px;background:#e7f3ed;color:#114e41;font-size:.94rem;display:flex;justify-content:space-between;align-items:center;gap:12px}.hint strong{margin-right:9px}.hint button{flex:none;padding:7px 13px;background:#fff9;border-color:#97bcad;color:#0c5a4a}.tools{margin:22px 0 11px}.tools strong{font-size:1.1rem}.flag{padding:4px 10px;border-radius:5px;font-size:.86rem;font-weight:600;color:#875117;background:#ffefd4}.ok{background:#e2f4ea;color:#09624a}.tools .quiet{margin-left:6px}.head,.item{display:grid;grid-template-columns:1.05fr 1.48fr 1.48fr 1.22fr;column-gap:18px;padding:0 20px}.head{padding-top:10px;padding-bottom:10px;background:#e3ecea;color:#264a46;font-size:.91rem;font-weight:650}.item{padding-top:18px;padding-bottom:18px;align-items:start;border-top:1px solid var(--faint)}.no{font-family:Consolas,monospace;font-size:.88rem;color:var(--ink);font-weight:700;letter-spacing:.06em}.position{display:flex;gap:8px;align-items:center;margin-bottom:12px}.status{font-size:.81rem}.controls{display:flex;gap:3px;margin-top:14px;flex-wrap:wrap}.controls button,.sm{padding:5px 8px;font-size:.87rem;background:white;color:#365854;border:1px solid transparent;font-weight:550}.controls button:hover,.sm:hover{background:#e5eeeb}.controls button{border-color:#d7e2df}.ctrl{display:flex;gap:10px;justify-content:space-between;align-items:center}.slot{width:100%;aspect-ratio:1.7;display:flex;align-items:center;justify-content:center;background:#eef3f2;border:0;padding:0;overflow:hidden;border-radius:6px}.slot.empty{flex-direction:column;border:1.5px dashed #c88e42;color:#8e591e;background:#fffbf2;font-size:.94rem;gap:6px}.slot.empty svg{width:27px;height:27px}.slot img{width:100%;height:100%;object-fit:contain;display:block}.slot.over,.slot:hover{box-shadow:0 0 0 3px #419581}.slotbar{margin-top:5px;font-size:.8rem;color:#516865;gap:4px;flex-wrap:nowrap;min-height:26px}.filename{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.slotbar button{padding:2px 5px;white-space:nowrap}.stack{min-width:0}.memo textarea{resize:vertical;min-height:105px;font-size:.94rem}.memo button{color:#7f453d}.right{display:flex;justify-content:flex-end;margin-top:6px}.mobile,.display{display:none}.add{width:100%;border:0;border-top:1px solid var(--faint);padding:15px;border-radius:0;color:var(--ink)}footer{padding:19px 0 36px}details{margin:16px 0 0;font-size:.94rem}summary{cursor:pointer;font-weight:600;color:#31504d}details p{max-width:820px;margin:7px 0 12px}#msg{font-weight:600;color:#843f15;margin-top:9px;white-space:pre-line;overflow-wrap:anywhere}#msg:empty{display:none}#undo{border-color:#91ad9f;margin-top:6px}#undo[hidden],[hidden]{display:none!important}dialog{border:0;border-radius:12px;max-width:min(94vw,1000px);padding:18px;box-shadow:0 5px 60px #0002}dialog::backdrop{background:#071c20b5}dialog img{max-height:73vh;max-width:100%;display:block;margin:12px auto 0}.loading{pointer-events:none;opacity:.72}.hard{font-size:.875rem;font-weight:600;color:#37605b}.printOnly{display:none}
+@media(max-width:850px){.head,.item{grid-template-columns:1fr 1fr;gap:12px}.meta{grid-template-columns:1fr 1fr}.meta label:first-child,.location,.memo{grid-column:1/-1}.location{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.location input{flex:1;min-width:120px}.position,.controls{margin:0}.head{display:none}.mobile{display:block;font-size:.88rem;font-weight:bold;margin-bottom:5px}.memo textarea{min-height:62px}.item,.meta{padding:14px}.slot{aspect-ratio:1.35}.bar{margin-top:22px}.hint{padding:10px 14px}.hint span{font-size:.88rem}.tools{margin-top:17px}.slotbar{display:block}.filename{display:block}.tools .quiet{margin:0}.controls{width:100%}header .small{font-size:.8rem}.bar .line{width:100%}.bar button{flex:1}.small{font-size:.86rem}.tools button{font-size:.87rem}.wrap{width:94%}.slotbar button{padding-left:0}.memo{display:grid;grid-template-columns:1fr auto}.memo span{grid-column:1/-1}}
+@media(max-width:480px){.meta{gap:12px}.hint{align-items:start;flex-direction:column;gap:7px}.hint strong{display:block}.brand{font-size:1.17rem}.brand svg{width:28px}.line{gap:6px}.tools{gap:8px}.tools .quiet{font-size:.8rem}.position .flag{padding:3px 6px}.head,.item{gap:9px}.slot.empty{font-size:.85rem}.meta label{min-width:0}.meta input{padding:8px 6px}.memo textarea{font-size:1rem}}
+@page{size:A4 landscape;margin:12mm}@media print{body{background:#fff;color:#111}header,main,dialog,footer{display:none!important}.printOnly{display:block}.sheet{break-after:page;padding-top:1mm}.sheet:last-child{break-after:auto}.sheet h2{margin:0;font-size:18pt}.sheet .flex{margin-bottom:3mm}.sheet table{width:100%;table-layout:fixed;border-collapse:collapse}.sheet tr{break-inside:avoid}.sheet th,.sheet td{border:1px solid #869895;padding:1.5mm;font-size:10pt;overflow-wrap:anywhere;white-space:pre-wrap}.sheet td{height:45mm;text-align:center}.sheet td img{display:block;width:100%;height:42mm;object-fit:contain}.sheet th:first-child{width:16%}.sheet th:last-child{width:23%}.sheet td:last-child{text-align:left}.sheet .line{font-size:10pt;margin-bottom:3mm;max-width:100%;overflow-wrap:anywhere}.sheet .flex span{font-size:10pt}}
+[hidden]{display:none!important}
+#planner{margin:12px 0 6px}#planner summary{font-weight:bold;color:var(--ink);cursor:pointer}
+#plan{width:100%;max-width:36rem;display:block;margin:10px 0;padding:10px;border:1px solid #acbfbb;border-radius:6px}
+#planNotice{color:#923b1a;margin:5px 0}#msg{max-height:9em;overflow:auto;overflow-wrap:anywhere}
+.usage{background:#fff;border:1px solid var(--faint);border-radius:10px;padding:16px 22px;margin:20px 0}.usage p{margin:6px 0 10px}.usage h2{font-size:1.12rem;margin:0 0 10px}.usage a,.versionLink{color:var(--ink);font-weight:600;text-underline-offset:3px;line-height:1.9}.usage nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+</style></head><body>
+<header><div class="wrap"><div class="brand"><svg width="33" height="33" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1.5" y="5" width="13" height="22" rx="3" fill="#7ce1b4"/><rect x="17.5" y="5" width="13" height="22" rx="3" fill="#fff"/><path d="M3 22l5-6 4 4M19 18l3 3 6-8" stroke="#104239" stroke-width="2.3" stroke-linejoin="round"/></svg>前後帳</div><span class="small">無料版　3箇所・6枚まで　｜　写真は端末内で処理</span></div></header>
+<main class="wrap" id="app">
+<div class="bar"><div><h1>清掃・点検の作業写真台帳</h1><p class="quiet">作業前と作業後を並べて、不足を確認。<a href="#usage" class="versionLink">使い方と配布版</a></p></div><div class="line"><button id="print">印刷・PDF</button><button class="main" id="export">Excelに保存</button></div></div>
+<section class="panel"><div class="hint" id="hint"><span><strong>サンプルを表示中</strong>排水口の「見本を補う」を押すと、写真がすべて揃います。</span><button id="start">自分の写真で始める</button></div>
+<div class="meta"><label>現場名<input id="site" placeholder="現場名を入力" maxlength="42"></label><label>作業日<input id="date" type="date"></label><label>記録者<input id="author" maxlength="20" placeholder="担当者名"></label></div></section>
+<details id="planner"><summary>撮影リストから始める（箇所名を貼り付け）</summary>
+<p>作業前後の両方を撮り忘れた場所も確認できます。Excelの1列をコピーするか、1行に1箇所ずつ入力してください。各24文字以内、同じ名前は1回まで。現場名と写真はリストを作ってから入力します。</p>
+<label>作業箇所<textarea id="plan" rows="4" maxlength="2000" placeholder="正面玄関&#10;共用廊下&#10;排水口"></textarea></label>
+<button id="applyPlan">この一覧で新しい台帳を作る</button><div id="planNotice" role="status"></div></details>
+<div class="tools"><div class="line"><strong id="total"></strong><span class="flag" id="lack"></span><span class="quiet" id="photos"></span></div><div class="line"><button id="onlyMissing" aria-pressed="false">不足だけ表示</button><button id="bulk">写真をまとめて追加</button></div></div>
+<div id="msg" role="status" aria-live="polite"></div><button id="undo" hidden>直前の操作を戻す</button>
+<input id="pick" type="file" hidden accept="image/png,image/jpeg,image/webp"><input id="many" type="file" multiple hidden accept="image/png,image/jpeg,image/webp">
+<div class="panel"><div class="head"><span>作業箇所</span><span>作業前</span><span>作業後</span><span>作業メモ</span></div><div id="items"></div><button class="add" id="plus">＋　作業箇所を追加</button></div>
+<details open><summary>写真をまとめて入れるには</summary><p>「玄関_前.jpg」「玄関_後.jpg」のように、同じ箇所名の末尾に「_前」「_後」を付けて一緒に選択します。「-before」「-after」も使えます。重複は別行に残し、判別できない写真は仮に左へ置きます。前後の入替と個別の差し替えもできます。</p></details>
+<details><summary>保存形式と取り扱い</summary><p>JPEG・PNG・WebP、1枚15MB以下、最大3箇所。画像は長辺1280px以下のJPEGに変換します。元写真は変更しません。出力は標準レイアウトのExcel台帳です。PDFはブラウザーの印刷画面でA4横、倍率100%、ヘッダーとフッターなしを推奨します。印刷前に改ページをご確認ください。</p><p>入力は自動保存されません。ページを閉じる前に書き出してください。画像を解析して前後を推測する機能はありません。配布する台帳に写り込みや記入漏れがないかご確認ください。</p></details>
+<section class="usage" id="usage">
+<h2>撮り忘れを見つけるには</h2>
+<p>玄関・廊下・排水口の3箇所があるとき、写真だけでは、前も後も撮らなかった場所がわかりません。「撮影リストから始める」に箇所名を1行ずつ貼り付けてから、写真を追加します。</p>
+<p>例えば「玄関_前.jpg」「玄関_後.jpg」「廊下_前.jpg」の3枚なら、廊下の作業後と排水口の前後が空欄になります。「不足だけ表示」で残った2箇所を確認できます。</p>
+<h2>手元のPCで使うとき</h2>
+<p>この公開デモは3箇所・6枚まで。ページの読み込み後は写真をブラウザ内で処理します。実務では社内のルールをご確認ください。機密の写真には、端末に保存してネット接続なしで使える配布版をご利用ください。Excel出力の後でページを閉じると入力は消えます。</p>
+<p>見本は架空の施設のイラストです。制作と検証に生成AIを利用しました。写真の照合にはファイル名を使います。</p>
+<nav><a href="https://webautolab.booth.pm/items/9557530" target="_blank" rel="noreferrer">見本Excelと配布版の仕様（BOOTH）</a><a href="https://www.lancers.jp/menu/detail/1366556" target="_blank" rel="noreferrer">個別の帳票への対応範囲（ランサーズ）</a><a href="../">他の制作例</a></nav>
+</section>
+<footer><span class="small">前後帳　無料版　1.1　｜　PC版Chrome向け</span><button id="reset" class="sm">サンプルに戻す</button></footer>
+</main><dialog id="viewer"><div class="flex"><strong id="caption"></strong><button id="close">閉じる</button></div><img alt="拡大表示" id="large"></dialog><div class="printOnly" id="paper"></div>
+<script>(() => {
+  "use strict";
+
+  // This ZIP writer is for the fixed OPC parts of the photo workbook only.
+  // No customer-supplied filenames are used as archive paths.
+  const part = /^(?:\[Content_Types\]\.xml|_rels\/\.rels|xl\/(?:workbook\.xml|styles\.xml|_rels\/workbook\.xml\.rels|worksheets\/(?:sheet1\.xml|_rels\/sheet1\.xml\.rels)|drawings\/(?:drawing1\.xml|_rels\/drawing1\.xml\.rels)|media\/image[1-9][0-9]?\.jpg))$/;
+  const crcTable = new Uint32Array(256);
+  for (let i = 0; i < 256; ++i) {
+    let v = i;
+    for (let j = 0; j < 8; ++j) v = (v >>> 1) ^ ((v & 1) ? 0xedb88320 : 0);
+    crcTable[i] = v;
+  }
+  function crc32(data) {
+    let v = 0xffffffff;
+    for (let i = 0; i < data.length; ++i) v = (v >>> 8) ^ crcTable[(v ^ data[i]) & 255];
+    return (v ^ 0xffffffff) >>> 0;
+  }
+
+  function zip(files) {
+    const encoder = new TextEncoder();
+    const seen = new Set();
+    const records = [];
+    const directory = [];
+    let offset = 0;
+    let dirSize = 0;
+    const now = new Date();
+    const date = ((Math.min(2107, Math.max(1980, now.getFullYear())) - 1980) << 9)
+      | ((now.getMonth() + 1) << 5) | now.getDate();
+    const time = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+    for (const { name, data } of files) {
+      if (typeof name !== "string" || !part.test(name) || seen.has(name)) {
+        throw new Error("Excelの内部ファイル名が不正です。");
+      }
+      seen.add(name);
+      if (!(data instanceof Uint8Array)) throw new TypeError("ファイルの形式が正しくありません。");
+      const label = encoder.encode(name);
+      const size = data.byteLength;
+      dirSize += 46 + label.length;
+      if (offset + 30 + label.length + size + dirSize + 22 >= 0xffffffff) {
+        throw new Error("Excelの容量が大きすぎます。写真枚数を減らしてください。");
+      }
+      // STORE keeps JPEGs unchanged. All unspecified fields are zero.
+      const local = new DataView(new ArrayBuffer(30));
+      local.setUint32(0, 0x04034b50, true);
+      local.setUint16(4, 20, true);
+      local.setUint16(6, 0x0800, true);
+      local.setUint16(10, time, true);
+      local.setUint16(12, date, true);
+      local.setUint32(14, crc32(data), true);
+      local.setUint32(18, size, true);
+      local.setUint32(22, size, true);
+      local.setUint16(26, label.length, true);
+      records.push(local.buffer, label, data);
+
+      const central = new DataView(new ArrayBuffer(46));
+      central.setUint32(0, 0x02014b50, true);
+      central.setUint16(4, 20, true);
+      new Uint8Array(central.buffer).set(new Uint8Array(local.buffer, 4), 6);
+      central.setUint32(42, offset, true);
+      directory.push(central.buffer, label);
+      offset += local.byteLength + label.length + size;
+    }
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(8, files.length, true);
+    end.setUint16(10, files.length, true);
+    end.setUint32(12, dirSize, true);
+    end.setUint32(16, offset, true);
+    return new Blob(records.concat(directory, end.buffer), { type: "application/zip" });
+  }
+
+  globalThis.Parcel = { zip };
+})();
+
+;
+(() => {
+  "use strict";
+  const mime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+  const main = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+  const rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+  const pkg = "http://schemas.openxmlformats.org/package/2006";
+  const art = "http://schemas.openxmlformats.org/drawingml/2006";
+  const photoWidth = 45; // Excel width units, 7px at Calibri 11
+  const rowHeight = 138; // points
+  const encoder = new TextEncoder();
+  const relationships = links => `<Relationships xmlns="${pkg}/relationships">${links.map(([type, target], i) =>
+    `<Relationship Id="rId${i + 1}" Type="${rel}/${type}" Target="${target}"/>`).join("")}</Relationships>`;
+
+  // Always store user input as text, never as a formula, link, path or XML name.
+  function cell(address, value, style) {
+    const text = String(value ?? "").replace(/\r\n?/g, "\n")
+      .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff\p{Cs}]/gu, "");
+    if (text.length > 32767) throw new Error(address + " の文字数がExcelの上限を超えています。");
+    const safe = text.replace(/_(?=x[0-9a-f]{4}_)/gi, "_x005F_")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return `<c r="${address}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${safe}</t></is></c>`;
+  }
+  const row = (n, height, cells) => `<row r="${n}" ht="${height}" customHeight="1">${cells}</row>`;
+  const font = (size, color, bold = false, family = "Yu Gothic") =>
+    `<font>${bold ? "<b/>" : ""}<sz val="${size}"/><color rgb="FF${color}"/><name val="${family}"/></font>`;
+  const fill = color => `<fill><patternFill patternType="solid"><fgColor rgb="FF${color}"/><bgColor indexed="64"/></patternFill></fill>`;
+  const format = (fontId, fillId, align) => `<xf numFmtId="0" fontId="${fontId}" fillId="${fillId}" borderId="1" xfId="0"
+    applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="${align}" vertical="center"
+    wrapText="1"${align === "left" ? ' indent="1"' : ""}/></xf>`;
+  const normal = '<xf numFmtId="0" fontId="0" fillId="0" borderId="0"';
+  const styles = `<styleSheet xmlns="${main}">
+    <fonts count="6">${font(11, "1C342E", false, "Calibri")}${font(16, "FFFFFF", true)}
+      ${font(10, "1B3E34", true)}${font(11, "FFFFFF", true)}${font(10, "647871")}${font(10, "1C342E")}</fonts>
+    <fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>
+      ${fill("123E35")}${fill("EAF3EF")}${fill("F5F9F7")}</fills>
+    <borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>
+      <border>${["left", "right", "top", "bottom"].map(side =>
+        `<${side} style="thin"><color rgb="FFBCCFC7"/></${side}>`).join("")}<diagonal/></border></borders>
+    <cellStyleXfs count="1">${normal}/></cellStyleXfs>
+    <cellXfs count="7">${normal} xfId="0"/>${format(1, 2, "center")}${format(2, 3, "left")}
+      ${format(3, 2, "center")}${format(2, 4, "center")}${format(4, 0, "center")}${format(5, 0, "left")}</cellXfs>
+    <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+  </styleSheet>`;
+
+  // DrawingML coordinates are in EMUs (914400 per inch, 9525 per CSS pixel).
+  function anchor(id, col, r, width, height) {
+    const w = photoWidth * 7, h = rowHeight * 96 / 72;
+    const scale = Math.min((w - 24) / width, (h - 16) / height);
+    const cx = Math.max(1, Math.round(width * scale * 9525));
+    const cy = Math.max(1, Math.round(height * scale * 9525));
+    const dx = Math.round((w * 9525 - cx) / 2);
+    const dy = Math.round((h * 9525 - cy) / 2);
+    return `<xdr:oneCellAnchor>
+      <xdr:from><xdr:col>${col}</xdr:col><xdr:colOff>${dx}</xdr:colOff>
+        <xdr:row>${r - 1}</xdr:row><xdr:rowOff>${dy}</xdr:rowOff></xdr:from>
+      <xdr:ext cx="${cx}" cy="${cy}"/>
+      <xdr:pic><xdr:nvPicPr><xdr:cNvPr id="${id}" name="${col === 1 ? "作業前" : "作業後"}写真 ${r - 3}"/>
+        <xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>
+        <xdr:blipFill><a:blip r:embed="rId${id}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>
+        <xdr:spPr><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr>
+      </xdr:pic><xdr:clientData fPrintsWithSheet="1"/>
+    </xdr:oneCellAnchor>`;
+  }
+
+  globalThis.makeBook = function ({ site, date, author, rows }) {
+    if (!Array.isArray(rows) || rows.length > 40) throw new Error("写真台帳は40行以内にしてください。");
+    const files = [];
+    const add = (name, xml) => files.push({ name, data: encoder.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + xml) });
+    const links = [], pictures = [];
+    function photo(image, col, r) {
+      const address = (col === 1 ? "B" : "C") + r;
+      if (!image) return cell(address, "未登録", 5);
+      const { bytes, width, height } = image;
+      if (!(bytes instanceof Uint8Array) || bytes.length < 4 || bytes[0] !== 255 || bytes[1] !== 216 ||
+          bytes[bytes.length - 2] !== 255 || bytes[bytes.length - 1] !== 217 ||
+          ![width, height].every(x => Number.isSafeInteger(x) && x > 0)) {
+        throw new Error(address + " の写真をJPEGとして読み込めません。");
+      }
+      const id = links.length + 1;
+      const path = "media/image" + id + ".jpg";
+      files.push({ name: "xl/" + path, data: bytes });
+      links.push(["image", "../" + path]);
+      pictures.push(anchor(id, col, r, width, height));
+      return `<c r="${address}" s="5"/>`;
+    }
+
+    const data = [
+      row(1, 31, cell("A1", "作業前後 写真台帳", 1)),
+      row(2, 36, cell("A2", "現場名　" + (site || "未登録"), 2)
+        + cell("C2", "日付　" + (date || "未登録"), 2) + cell("D2", "記録者　" + (author || "未登録"), 2)),
+      row(3, 26, cell("A3", "箇所", 3) + cell("B3", "作業前写真", 3) + cell("C3", "作業後写真", 3) + cell("D3", "メモ", 3))
+    ];
+    for (const [i, item] of rows.entries()) {
+      const r = i + 4;
+      data.push(row(r, rowHeight, cell("A" + r, item.label, 4) + photo(item.before, 1, r)
+        + photo(item.after, 2, r) + cell("D" + r, item.note, 6)));
+    }
+    const last = data.length;
+    const hasPictures = pictures.length > 0;
+    add("[Content_Types].xml", `<Types xmlns="${pkg}/content-types">
+      <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+      <Default Extension="xml" ContentType="application/xml"/>
+      <Default Extension="jpg" ContentType="image/jpeg"/>
+      <Override PartName="/xl/workbook.xml" ContentType="${mime}.main+xml"/>
+      <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+      <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+      ${hasPictures ? '<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>' : ""}
+    </Types>`);
+    add("_rels/.rels", relationships([["officeDocument", "xl/workbook.xml"]]));
+    add("xl/workbook.xml", `<workbook xmlns="${main}" xmlns:r="${rel}">
+      <bookViews><workbookView activeTab="0"/></bookViews>
+      <sheets><sheet name="写真台帳" sheetId="1" r:id="rId1"/></sheets>
+      <definedNames>
+        <definedName name="_xlnm.Print_Titles" localSheetId="0">'写真台帳'!$1:$3</definedName>
+        <definedName name="_xlnm.Print_Area" localSheetId="0">'写真台帳'!$A$1:$D$${last}</definedName>
+      </definedNames>
+    </workbook>`);
+    add("xl/_rels/workbook.xml.rels", relationships([["worksheet", "worksheets/sheet1.xml"], ["styles", "styles.xml"]]));
+    add("xl/styles.xml", styles);
+    add("xl/worksheets/sheet1.xml", `<worksheet xmlns="${main}" xmlns:r="${rel}">
+      <sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>
+      <dimension ref="A1:D${last}"/>
+      <sheetViews><sheetView workbookViewId="0" showGridLines="0">
+        <pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/>
+        <selection pane="bottomLeft" activeCell="A4" sqref="A4"/>
+      </sheetView></sheetViews>
+      <sheetFormatPr defaultRowHeight="16"/>
+      <cols><col min="1" max="1" width="21" customWidth="1"/>
+        <col min="2" max="3" width="${photoWidth}" customWidth="1"/>
+        <col min="4" max="4" width="32" customWidth="1"/></cols>
+      <sheetData>${data.join("")}</sheetData>
+      <mergeCells count="2"><mergeCell ref="A1:D1"/><mergeCell ref="A2:B2"/></mergeCells>
+      <printOptions horizontalCentered="1"/>
+      <pageMargins left="0.32" right="0.32" top="0.35" bottom="0.42" header="0.15" footer="0.2"/>
+      <pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>
+      <headerFooter><oddFooter>&amp;C&amp;P / &amp;N</oddFooter></headerFooter>
+      ${hasPictures ? '<drawing r:id="rId1"/>' : ""}
+    </worksheet>`);
+    if (hasPictures) {
+      add("xl/worksheets/_rels/sheet1.xml.rels", relationships([["drawing", "../drawings/drawing1.xml"]]));
+      add("xl/drawings/drawing1.xml", `<xdr:wsDr xmlns:xdr="${art}/spreadsheetDrawing" xmlns:a="${art}/main" xmlns:r="${rel}">${pictures.join("")}</xdr:wsDr>`);
+      add("xl/drawings/_rels/drawing1.xml.rels", relationships(links));
+    }
+    const archive = globalThis.Parcel.zip(files);
+    return archive.slice(0, archive.size, mime);
+  };
+})();
+
+;
+// Synthetic inspection samples. Both views share the same geometry and daylight.
+(() => {
+  'use strict';
+  const tau = Math.PI * 2;
+  const greens = ['#224f44', '#376e58', '#518a61', '#839f54', '#a4b966', '#62966c'];
+  const autumn = ['#a54a21', '#db8126', '#f6b825', '#9a6624', '#d86420', '#e6a536', '#c08930'];
+  globalThis.scene = function scene(kind, after) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 640;
+    canvas.height = 400;
+    const c = canvas.getContext('2d');
+    c.lineJoin = 'round';
+    c.lineCap = 'round';
+
+    // Independent, reproducible texture for each scene.
+    let seed = 72363 + kind;
+    function unit() {
+      seed = (1664525 * seed + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+    const between = (a, b) => a + (b - a) * unit();
+    const choose = colors => colors[Math.floor(unit() * colors.length)];
+    function grad(x, y, X, Y, ...colors) {
+      const g = c.createLinearGradient(x, y, X, Y);
+      colors.forEach((color, i) => g.addColorStop(i / (colors.length - 1), color));
+      return g;
+    }
+    const horiz = (a, b, ...colors) => grad(a, 0, b, 0, ...colors);
+    const vert = (a, b, ...colors) => grad(0, a, 0, b, ...colors);
+    function box(color, x, y, w, h) {
+      c.fillStyle = color;
+      c.fillRect(x, y, w, h);
+    }
+    function path(points) {
+      if (typeof points === 'string') return new Path2D(points);
+      const p = new Path2D();
+      p.moveTo(...points[0]);
+      for (let i = 1; i < points.length; i++) p.lineTo(...points[i]);
+      return p;
+    }
+    function fill(color, ...points) {
+      c.fillStyle = color;
+      c.fill(path(points.length === 1 ? points[0] : points));
+    }
+    function line(color, width, ...points) {
+      c.strokeStyle = color;
+      c.lineWidth = width;
+      c.stroke(path(points.length === 1 ? points[0] : points));
+    }
+    function oval(color, x, y, rx, ry, angle = 0) {
+      c.fillStyle = color;
+      c.beginPath();
+      c.ellipse(x, y, rx, ry, angle, 0, tau);
+      c.fill();
+    }
+    function clip(points, paint) {
+      c.save();
+      c.clip(path(points));
+      paint();
+      c.restore();
+    }
+    function local(x, y, rotation, scale, paint) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(rotation);
+      c.scale(scale, scale);
+      paint();
+      c.restore();
+    }
+    function leaf(x, y, angle, size, color, fallen = false) {
+      local(x, y, angle, size / 20, () => {
+        if (fallen) {
+          oval('#3a1a0a40', 1, 2.5, 10, 3.5);
+          line('#774326', 1, [-13, 1], [3, 0]);
+        }
+        fill(color, 'M-10 1 Q-5 -10 11 -1 Q5 3 0 4 Q-6 5 -10 1Z');
+        fill('#152e2e29', 'M-10 1 Q-2 -2 11 -1 Q5 3 0 4 Q-6 5 -10 1Z');
+        line('#fffecd75', .7, 'M-9 1 Q-1 -2 8 -1');
+      });
+    }
+    function bush(x, y, w, h) {
+      for (let i = 0; i < 72; i++) {
+        const a = unit() * tau, r = Math.sqrt(unit());
+        const dx = Math.sin(a) * r, dy = Math.cos(a) * r;
+        const k = Math.min(5, Math.max(0, Math.floor(2 - dy * 1.8 + between(-1, 2))));
+        leaf(x + dx * w, y + dy * h, between(-1.3, 1.3), between(12, 29), greens[k]);
+      }
+    }
+    function sky(y) {
+      box(vert(0, y, '#79c6e3', '#d6eff3', '#fff6d7'), 0, 0, 640, 400);
+      for (let i = 0; i < 26; i++) {
+        const x = between(0, 640), top = y - between(6, 55);
+        box(choose(['#c6dada', '#bed1d3', '#aabfcd', '#dce3db']), x, top, 40, 110);
+        box('#faf9e6', x, top, 8, 110);
+        for (let j = 0; j < 3; j++) box('#f8f2da9c', x + 13, top + 6 + j * 11, 19, 5);
+      }
+      for (let i = 0; i < 12; i++) bush(i * 62, y + between(3, 35), 58, between(24, 64));
+    }
+    function tiles(y, vx, vy, step, rows) {
+      box(grad(182, y, 300, 400, '#a4afb1', '#d9d6c7', '#ece4cb'), 0, y, 640, 400 - y);
+      const at = (j, row) => [vx + j * step * (row - vy) / (400 - vy), row];
+      const all = [y, ...rows, 401];
+      for (let i = 1; i < all.length; i++) {
+        const a = all[i - 1], b = all[i];
+        for (let j = -17; j < 14; j++) {
+          fill(choose(['#eadabd21', '#fffbe427', '#5f72790f', '#b7a48718']),
+            at(j, a), at(j + 1, a), at(j + 1, b), at(j, b));
+        }
+        box('#fff9e885', 0, a + 1, 640, 1.5);
+        box('#6f787d8f', 0, a, 640, 1.15);
+      }
+      for (let j = -17; j < 14; j++) {
+        line('#fff7de97', 2.4, at(j + .011, y), at(j + .011, 402));
+        line('#69727599', 1.1, at(j, y), at(j, 402));
+      }
+    }
+    function entry() {
+      box(horiz(0, 640, '#c0c2b9', '#ebddc5', '#fffae7'), 0, 0, 640, 400);
+      for (let y = 11; y < 220; y += 52) {
+        box('#a7a393', 0, y, 640, 1);
+        box('#fff9de', 0, y + 1, 640, 1);
+      }
+      for (const x of [51, 136, 490, 567]) {
+        box('#998f7e', x, 0, 1, 220);
+        box('#fff4dc', x + 1, 0, 1, 220);
+      }
+      box('#858f8b', 0, 204, 640, 16);
+      box('#4d605f', 0, 217, 640, 6);
+      box('#5a3827', 530, 0, 110, 205);
+      for (let x = 531; x < 641; x += 12) {
+        box(horiz(x, x + 10, '#e2a265', '#af693c', '#875839'), x, 0, 9.7, 205);
+        box('#ffdc91', x, 0, 1, 205);
+      }
+      fill('#293f5059', [0, 0], [560, 0], [530, 73], [330, 81], [36, 216], [0, 216]);
+      box('#1f3035', 145, 0, 339, 218);
+      box('#455f60', 155, 0, 316, 214);
+      clip([[160, 0], [466, 0], [466, 207], [160, 207]], () => {
+        sky(114);
+        box('#427066', 151, 150, 326, 80);
+        box(vert(0, 217, '#274c62bb', '#214a55ac', '#0e282fe8'), 148, 0, 333, 230);
+        for (const x of [190, 293, 417]) {
+          box('#162b3087', x, 0, 5, 190);
+          box('#fdf6c9', x + 11, 31, 32, 3);
+        }
+        for (const x of [234, 356, 435]) {
+          fill('#f0fff33b', [x, 0], [x + 39, 0], [x - 65, 207], [x - 104, 207]);
+          fill('#f0fff327', [x + 49, 0], [x + 57, 0], [x - 47, 207], [x - 55, 207]);
+        }
+        box('#fffbcc56', 158, 142, 325, 2);
+        box('#fffbcc56', 158, 148, 325, 1);
+      });
+      for (const x of [158, 209, 306, 315, 412, 463]) {
+        box(horiz(x, x + 8, '#879c99', '#2d4146', '#1d2c33'), x, 0, 8, 214);
+      }
+      for (const y of [13, 201]) {
+        box('#263e45', 157, y, 312, 10);
+        box('#748e90', 157, y + 1, 310, 1.2);
+      }
+      for (const x of [289, 335]) {
+        for (const y of [86, 152]) {
+          box('#0e2228', x - 4, y, 15, 7);
+          box('#f0dfb4', x - 3, y, 12, 3);
+        }
+        box('#142d34', x + 3, 83, 6, 81);
+        box(horiz(x, x + 6, '#9c825a', '#fff0ca', '#ae8852'), x, 79, 7, 83);
+      }
+      box('#c5c9c1', 147, 214, 337, 6);
+      box('#505955', 145, 220, 340, 4);
+      box('#253d42', 495, 78, 22, 44);
+      box('#729497', 498, 81, 16, 13);
+      for (let i = 0; i < 9; i++) oval('#fea', 501 + 5 * (i % 3), 101 + 6 * Math.floor(i / 3), 1.25, 1.25);
+      box('#44332575', 574, 45, 31, 69);
+      box('#273439', 570, 37, 29, 65);
+      box(vert(42, 97, '#f8b75b', '#fff5c2', '#ffc465'), 574, 42, 21, 55);
+      box('#374544', 584, 42, 2, 55);
+      tiles(223, 317, 86, 102, [239, 260, 288, 328, 381]);
+      fill('#28425246', [0, 223], [640, 223], [640, 232], [304, 252], [0, 330]);
+      fill('#26364057', [182, 231], [452, 231], [484, 277], [148, 277]);
+      fill('#364d50', [181, 228], [451, 228], [480, 273], [149, 273]);
+      for (let i = 0; i < 70; i++) {
+        line('#809190', 1, [187 + 3.72 * i, 231], [158 + 4.5 * i, 269]);
+      }
+      // Porcelain planter, crown and a cast shadow.
+      oval('#30444d48', 62, 275, 101, 16, -.1);
+      oval('#263c42a6', 90, 271, 34, 9);
+      fill(horiz(47, 130, '#798d8f', '#cad1c9', '#fffbe8', '#eaebd9'),
+        'M48 181 L59 267 Q87 282 119 267 L130 181Z');
+      oval('#edebdc', 89, 181, 41, 10);
+      oval('#4c3926', 89, 182, 36, 7);
+      line('#604834', 6, 'M89 182 Q90 133 70 85 M86 148 Q111 127 128 81');
+      line('#89764b', 3, 'M93 182 Q88 138 110 80 M89 147 Q56 121 39 101');
+      bush(66, 80, 54, 55);
+      bush(109, 104, 41, 46);
+      bush(52, 126, 40, 29);
+    }
+    function corridor() {
+      // Parallel building surfaces converge on a common point beyond the last bay.
+      const pt = (u, v, z) => [430 + u * z, 98 + v * z];
+      const left = (z, v) => pt(-480, v, z);
+      const right = (z, v) => pt(248, v, z);
+      function plane(color, side, a, b, top, bottom) {
+        fill(color, side(a, top), side(b, top), side(b, bottom), side(a, bottom));
+      }
+      sky(129);
+      box('#7c999b', 352, 69, 129, 76);
+      box('#d6e2dc', 362, 72, 109, 69);
+      box('#506d72', 411, 93, 32, 48);
+      box('#99c6c5', 414, 96, 26, 36);
+      tiles(138.6, 430, 98, 119, [145, 153, 164, 180, 203, 238, 288, 363]);
+      // Sunlit side of the deck opens onto trees beyond the railing.
+      clip([[465, 139], [640, 139], [640, 344]], () => {
+        box('#b3cd95', 465, 139, 177, 210);
+        for (let i = 0; i < 6; i++) bush(501 + i * 35, 144 + i * 29, 49, 62);
+      });
+      const beam = (z, width, tint) => {
+        const a = right(z, 290), b = right(z + width, 290);
+        fill(tint, a, b, [b[0] - 680 * (z + width), b[1] + 167 * (z + width)],
+          [a[0] - 680 * z, a[1] + 167 * z]);
+      };
+      for (let z = .155; z < 1.13; z *= 1.085) beam(z, z * .009, '#354d5a40');
+      for (const z of [.17, .27, .43, .68, 1.07]) beam(z, z * .11, '#394e5c61');
+      fill('#31526538', left(.14, 290), left(1.2, 290), pt(-260, 290, 1.2), pt(-260, 290, .14));
+      plane(vert(0, 350, '#768890', '#c7cec7', '#e2dbc9'), left, .14, 1.18, -224, 290);
+      plane('#637779', left, .14, 1.18, 271, 290);
+      plane('#eef0d9', left, .14, 1.18, 266, 271);
+      // Open breezeway soffit.
+      fill(vert(0, 98, '#bbc2bf', '#f9e9cf'), left(.14, -220), left(1.4, -220), right(1.4, -220), right(.14, -220));
+      plane('#465c62', right, .14, 1.1, -220, -185);
+      plane('#f0e8ce', right, .14, 1.1, -220, -198);
+      for (const z of [.19, .30, .49, .78]) {
+        line('#758787', 3 * z, left(z, -217), right(z, -217));
+        oval('#59676a', 430 - 140 * z, 98 - 182 * z, 42 * z, 13 * z);
+        oval('#fffdd9', 430 - 140 * z, 98 - 179 * z, 37 * z, 10 * z);
+      }
+      for (const z of [.18, .29, .47, .76]) {
+        const near = z * 1.075, far = z * .763;
+        plane('#324850', left, near, far, -159, 289);
+        plane('#84999b', left, near * .966, far * 1.036, -146, 282);
+        plane(vert(0, 325, '#1b3941', '#326165', '#426667'), left, near * .969, far * 1.079, -135, 282);
+        plane('#244650', left, near * .969, far * 1.079, 269, 280);
+        plane('#44616b', left, z * 1.18, z * 1.11, -15, 54);
+        plane('#abc4c5', left, z * 1.167, z * 1.125, -6, 22);
+        const knob = left(z * .91, 84);
+        oval('#1a3f45', knob[0], knob[1], 8 * z, 16 * z);
+        line('#ead9aa', 5.5 * z, knob, [knob[0] + 23 * z, knob[1] - 2 * z]);
+        const lamp = left(z * 1.143, -110);
+        box('#364944', lamp[0] - z * 10, lamp[1], 21 * z, 66 * z);
+        box('#fff3ca', lamp[0] - z * 7, lamp[1] + 6 * z, 15 * z, 50 * z);
+        line('#778888', 2 * z, left(z * 1.24, -230), left(z * 1.24, 265));
+      }
+      plane('#5e737b', right, .14, 1.2, 225, 292);
+      plane('#dcdccd', right, .14, 1.2, 226, 271);
+      for (let z = .15; z < 1; z *= 1.085) {
+        line('#445860', z * 8, right(z, -28), right(z, 223));
+        line('#f8ebcc', z * 2, right(z * 1.012, -28), right(z * 1.012, 223));
+      }
+      plane('#435959', right, .14, 1.2, -42, -24);
+      plane('#f6fcdd', right, .14, 1.2, -44, -39);
+      for (const z of [.17, .27, .43, .68]) {
+        plane('#687f83', right, z, z * 1.11, -208, 290);
+        plane('#fbf4dc', right, z * 1.07, z * 1.13, -208, 290);
+        plane('#43575b', right, z, z * 1.07, 259, 290);
+      }
+    }
+    function drain() {
+      box(vert(0, 172, '#eee3cc', '#cbc6b0'), 0, 0, 640, 400);
+      for (let j = 0; j < 5; j++) {
+        const y = j * 31;
+        box('#978e79', 0, y, 640, 2);
+        box('#fcf6e7', 0, y + 2, 640, 3);
+        for (let x = j % 2 ? 91 : 9; x < 640; x += 166) {
+          box('#a4a08f', x, y + 3, 1, 28);
+          box('#f9f5dc', x + 1, y + 3, 2, 28);
+        }
+      }
+      box(vert(124, 167, '#777d7c', '#aab1a8'), 0, 124, 640, 46);
+      box('#fff5de', 0, 123, 640, 3);
+      box('#4d6468', 0, 163, 640, 5);
+      tiles(168, 315, -87, 142, [208, 266, 340]);
+      fill('#2a495733', [0, 0], [181, 0], [394, 168], [140, 323], [0, 380]);
+      fill('#2f48594d', [155, 0], [237, 0], [292, 167], [194, 228], [104, 226], [201, 163]);
+      // Bed of river stones and ornamental grasses.
+      fill('#5c6962', [500, 168], [640, 168], [640, 400], [624, 400]);
+      clip([[497, 168], [640, 168], [640, 400], [624, 400]], () => {
+        for (let i = 0; i < 290; i++) {
+          const x = between(498, 661), y = between(155, 402), r = between(4, 16);
+          oval('#324846', x, y + 3, r + 1, r * .67);
+          oval(choose(['#a7a894', '#907e6b', '#bcc2b6', '#c8bfac', '#747e75']), x, y, r, r * .65, -.22);
+          oval('#fff6d862', x + 1, y - r * .32, r * .54, r * .19, -.24);
+        }
+      });
+      line('#697e7c', 15, [492, 168], [605, 400]);
+      line('#f2ead2', 9, [494, 162], [611, 400]);
+      for (const [x, y] of [[560, 210], [616, 255], [635, 170]]) {
+        for (let i = 0; i < 21; i++) local(x, y, between(-1.2, 1), between(.5, 1.2), () => {
+          fill(choose(greens), 'M0 0 Q-14 -57 8 -110 Q-1 -72 5 -38Z');
+          line('#c3de8e7e', 1, 'M0 -12 Q-8 -57 6 -100');
+        });
+      }
+      // Galvanized downpipe, clamp and elbow with the dark outlet visible.
+      box(horiz(236, 311, '#526567', '#a6b7b5', '#e6e8d9', '#f5f0dc', '#93a39d'), 236, 0, 75, 138);
+      box('#30464457', 226, 44, 100, 22);
+      box(vert(37, 53, '#eef3ec', '#7c8984', '#4c6664'), 221, 38, 106, 16);
+      for (const x of [228, 320]) {
+        oval('#243936', x, 46, 4, 4);
+        line('#dddabf', 1.3, [x - 2, 46], [x + 2, 46]);
+      }
+      box(horiz(232, 315, '#465f5d', '#c3d0ca', '#f4f1dc', '#6e8787'), 232, 110, 83, 17);
+      fill(grad(238, 139, 313, 120, '#384f50', '#91a19a', '#e7e9dc', '#ebe7d7', '#91a4a0'),
+        'M236 127 L311 127 Q311 149 327 174 L254 190 Q236 158 236 127Z');
+      oval('#526565', 291, 181, 39, 18, -.16);
+      oval('#c1cdc0', 293, 184, 39, 18, -.16);
+      oval(vert(164, 205, '#0f2223', '#304443', '#738b87'), 293, 184, 33, 12, -.16);
+      // Drain cover set in a bevelled concrete frame.
+      fill('#fff8e3', [145, 219], [406, 219], [465, 351], [75, 351]);
+      fill('#647071', [145, 215], [406, 215], [465, 347], [75, 347]);
+      fill('#98a6a1', [150, 220], [400, 220], [453, 341], [87, 341]);
+      fill('#253d40', [158, 228], [395, 228], [437, 333], [105, 333]);
+      for (let j = 0; j <= 14; j++) {
+        const a = 158 + 16.92 * j, b = 105 + 23.71 * j;
+        fill('#536567', [a - 4, 226], [a + 5, 226], [b + 8, 334], [b - 6, 334]);
+        fill('#a2b2ac', [a - 4, 226], [a + 3, 226], [b + 4, 333], [b - 6, 333]);
+        line('#dbdfce', 1.7, [a + 3, 226], [b + 4, 333]);
+      }
+      for (const y of [225, 256, 291, 332]) {
+        const x = 156 - (y - 225) * .5, w = 243 + (y - 225) * .9;
+        box('#576b6b', x, y, w, 5);
+        box('#c5ccc0', x, y - 1, w, 3);
+      }
+    }
+    function litter(x, y, scale) {
+      local(x, y, -.24, scale, () => {
+        oval('#3c261d59', 2, 11, 29, 7);
+        fill(vert(-13, 14, '#fffdf2', '#e4d9c3', '#9a8d79'), [-21, -10], [21, -14], [21, 14], [-21, 10]);
+        box('#b7502f', -8, -11, 12, 22);
+        oval('#f6f2e5', 21, 0, 7, 15);
+        oval('#644231', 21, 0, 5, 12);
+        oval('#2c2c28', 20, 1, 4, 9);
+      });
+    }
+    function dirt() {
+      for (let j = 0; j < 5; j++) {
+        const x = kind === 2 ? between(162, 380) : between(167, 451);
+        const y = kind === 2 ? between(218, 290) : between(270, 390);
+        for (let i = 0; i < 45; i++) {
+          const a = unit() * tau, r = unit();
+          oval(choose(['#472b1561', '#714b283e', '#49301743', '#67361740']),
+            x + 90 * r * Math.cos(a), y + 31 * r * Math.sin(a), between(.8, 15) * (1.1 - r), between(1, 5), -.3);
+        }
+      }
+      if (kind === 2) {
+        fill('#63351175', 'M270 185 Q261 208 231 210 Q127 204 99 254 Q83 282 135 305 Q178 343 278 321 Q341 309 352 261 Q385 216 326 207 L303 191Z');
+      } else {
+        for (let i = 0; i < 5; i++) {
+          const x = (kind === 0 ? 330 : 411) - i * 19 + (i % 2 ? -23 : 22);
+          local(x, 245 + i * 35, .34 + (i % 2 ? .25 : -.18), .7 + i * .11, () => {
+            oval('#6a432b70', 0, -6, 10, 14);
+            oval('#60361d7a', 0, 14, 8, 5);
+            for (let j = -14; j < 4; j += 5) line('#4a281878', 2.2, [-7, j], [5, j + 2]);
+          });
+        }
+        litter(kind === 0 ? 476 : 147, kind === 0 ? 336 : 362, 1.1);
+      }
+      const clumps = [
+        [[139, 304, 134, 48, 24], [514, 258, 119, 30, 14], [351, 353, 256, 41, 17]],
+        [[104, 333, 103, 48, 27], [485, 296, 85, 50, 17], [334, 362, 200, 37, 14]],
+        [[216, 249, 132, 41, 63], [262, 301, 128, 33, 28], [432, 265, 89, 54, 13]]
+      ];
+      for (const [x, y, w, h, count] of clumps[kind]) {
+        for (let i = 0; i < count; i++) {
+          const a = unit() * tau, r = Math.sqrt(unit());
+          leaf(x + Math.cos(a) * w * r, y + Math.sin(a) * h * r, between(-1, 1), between(13, kind === 2 ? 45 : 33), choose(autumn), true);
+        }
+      }
+    }
+    [entry, corridor, drain][kind]();
+    if (!after) dirt();
+    // Fine, low-contrast speckle on the printed illustration.
+    seed = 21404;
+    for (let i = 0; i < 4700; i++) {
+      box(i % 2 ? '#1224220a' : '#fffce015', unit() * 640, unit() * 400, between(.5, 2.2), .85);
+    }
+    return canvas;
+  };
+})();
+
+;
+'use strict';
+const MAX_ROWS = 3;
+const $=id=>document.getElementById(id);
+let rows=[],demo=true,onlyMissing=false,previous=null,picking=null,edited=false;
+const slots=['before','after'], sides={before:'作業前',after:'作業後'};
+const row=(label='')=>({label,note:'',before:null,after:null});
+function el(tag,cls='',value=''){const e=document.createElement(tag);e.className=cls;e.textContent=value;return e}
+function button(text,desc,fn,cls=''){const b=el('button',cls,text);b.type='button';b.title=desc;b.setAttribute('aria-label',desc);b.onclick=fn;return b}
+function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function warn(msg=''){$('msg').textContent=msg}
+function state(){return {site:$('site').value,date:$('date').value,author:$('author').value,rows:rows.map(r=>({...r}))}}
+function checkpoint(){previous={...state(),demo,edited};$('undo').hidden=false;warn();edited=true}
+function load(data){for(const key of ['site','date','author'])$(key).value=data[key];rows=data.rows;demo=data.demo;onlyMissing=false;edited=data.edited;render()}
+function clearForm(){load({site:'',date:today(),author:'',rows:[row()],demo:false,edited:true})}
+function fromCanvas(c,name){
+ const src=c.toDataURL('image/jpeg',.84),bin=atob(src.split(',')[1]),bytes=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ return {name,src,bytes,width:c.width,height:c.height}
+}
+function example(i,s){return fromCanvas(scene(i,s==='after'),['正面玄関','共用廊下','排水口'][i]+'_'+(s==='before'?'前':'後')+'.jpg')}
+function startDemo(){
+ const labels=['正面玄関','共用廊下','排水口'];
+ const notes=['玄関マット周辺の落ち葉と砂を取り除きました。','共用通路の掃き掃除を行いました。','排水口まわりの清掃'];
+ const samples=labels.map((l,i)=>({...row(l),before:example(i,'before'),after:i===2?null:example(i,'after'),note:notes[i],sample:i}));
+ load({site:'青葉テラス（見本）',date:today(),author:'サンプル',rows:samples,demo:true,edited:false});
+}
+function addRow(){
+ if(rows.length>=MAX_ROWS)return warn(MAX_ROWS+'箇所が上限です。台帳を分けて保存してください。');
+ checkpoint();onlyMissing=false;rows.push(row());render();$('items').lastChild.querySelector('input').focus()
+}
+function inputChanged(){edited=true;previous=null;$('undo').hidden=true}
+function planRows(text){
+ const names=text.split(/\r\n?|\n/).map(x=>x.trim().normalize('NFC')).filter(Boolean);
+ if(!names.length)throw Error('撮影する箇所名を1行に1つずつ入力してください。');
+ if(names.length>MAX_ROWS)throw Error('この版では一度に'+MAX_ROWS+'箇所まで登録できます。');
+ if(names.some(n=>n.length>24||/[\t\\/:*?"<>|]/.test(n)))throw Error('各行はファイル名に使える24文字以内の箇所名だけにしてください。');
+ if(new Set(names).size!==names.length)throw Error('同じ名前が複数あります。階数や番号を付けて区別してください。');
+ return names.map(n=>({...row(n),key:n}));
+}
+$('applyPlan').onclick=()=>{
+ let next;
+ try{next=planRows($('plan').value)}catch(e){$('planNotice').textContent=e.message;return}
+ if(edited&&!confirm('現在の台帳の写真と入力を外し、新しい一覧で始めますか？'))return;
+ checkpoint();load({site:'',date:today(),author:'',rows:next,demo:false,edited:true});
+ $('planNotice').textContent='';$('planner').open=false;
+ warn(next.length+'箇所の撮影リストを作りました。「写真をまとめて追加」で、名前の合う枠に写真が入ります。');
+};
+async function readImage(file){
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>15*1024*1024)throw Error(file.name);
+ const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
+ try{
+ if(bmp.width*bmp.height>60000000)throw Error('画像が大きすぎます');
+ const k=Math.min(1,1280/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');
+ c.width=Math.max(1,Math.round(bmp.width*k));c.height=Math.max(1,Math.round(bmp.height*k));const ctx=c.getContext('2d');
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(bmp,0,0,c.width,c.height);
+ return fromCanvas(c,file.name);
+ }finally{bmp.close()}
+}
+function parts(name){
+ const stem=name.replace(/\.[^.]+$/,'').trim();
+ const m=stem.match(/^(.+?)[ _－-]+(作業前|作業後|前|後|before|after)$/i);
+ return {label:((m?m[1]:stem).trim()||'名称未設定').slice(0,24),side:!m?null:/^(作業後|後|after)$/i.test(m[2])?'after':'before',key:m?m[1].trim().normalize('NFC'):null}
+}
+function addImages(old,imgs){
+ const out=old.map(r=>({...r})),notes=[],warned=new Set();
+ for(const img of imgs){
+ const {label,side,key}=parts(img.name);
+ const matches=key?out.filter(r=>r.key===key):[];
+ let dest=matches.find(r=>!r[side]);
+ if((matches.length>1||matches.length===1&&!dest)&&!warned.has(key)){
+ notes.push('「'+label+'」の写真が重複しています。順番に仮配置したため、作業前後の組み合わせを照合してください。');
+ warned.add(key);
+ }
+ if(!dest){
+ dest=out.find(x=>!x.label&&!x.before&&!x.after&&!x.note);
+ if(!dest){dest=row();out.push(dest)}
+ dest.label=label;dest.key=key;
+ if(!side)notes.push('作業前に仮置きしました　'+img.name);
+ }
+ dest[side||'before']=img;
+ }
+ if(out.length>MAX_ROWS) throw Error(MAX_ROWS+'箇所を超えるため追加していません。箇所名と、同じ名前の重複をご確認ください。');
+ return {out,notes}
+}
+async function importFiles(files,pos=null){
+ if(!files.length)return;
+ if(files.length>2*MAX_ROWS)return warn('一度に選べるのは'+(2*MAX_ROWS)+'枚までです。');
+ if(pos&&files.length!==1)return warn('この枠には1枚だけドロップしてください。');
+ if(!pos&&demo&&!confirm('見本の行を外し、選択した写真で新しい台帳を作りますか？'))return;
+ const imgs=[],errors=[];$('app').inert=true;$('app').classList.add('loading');
+ try{
+ for(let i=0;i<files.length;i++){warn('読み込み中　'+(i+1)+' / '+files.length);try{imgs.push(await readImage(files[i]))}catch{errors.push(files[i].name)}}
+ if(!imgs.length)throw Error('読み込めませんでした。JPEG・PNG・WebPで各15MB以下のファイルを選択してください。');
+ let notes=[];
+ if(pos){
+ checkpoint();rows[pos.index][pos.side]=imgs[0]
+ }else{
+ const result=addImages(demo?[]:rows,imgs);checkpoint();if(demo)clearForm();rows=result.out;notes=result.notes;onlyMissing=false;
+ }
+ render();warn([imgs.length+'枚を追加しました。',...notes,...errors.map(x=>'読込失敗　'+x)].join('\n'))
+ }catch(error){warn(error.message)}finally{$('app').inert=false;$('app').classList.remove('loading')}
+}
+function pick(index,side){picking={index,side};$('pick').value='';$('pick').click()}
+function slot(r,index,side){
+ const stack=el('div','stack'),label=sides[side],photo=r[side],name=(index+1)+'行目 '+label;
+ stack.append(el('span','mobile',label));
+ const b=button('',name+(photo?'を拡大':'に写真を追加'),()=>{if(!photo)return pick(index,side);$('large').src=photo.src;$('caption').textContent=(r.label||'名称未設定')+'　'+label;$('viewer').showModal()},'slot'+(photo?'':' empty'));
+ if(photo){const im=new Image();im.src=photo.src;im.alt=label+' '+photo.name;b.append(im)}else b.textContent='＋ 写真を追加';
+ b.ondragover=e=>{e.preventDefault();b.classList.add('over')};b.ondragleave=()=>b.classList.remove('over');b.ondrop=e=>{e.preventDefault();b.classList.remove('over');importFiles([...e.dataTransfer.files],{index,side})};
+ const bar=el('div','slotbar');const fname=el('span','filename',photo?photo.name:'未登録');fname.title=fname.textContent;bar.append(fname);
+ if(photo){bar.append(button('変更',name+'を変更',()=>pick(index,side),'sm'),button('外す',name+'を外す',()=>{checkpoint();r[side]=null;render()},'sm'))}
+ else if(demo&&r.sample!=null)bar.append(button('見本を補う',name+'の見本を補う',()=>{checkpoint();r[side]=example(r.sample,side);render()},'sm'));
+ stack.append(b,bar);return stack
+}
+function render(){
+ const complete=rows.filter(r=>r.before&&r.after).length,n=rows.length-complete;
+ if(!n)onlyMissing=false;
+ $('hint').hidden=!demo;$('hint').querySelector('span').innerHTML=n&&rows.some(r=>r.sample===2&&!r.after)?'<strong>サンプルを表示中</strong>排水口の「見本を補う」を押すと、写真がすべて揃います。':'<strong>サンプルを表示中</strong>「自分の写真で始める」で見本をまとめて外せます。';
+ $('total').textContent=rows.length+'箇所';$('lack').textContent=n?'写真不足 '+n+'箇所':'すべて揃いました';$('lack').className='flag'+(n?'':' ok');$('photos').textContent='写真 '+rows.reduce((a,r)=>a+Number(!!r.before)+Number(!!r.after),0)+' / '+(rows.length*2)+'枚';
+ $('onlyMissing').disabled=!n;$('onlyMissing').textContent=onlyMissing?'すべて表示':'不足だけ表示';$('onlyMissing').setAttribute('aria-pressed',String(onlyMissing));
+ $('items').replaceChildren();
+ rows.forEach((r,i)=>{
+ const ok=r.before&&r.after;if(ok&&onlyMissing)return;
+ const section=el('section','item'),loc=el('div','location'),badge=el('div','position');
+ badge.append(el('span','no',String(i+1).padStart(2,'0')),el('span','flag status'+(ok?' ok':''),ok?'登録済み':!r.before&&!r.after?'前後なし':!r.before?'作業前なし':'作業後なし'));
+ const label=el('input');label.value=r.label;label.maxLength=24;label.placeholder='箇所名';label.setAttribute('aria-label',(i+1)+'行目の作業箇所');label.oninput=()=>{r.label=label.value;r.key=null;inputChanged()};
+ const controls=el('div','controls');
+ const move=d=>{checkpoint();[rows[i],rows[i+d]]=[rows[i+d],rows[i]];render()};
+ controls.append(button('前後入替',(i+1)+'行目の写真を前後入替',()=>{checkpoint();[r.before,r.after]=[r.after,r.before];render()}));
+ if(i>0&&!onlyMissing)controls.append(button('上',(i+1)+'行目を上へ',()=>move(-1)));
+ if(i<rows.length-1&&!onlyMissing)controls.append(button('下',(i+1)+'行目を下へ',()=>move(1)));
+ loc.append(badge,label,controls);
+ const memo=el('div','memo'),ta=el('textarea');ta.value=r.note;ta.rows=4;ta.maxLength=100;ta.placeholder='作業内容など';ta.setAttribute('aria-label',(i+1)+'行目の作業メモ');ta.oninput=()=>{r.note=ta.value;inputChanged()};
+ const remove=el('div','right');remove.append(button('行を削除',(i+1)+'行目を削除',()=>{checkpoint();rows.splice(i,1);if(!rows.length)rows=[row()];render()},'sm'));
+ memo.append(el('span','mobile','作業メモ'),ta,remove);section.append(loc,slot(r,i,'before'),slot(r,i,'after'),memo);$('items').append(section);
+ });
+ makePaper();
+}
+function makePaper(){
+ const data=state(),paper=$('paper');paper.replaceChildren();
+ for(let i=0;i<rows.length;i+=3){
+ const page=el('section','sheet'),top=el('div','flex');top.append(el('h2','','作業写真台帳'),el('span','',(1+i/3)+' / '+Math.ceil(rows.length/3)));page.append(top,el('div','line',[data.site,data.date,data.author].filter(Boolean).join('　｜　')));
+ const table=el('table'),head=el('tr');for(const s of ['作業箇所','作業前','作業後','作業メモ'])head.append(el('th','',s));table.append(head);
+ for(const r of rows.slice(i,i+3)){const tr=el('tr');tr.append(el('td','',r.label||'未記入'));for(const side of slots){const td=el('td');if(r[side]){const img=new Image();img.src=r[side].src;td.append(img)}else td.textContent='未登録';tr.append(td)}tr.append(el('td','',r.note));table.append(tr)}
+ page.append(table);paper.append(page);
+ }
+}
+function ready(){
+ if(!rows.some(r=>r.before||r.after)){warn('写真を1枚以上追加してください。');return false}
+ const missing=rows.filter(r=>!r.before||!r.after).length,empty=rows.filter(r=>!r.label.trim()).length;
+ return !(missing||empty||onlyMissing)||confirm('写真不足 '+missing+'箇所、箇所名未記入 '+empty+'箇所です。表示中の絞り込みに関係なく全'+rows.length+'箇所を書き出しますか？')
+}
+$('export').onclick=()=>{
+ if(!ready())return;
+ try{
+ const data=state(),blob=makeBook(data),url=URL.createObjectURL(blob),a=el('a');
+ a.href=url;a.download='作業写真台帳_'+(data.site||'現場').replace(/[\\/:*?"<>|]/g,'_')+'_'+(data.date||today())+'.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ warn('Excelの保存を開始しました。ダウンロード先をご確認ください。')
+ }catch(err){warn('保存できません。画像を減らすか、印刷から保存してください。 '+err.message)}
+};
+$('print').onclick=async()=>{if(!ready())return;makePaper();await Promise.all([...$('paper').querySelectorAll('img')].map(e=>e.decode().catch(()=>null)));window.print()};
+window.onbeforeprint=makePaper;
+$('start').onclick=()=>{if(edited&&!confirm('入力を外し、新しい台帳を始めますか？'))return;checkpoint();clearForm();$('site').focus()};
+$('reset').onclick=()=>{if(!confirm('現在の入力を外して見本に戻しますか？'))return;checkpoint();startDemo()};
+$('bulk').onclick=()=>{$('many').value='';$('many').click()};$('many').onchange=e=>importFiles([...e.target.files]);
+$('pick').onchange=e=>importFiles([...e.target.files],picking);$('plus').onclick=addRow;
+$('undo').onclick=()=>{if(previous){load(previous);previous=null;$('undo').hidden=true;warn('操作を戻しました。')}};
+$('onlyMissing').onclick=()=>{onlyMissing=!onlyMissing;render()};$('close').onclick=()=>$('viewer').close();for(const id of ['site','date','author'])$(id).oninput=inputChanged;
+document.addEventListener('drop',e=>e.preventDefault());document.addEventListener('dragover',e=>e.preventDefault());
+startDemo();
+</script></body></html>
