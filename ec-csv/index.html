@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>EC商品台帳の整形・検品例｜ウェブオートラボ</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f7f4;color:#163330;font-family:"Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;margin:0;font-size:16px;line-height:1.75}
+main{max-width:1120px;margin:auto;padding:0 5% 32px}
+header,footer{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#445e59;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #b5ccc4;padding:20px 0}strong{color:#095c51;font-size:17px}h1{margin:28px 0 4px;font-size:clamp(25px,4vw,38px);line-height:1.45;letter-spacing:.014em}p{margin:8px 0 18px}p,aside{max-width:54em}
+nav{display:flex;gap:8px;margin-top:23px;flex-wrap:wrap}
+nav a{color:#146658;background:#fff;font-weight:700;border:1px solid #aec9c0;padding:10px 16px;text-decoration:none;border-radius:7px}
+nav a[aria-current=true]{background:#10594d;color:white;border-color:#10594d}
+a:focus-visible,.scroll:focus-visible{outline:3px solid #db8119}h2{font-size:18px;margin:24px 0 10px}
+.scroll{overflow:auto;background:#fff;border:1px solid #d5e1dc;border-radius:10px}
+table{width:100%;border-collapse:collapse;text-align:left;white-space:pre;font-variant-numeric:tabular-nums}
+td,th{padding:13px 16px;border-bottom:1px solid #e4ebe7;font-size:15px}th{color:#3c5a52;background:#e7efea;font-size:13px}
+tr:last-child td{border:none}td:first-child,#list2 td:nth-child(2){font-family:Consolas,monospace}
+.why,em{color:#923e0e;font-weight:bold;font-style:normal}.why{background:#fff5e8}
+aside{margin-top:20px;color:#364e48;padding:0 0 0 16px;border-left:4px solid #82b4a8;font-size:15px}
+footer{margin-top:29px;padding:16px 0;border-top:1px solid #c9d7d1}.hint{display:none}
+@media(max-width:760px){main{padding:0 16px 16px}nav{gap:5px}nav a{padding:9px 6px;flex:1;font-size:13px;text-align:center}td,th{padding:10px 11px;font-size:13px}.hint{display:block;font-size:12px;margin:9px 0;color:#425b54}header{font-size:12px;padding:14px 0}h2{font-size:16px}p{font-size:15px}#list2 td.why,#list2 th:last-child{position:sticky;right:0;white-space:normal;min-width:104px;max-width:128px;box-shadow:-1px 0 #dfd5c9}#list2 td.why{font-size:12px}}
+@media print{section[hidden]{display:block}nav,.hint{display:none}td,th{font-size:10px;padding:4px}.scroll{overflow:visible}section{break-inside:avoid}}
+</style></head><body><main>
+<header><strong>ウェブオートラボ</strong><span>制作例　／　商品データの整形</span></header>
+<h1>商品登録の前に、確認が必要な行を分ける</h1>
+<p>架空の文具メーカーの台帳8件を、取込候補3件と要確認5件に整理しました。同じ品番が付いた青と緑の一筆箋は、どちらも残して確認に回します。</p>
+<nav aria-label="処理前後のデータを切り替える"><a href="#list0">元台帳 8件</a><a href="#list1">取込候補 3件</a><a href="#list2">要確認 5件</a></nav>
+<div class="hint">横にスクロールすると表全体を確認できます。</div>
+<section id="list0"><h2>元台帳　｜　メーカーからの支給例</h2><div class="scroll" role="region" aria-label="元台帳　｜　メーカーからの支給例" tabindex="0"><table><thead><tr><th scope="col">品番</th><th scope="col">品名</th><th scope="col">税込価格</th><th scope="col">在庫数</th></tr></thead><tbody><tr><td>00101</td><td>木製ペントレー</td><td>2,400</td><td>12</td></tr>
+<tr><td>00102</td><td>真鍮クリップ</td><td>1,200</td><td>0</td></tr>
+<tr><td>00103</td><td> 便箋セット（白） </td><td>680</td><td>24</td></tr>
+<tr><td>00104</td><td>一筆箋（青）</td><td>450</td><td>8</td></tr>
+<tr><td>00104</td><td>一筆箋（緑）</td><td>450</td><td>6</td></tr>
+<tr><td>00105</td><td>封筒セット</td><td><em>空欄</em></td><td>10</td></tr>
+<tr><td>00106</td><td>卓上カレンダー</td><td>0</td><td>5</td></tr>
+<tr><td>00107</td><td>+限定色ノート</td><td>950</td><td>9</td></tr></tbody></table></div></section>
+<section id="list1"><h2>取込候補　｜　検査を通過した商品</h2><div class="scroll" role="region" aria-label="取込候補　｜　検査を通過した商品" tabindex="0"><table><thead><tr><th scope="col">product_id</th><th scope="col">product_name</th><th scope="col">price_jpy</th><th scope="col">stock</th></tr></thead><tbody><tr><td>00101</td><td>木製ペントレー</td><td>2400</td><td>12</td></tr>
+<tr><td>00102</td><td>真鍮クリップ</td><td>1200</td><td>0</td></tr>
+<tr><td>00103</td><td>便箋セット（白）</td><td>680</td><td>24</td></tr></tbody></table></div></section>
+<section id="list2"><h2>要確認　｜　元の行番号と保留理由</h2><div class="scroll" role="region" aria-label="要確認　｜　元の行番号と保留理由" tabindex="0"><table><thead><tr><th scope="col">元データ番号</th><th scope="col">品番</th><th scope="col">品名</th><th scope="col">税込価格</th><th scope="col">在庫数</th><th scope="col">保留理由</th></tr></thead><tbody><tr><td>4</td><td>00104</td><td>一筆箋（青）</td><td>450</td><td>8</td><td class="why">品番が重複</td></tr>
+<tr><td>5</td><td>00104</td><td>一筆箋（緑）</td><td>450</td><td>6</td><td class="why">品番が重複</td></tr>
+<tr><td>6</td><td>00105</td><td>封筒セット</td><td><em>空欄</em></td><td>10</td><td class="why">税込価格が空欄</td></tr>
+<tr><td>7</td><td>00106</td><td>卓上カレンダー</td><td>0</td><td>5</td><td class="why">税込価格が0円</td></tr>
+<tr><td>8</td><td>00107</td><td>【文字列】+限定色ノート</td><td>950</td><td>9</td><td class="why">品名が数式開始記号で始まる</td></tr></tbody></table></div></section>
+<aside>品番の先頭のゼロを残し、品名の前後の空白と価格の桁区切りを取り除きます。在庫ゼロは有効です。価格の空欄と0円は保留し、数式と誤認され得る品名には確認用の印を付けます。<br>ExcelでCSVを確認する際は品番列を文字列として読み込んでください。</aside>
+<footer><span>自主制作・AI使用　／　全データ架空</span><span>掲載用の見本です。実店舗への登録・接続は行っていません。</span></footer>
+</main><script>
+const views=[...document.querySelectorAll('section')],links=[...document.querySelectorAll('nav a')];
+function show(){const id=links.some(a=>a.hash===location.hash)?location.hash:'#list2';links.forEach((a,i)=>{a.setAttribute('aria-current',String(a.hash===id));views[i].hidden=a.hash!==id;});}
+links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',a.hash);show()}));show();
+</script></body></html>
