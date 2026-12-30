@@ -1,0 +1,83 @@
+*{box-sizing:border-box}
+:root{--ink:#17334a;--accent:#007669;--mist:#eaf6f4;--line:#c5d6d7;--serif:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif}
+body{margin:0;color:var(--ink);background:#fbfcfb;font:16px/1.9 "Yu Gothic Medium","Hiragino Sans",Meiryo,sans-serif;line-break:strict}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid #c57800;outline-offset:4px}
+.wrap{width:min(88%,1000px);margin:auto}
+h1,h2,h3,p,fieldset{margin:0}
+header,.brand,.lead,footer,.take,nav,.caption,.opts,.road p,.sectionno{display:flex;align-items:center;justify-content:space-between}
+header,footer{padding:21px 0;font-size:14px;gap:10px}
+header span{font-size:13px;font-weight:bold;letter-spacing:.08em}
+.brand{font-size:16px;font-weight:bold;gap:11px}
+.hero{background:#eef5f6;border-block:1px solid #d6e4e6;background-image:linear-gradient(90deg,#eff6f7 16%,#eff6f700),linear-gradient(#a8c2c42b 1px,transparent 1px),linear-gradient(90deg,#a8c2c42b 1px,transparent 1px);background-size:100%,29px 29px,29px 29px}
+.lead{padding:58px 0;gap:1%}
+.lead>div:first-child{width:55%}
+.drawing{width:45%}
+.tag,.caption{font-size:14px;letter-spacing:.11em;color:var(--accent);font-weight:700}
+h1,h2{font:700 clamp(36px,5vw,64px)/1.42 var(--serif);letter-spacing:.045em}
+h1{margin:14px 0 18px}
+.sub{font-size:clamp(16px,1.5vw,18px);line-height:1.87}
+nav{margin-top:29px;gap:14px;justify-content:flex-start}
+nav a,.pdf{padding:11px 20px;display:inline-flex;align-items:center;justify-content:space-between;background:#006e62;color:white;gap:20px;font-weight:bold;border-radius:4px;font-size:15px}
+nav a+a{background:#ae3c20}
+nav a:hover,.pdf:hover{background:#17334a;text-decoration:none}
+section.wrap{max-width:898px;padding:74px 0 86px}
+.caption,.sectionno{gap:14px;justify-content:flex-start}
+.caption span{font:italic 26px/1.1 Georgia,serif;border-right:1px solid var(--accent);padding-right:14px}
+h2{margin:17px 0 13px;font-size:clamp(30px,4.1vw,45px)}
+.intro{font-size:17px;max-width:39em}
+.sheet{background:#fff;box-shadow:0 7px 30px #14304709;border:1px solid var(--line);border-top:5px solid var(--accent);padding:clamp(22px,4vw,50px);margin:34px 0 30px}
+.sectionno{font-weight:bold;color:var(--accent);margin-bottom:15px;font-size:18px}
+.sectionno span{padding-left:14px;border-left:1px solid var(--line);color:var(--ink);line-height:1.35}
+.sheet>p:not(.fine){font:500 19px/1.9 var(--serif);margin:12px 0}
+.fine{font-size:14px;color:#495d6a}
+.data{display:grid;grid-template-columns:45% 48%;justify-content:space-between;align-items:center;margin:30px 0 40px}
+table{border-collapse:collapse;text-align:center;font-size:17px;font-variant-numeric:tabular-nums}
+caption{font-size:15px;font-weight:bold;margin-bottom:10px;text-align:left}
+th,td{padding:6px 1px;border-bottom:1px solid var(--line)}
+thead{background:var(--ink);color:white;font-size:15px}
+tbody th{background:var(--mist)}
+svg{display:block;width:100%}.brand svg{width:34px}
+.cyl,.road svg{fill:var(--ink);text-anchor:middle}
+fieldset{border:none;padding:0;min-width:0}
+legend{font-weight:bold;padding:0}
+.opts{gap:12px;margin:18px 0}
+button{cursor:pointer;background:white;color:var(--ink);line-height:1.6;font-family:inherit;font-weight:bold;font-size:17px;border:1px solid #759696;min-height:48px;flex:1;border-radius:4px}
+button:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}
+#hint,#pos{padding:15px 22px;background:var(--mist);border-left:4px solid var(--accent)}
+details{border-top:1px solid var(--line);margin-top:28px;padding-top:12px}
+summary{color:var(--accent);font-weight:bold;cursor:pointer;padding:9px 0}
+details p{margin:12px 0}
+.take{gap:20px}.take h3{font-size:19px}.take p{font-size:15px}.pdf{background:var(--accent);gap:16px}.pdf small{font-weight:400}
+.tan{background:#f8f4e9;--accent:#b83e21;--mist:#fff2e8;--line:#dbd1c5}
+ins{color:#b02d0f;font-weight:bold;background:#fff1d3;text-underline-offset:4px}
+.road{padding:24px 0 0}.road svg{max-width:525px;margin:4px auto;font-size:18px;font-weight:bold}
+.road p{font-size:16px;justify-content:center;gap:12px}
+.road p strong{font-size:21px}
+footer{padding:32px 0}footer a{white-space:nowrap}
+@media(max-width:860px){
+.take{align-items:flex-start;flex-direction:column}.lead{padding:44px 0}.sub{font-size:15px}.data{grid-template-columns:44% 52%}
+nav a{padding:10px 14px;font-size:14px;gap:9px}
+}
+@media(max-width:700px){
+header{padding:15px 0}.brand{font-size:13px;gap:6px}.brand svg{width:24px}
+header span{font-size:11px;letter-spacing:0}
+.lead{display:block;padding:33px 0 15px}.lead>div:first-child{width:100%}.drawing{margin:9px auto 0;width:min(80%,300px)}.tag,.caption{font-size:13px}
+h1{font-size:clamp(31px,9vw,47px);margin:12px 0}
+.sub{font-size:clamp(13px,3.64vw,17px)}nav{gap:10px;margin-top:20px}nav a{min-width:40%;padding:10px 12px;font-size:14px}
+section.wrap{padding:46px 0 55px}
+h2{font-size:clamp(24px,6.5vw,32px);letter-spacing:.02em}
+.intro,.take p,legend,summary,details p{font-size:15px}
+.sheet{margin:25px -2vw 22px;padding:23px 5vw}
+.sectionno{font-size:16px}
+.sheet>p:not(.fine){font-size:17px}.fine{font-size:13px}.data{grid-template-columns:1fr;margin:20px 0 24px;gap:18px}.cyl{max-width:310px;margin:auto}
+table{font-size:16px}thead{font-size:14px}
+.opts{gap:8px;margin:12px 0}
+button{padding:4px;font-size:15px}
+#hint,#pos{padding:13px;font-size:14px}
+.pdf{font-size:14px;padding:12px 14px;gap:12px}
+.road svg{font-size:20px}
+footer{font-size:11px}
+}
+@media print{nav,.opts,.take,footer,.hero{display:none}section.wrap{padding:0}.sheet{box-shadow:none}#math{break-before:page}}
