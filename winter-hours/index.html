@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f9f6eb">
+<title>年末年始の診療カレンダー｜こはるの森 動物病院（架空の制作例）</title>
+<style>
+:root{--ink:#164541;--soft:#e3f0e8;--paper:#fcfaf2;--line:#d8e1da;--red:#af3f2d;--orange:#ef7049;--white:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Yu Gothic Medium","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-feature-settings:"palt" 1;letter-spacing:.05em}
+h1,h2,p{margin:0}
+header,main,footer{width:min(92%,1040px);margin:auto}
+header,footer,.brand,.head,.day,.tip,.detail,.timing{display:flex;align-items:center}
+header,footer,.head,.day{justify-content:space-between}
+header{padding:22px 0 17px}
+.brand{font-weight:800;letter-spacing:.07em;font-size:clamp(16px,2.1vw,21px);gap:.48em}
+.brand svg{width:1.72em;transform:rotate(-12deg)}
+.sample{font-size:13px;line-height:1.5;letter-spacing:.07em;color:#4b6760;text-align:right}
+.sample span{display:inline-block}
+.hero{background:#deeee6;border-radius:30px;position:relative;isolation:isolate;overflow:hidden;min-height:288px;display:flex;align-items:center}
+.hero div{padding:32px 5.5% 40px}
+.hero svg{position:absolute;height:100%;width:54%;right:0;bottom:0;z-index:-1}
+.hero small{font-family:Georgia,serif;letter-spacing:.13em;font-size:17px;font-weight:bold;color:#296058;display:flex;align-items:center;gap:12px}
+.hero small:before{content:"";height:2px;width:32px;background:var(--orange)}
+h1{font-size:clamp(34px,4.75vw,56px);line-height:1.29;letter-spacing:.06em;margin:9px 0 19px;line-break:strict}
+.hero p{font-size:clamp(15px,1.8vw,19px);font-weight:bold;letter-spacing:.08em}
+.hero p strong{color:#a43323;background:linear-gradient(transparent 65%,#ffdfb0 65%)}
+.times{margin:30px auto 0;width:94%}
+.head{align-items:baseline;flex-wrap:wrap;gap:4px 20px;margin:0 0 14px}
+h2{font-size:23px;letter-spacing:.09em}
+.head p,.tip{font-size:14px;color:#416059}
+.calendar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.day{border:1px solid #c6d9d0;border-radius:14px;background:var(--white);min-height:84px;padding:12px clamp(8px,1.6vw,20px);gap:5px;position:relative}
+.date{font:bold 26px/1.3 Georgia,serif;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:lining-nums}
+.date small{font:.59em/1.2 Meiryo,sans-serif;letter-spacing:0;margin-left:.26em}
+.day .state{font-weight:bold;white-space:nowrap;letter-spacing:0;font-size:15px;padding:3px 9px;border-radius:6px;background:var(--soft)}
+.day[data-kind=closed] .state{color:#9d3929;background:#ffe9de}
+.day[data-kind=am] .state{color:#714811;background:#fff0bc}
+.day[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink);border-color:var(--ink);background:#f2faf4}
+.day:hover{border-color:var(--ink)}
+button:focus-visible{outline:3px dashed var(--red);outline-offset:4px}
+.detail{gap:10px 28px;padding:17px 22px;margin:18px 0;background:#164541;color:white;border-radius:15px;flex-wrap:wrap}
+.detail h2{font-size:18px}
+.timing{gap:8px 20px;flex-wrap:wrap}
+.timing b{color:#ffe2b0;font-size:15px;margin-right:10px}
+.timing span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tip{gap:10px;padding-bottom:24px}.tip span span{display:inline-block;max-width:100%;text-wrap:balance}
+.tip:before{content:"";width:7px;height:7px;background:var(--orange);transform:rotate(45deg);flex:none}
+footer{border-top:1px solid var(--line);padding:18px 3% 30px;font-size:13px;color:#47625e;flex-wrap:wrap;gap:6px 15px}
+footer span{display:inline-block}
+noscript p{padding:10px 0}
+[hidden]{display:none}
+@media(max-width:960px){
+ .times{width:100%}.date{font-size:23px}.day .state{font-size:14px;padding:3px 6px}.day{min-height:73px;padding:9px 10px}
+ .hero{min-height:246px}.hero div{padding:28px 4%}.hero p{letter-spacing:.025em}
+}
+@media(max-width:795px){
+ .calendar{grid-template-columns:repeat(2,1fr);gap:10px}.day{min-height:63px;padding:9px clamp(10px,3vw,20px)}
+ .hero svg{width:50%}.hero{min-height:219px}.hero h1{font-size:clamp(28px,4.95vw,39px)}
+ .head h2{font-size:21px}.sample span{display:block}.sample i{display:none}
+}
+@media(max-width:620px){
+ header,main,footer{width:min(92%,460px)}header{padding:12px 0}.brand{font-size:16px}.sample{font-size:11px}
+ .hero{display:block;border-radius:23px;text-align:center}.hero div{padding:16px 4px 0}
+ .hero small{justify-content:center;font-size:14px}.hero small:before{display:none}
+ .hero h1{font-size:clamp(22px,6vw,29px);margin:3px 0 7px;letter-spacing:.03em}.hero br{display:none}
+ .hero svg{position:relative;width:100%;height:clamp(124px,37vw,170px);display:block;margin-top:4px}
+ .hero p{font-size:15px}.times{margin-top:17px}.head{margin-bottom:10px;gap:2px 13px}.head h2{font-size:19px}
+ .head p,.tip{font-size:13px;letter-spacing:.025em}
+ .calendar{gap:8px}.date{font-size:21px}.date small{font-size:13px}.day{min-height:55px;padding:6px 9px;border-radius:10px}
+ .day .state{font-size:13px;padding:3px 5px}.detail{display:block;padding:13px 14px 15px;margin:13px 0;font-size:15px}
+ .detail h2{font-size:16px;margin-bottom:4px}.timing{gap:0 14px}.timing b{font-size:13px;margin-right:4px}
+ .tip{padding-bottom:17px}footer{font-size:12px;padding:13px 0 18px}
+}
+@media(max-width:370px){
+ .brand{font-size:14px;letter-spacing:.04em}.sample{font-size:10px}.date{font-size:18px}.date small{font-size:12px}.day{padding:5px;gap:2px}.day .state{font-size:12px;padding:3px 4px}
+ .hero h1{font-size:20px}.hero p{font-size:14px}
+}
+@media print{
+ @page{size:A4;margin:15mm}body{color:#102927;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ header,main,footer{width:100%;max-width:none}.hero svg{width:48%;height:100%}.hero{min-height:220px}
+ .calendar{grid-template-columns:repeat(2,1fr)}.day{min-height:70px}.day[aria-pressed=true]{box-shadow:none;background:white;border-color:#c6d9d0}
+ .detail,.tip,.head p{display:none}.times{width:100%}#print-info{display:block;margin:22px 0}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 50 44" aria-hidden="true" fill="#18584d"><ellipse cx="8" cy="17" rx="5" ry="7" transform="rotate(-30 8 17)"/><ellipse cx="18" cy="9" rx="5" ry="7"/><ellipse cx="31" cy="9" rx="5" ry="7"/><ellipse cx="42" cy="17" rx="5" ry="7" transform="rotate(30 42 17)"/><path d="M11 29Q24 8 38 29Q47 46 29 41Q24 39 20 41Q3 46 11 29Z"/></svg>こはるの森 動物病院</div>
+<p class="sample"><span>自主制作見本</span><i> ・ </i><span>架空の動物病院</span></p>
+</header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div><small>2026 ― 2027</small><h1 id="title">年末年始の<br>診療カレンダー</h1>
+<p><strong>12月31日〜1月3日</strong> は休診です。</p></div>
+<svg viewBox="0 0 510 280" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<defs>
+ <g id="fir"><path fill="#4f9587" d="M23 0L5 35H12L0 61H46L34 35H41Z"/><path d="M23 16V70M9 43L23 54L36 43M14 26L23 34L33 26" fill="none" stroke="#1a5a50" stroke-width="2.4"/></g>
+ <g id="star" stroke="#fff" stroke-linecap="round" stroke-width="3"><path d="M0 -10V10M-9 -5L9 5M9 -5L-9 5"/></g>
+</defs>
+<circle cx="376" cy="92" r="63" fill="#ffc569"/>
+<path fill="#b4d8c8" d="M40 247Q87 143 201 180T386 157Q453 127 545 205L559 286H39Z"/>
+<use href="#fir" x="431" y="116"/><use href="#fir" transform="translate(466 154) scale(.73)"/><use href="#fir" transform="translate(50 148) scale(.91)"/>
+<g fill="white"><circle cx="144" cy="30" r="4"/><circle cx="55" cy="100" r="4"/><circle cx="291" cy="58" r="4"/><circle cx="413" cy="28" r="4"/><circle cx="472" cy="92" r="5"/><circle cx="80" cy="48" r="3"/></g>
+<use href="#star" x="105" y="78"/><use href="#star" x="319" y="99"/><use href="#star" x="455" y="51"/><use href="#star" x="245" y="25"/>
+<path d="M0 284Q95 190 202 218T680 164V306H0Z" fill="#f9fffb"/>
+<!-- 犬 -->
+<path fill="#d98543" d="M121 251Q131 180 162 147H239Q279 182 285 250Z"/>
+<path fill="#fff5db" d="M159 253Q170 173 203 175T249 251Z"/>
+<path fill="#ce6439" d="M152 163L123 231L152 239L180 178Z"/>
+<path d="M129 216L156 226M133 207L160 217" stroke="#ffe7b2" stroke-width="4"/>
+<path fill="#e59046" d="M134 116Q115 95 132 40Q142 20 180 64Q207 57 232 64Q269 22 277 45Q290 81 277 116Q300 177 210 185Q112 188 134 116Z"/>
+<path fill="#9b5134" d="M142 96Q136 73 144 53L166 77ZM245 77L266 54Q271 67 266 96Z"/>
+<path fill="#fff4d7" d="M134 133Q148 119 166 130Q181 137 190 117Q205 94 221 117Q231 137 248 131Q268 124 279 139Q281 178 209 183Q140 181 134 133Z"/>
+<g fill="#193f36"><ellipse cx="170" cy="111" rx="4.6" ry="6.8"/><ellipse cx="241" cy="111" rx="4.6" ry="6.8"/><path d="M196 128Q205 124 215 128Q220 134 206 142Q192 134 196 128"/></g>
+<g stroke="#193f36" stroke-width="3" stroke-linecap="round" fill="none"><path d="M206 140V145Q195 155 187 145M206 145Q217 155 225 145"/><path d="M165 95l8 -3M238 92l8 3" stroke="#fff0ca" stroke-width="6"/></g>
+<path d="M137 166Q201 191 274 164L277 188Q211 211 136 190Q131 178 137 166Z" fill="#dc5838"/>
+<path d="M139 178Q201 203 275 176" stroke="#ffcc96" fill="none" stroke-width="3"/>
+<!-- 猫 -->
+<path fill="#355762" d="M261 251Q266 192 308 180H365Q402 195 405 249Z"/>
+<path fill="#fff7e7" d="M301 252Q302 198 334 199Q360 199 371 252Z"/>
+<path fill="#365963" d="M272 150L269 94Q269 86 279 92L316 117Q338 112 354 117L393 92Q403 86 401 100L397 154Q410 204 337 205Q261 207 272 150Z"/>
+<path fill="#edac93" d="M280 132L279 106L300 122ZM372 122L391 105L389 133Z"/>
+<path fill="#fff5df" d="M284 187Q288 172 316 163Q329 161 332 139Q337 127 343 142Q347 158 354 162Q380 167 387 186Q376 210 336 206Q297 205 284 187Z"/>
+<g stroke="#fff3d2" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M296 153q8 -10 16 0M360 153q8 -10 16 0"/></g>
+<g stroke="#183f3f" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M327 174Q334 178 337 171Q341 179 348 174M337 166V172M306 170l-42 -8M306 177l-45 3M370 169l39 -8M370 177l43 4"/></g>
+<path fill="#9e4537" d="M330 164Q337 161 344 164L337 170Z"/>
+<path d="M288 197Q332 215 385 196L390 214Q338 230 285 215Z" fill="#f5b933"/>
+<circle fill="#ffdd71" stroke="#926124" stroke-width="2" cx="339" cy="221" r="9"/><path d="M333 221H345M339 221V226" stroke="#735521" stroke-width="2"/>
+<path fill="#f9fffb" d="M0 284Q95 222 202 242T395 236T680 227V310H0Z"/>
+<g fill="#b5dccc"><ellipse cx="70" cy="248" rx="22" ry="3"/><ellipse cx="439" cy="254" rx="26" ry="3"/><ellipse cx="215" cy="264" rx="18" ry="2.5"/></g>
+</svg>
+</section>
+<section class="times" aria-labelledby="date-label">
+<div class="head"><h2 id="date-label">日別の診療時間</h2><p id="how" hidden>日付を選ぶと、受付時間がわかります。</p></div>
+<div class="calendar" role="group" aria-labelledby="date-label" id="days"></div>
+<div class="detail" id="detail" aria-live="polite" aria-atomic="true" hidden>
+<h2 id="picked"></h2><div class="timing"><span id="morning"><b>午前</b>9:00〜12:00</span><span id="evening"><b>午後</b>15:00〜18:00</span><span id="off">終日お休みです。</span></div>
+</div>
+<p class="tip"><span><span>12月30日の受付は午前のみです。</span><span>新年は1月4日から通常診療を再開します。</span></span></p>
+<p hidden id="print-info">受付時間　午前 9:00〜12:00　午後 15:00〜18:00<br>12月30日は午前のみです。1月4日から通常診療を再開します。</p>
+<noscript><p>12月28日・29日と1月4日は午前9時〜12時と午後3時〜6時、12月30日は午前9時〜12時に受け付けます。</p></noscript>
+</section>
+</main>
+<footer><span>ウェブオートラボ　自主制作</span><span>架空の施設と日程を使った表示見本です。</span></footer>
+<script>
+const schedule = [
+ ['12/28','月','full'],['12/29','火','full'],['12/30','水','am'],['12/31','木','closed'],
+ ['1/1','金','closed'],['1/2','土','closed'],['1/3','日','closed'],['1/4','月','full']
+];
+const labels={full:'通常',am:'午前のみ',closed:'休診'};
+const el=id=>document.getElementById(id);
+const days=el('days');
+function selectDay(i){
+ const [date,day,kind]=schedule[i];
+ Array.from(days.children).forEach((btn,n)=>btn.setAttribute('aria-pressed',String(n===i)));
+ el('picked').textContent=date.replace('/','月')+'日（'+day+'）';
+ el('morning').hidden=kind==='closed';
+ el('evening').hidden=kind!=='full';
+ el('off').hidden=kind!=='closed';
+ el('detail').hidden=false;
+}
+schedule.forEach(([date,day,kind],i)=>{
+ const btn=document.createElement('button');
+ btn.type='button';btn.className='day';btn.dataset.kind=kind;
+ btn.setAttribute('aria-controls','detail');
+ btn.setAttribute('aria-label',date.replace('/','月')+'日 '+day+'曜日 '+labels[kind]);
+ const dateSpan=document.createElement('span');dateSpan.className='date';dateSpan.textContent=date;
+ const small=document.createElement('small');small.textContent=day;dateSpan.append(small);
+ const state=document.createElement('span');state.className='state';state.textContent=labels[kind];
+ btn.append(dateSpan,state);days.append(btn);
+ btn.addEventListener('click',()=>selectDay(i));
+});
+el('how').hidden=false;
+selectDay(2);
+</script>
+</body>
+</html>
