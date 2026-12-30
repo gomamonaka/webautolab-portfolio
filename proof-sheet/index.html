@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>原稿から誌面へ｜ウェブオートラボ 制作例</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#1c343a;background:#edf1f2;font:15px/1.7 "Yu Gothic","Hiragino Sans",Meiryo,sans-serif}
+main{max-width:1250px;margin:auto;padding:22px 4%}
+header,.bar,footer,.row,.folio{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{color:#45616a;font-size:13px}header{border-bottom:1px solid #bdccd0;padding-bottom:14px}
+header b{font-size:16px;color:#153f49}
+h1{font-size:clamp(24px,3vw,33px);margin:20px 0 3px;line-height:1.45}
+.intro{margin:5px 0 20px;max-width:60em}
+.split{display:grid;grid-template-columns: minmax(310px, .91fr) minmax(400px,1.09fr);align-items:start;gap:26px}
+h2{font-size:16px;margin:0}h2 span{color:#547079;font-size:12px;margin-right:10px}
+button{border:1px solid #94acb1;background:#fff;color:#224952;padding:7px 12px;font:inherit;font-size:14px;font-weight:600;border-radius:5px;cursor:pointer}
+button:hover{background:#edf6f9}button:focus-visible,textarea:focus-visible{outline:3px solid #d67d34;outline-offset:2px}
+.bar{margin-bottom:12px}.dark{background:#184c57;border-color:#184c57;color:white}.dark:hover{background:#0c3941}
+label{display:block;font-weight:bold;margin-bottom:6px}
+.inset{padding:18px;background:white;border:1px solid #d0dcdf;border-radius:7px}
+textarea{padding:12px 14px;display:block;width:100%;font:16px/1.7 "Yu Gothic",Meiryo,sans-serif;border:1px solid #9fb5bb;border-radius:4px;background:#fbfcfc;resize:vertical;color:inherit;min-height:170px}
+.note{font-size:13px;color:#45616a;margin:8px 0 14px}.row{justify-content:flex-start}
+#check{background:#e5f3ec;color:#1d5c4c;border-radius:5px;padding:12px;margin-top:16px;font-size:14px}
+#check.bad{background:#fff0dc;color:#813e16}ul{margin:3px 0;padding-left:22px}
+.sheet{background:#fffcf3;color:#162f49;box-shadow:0 4px 16px #19364315;padding:6% 7% 4%;container-type:inline-size}
+.folio{font-family:Georgia,serif;font-size:12px;letter-spacing:.12em;padding-bottom:10px;border-bottom:2px solid}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:20px 0}
+.mast span{color:#a74428;font-weight:bold;font-size:12px;letter-spacing:.15em}
+h3{font-size:clamp(25px,8cqw,48px);line-height:1.4;margin:2px 0;letter-spacing:.08em}
+.serif,h3{font-family:"Yu Mincho",YuMincho,"Hiragino Mincho ProN","Noto Serif JP",serif}
+svg{width:23%;flex:none}
+article{display:grid;grid-template-columns:14% 1fr;align-items:start;border-top:1px solid #aeb5aa;padding:18px 0;break-inside:avoid}
+.number{font:italic 32px/1 Georgia,serif;color:#b8502e}.entry{min-width:0;overflow-wrap:anywhere}
+h4{font-size:clamp(18px,5cqw,28px);line-height:1.5;margin:0 0 7px}
+.entry p{margin:0;font-size:15px;line-height:1.95;letter-spacing:.04em}
+.sheet small{display:block;border-top:2px solid;padding-top:9px;font-size:12px;letter-spacing:.08em}
+footer{margin:18px 0}footer p{margin:0}
+@media(max-width:830px){.split{grid-template-columns:minmax(0,1fr)}main{padding:15px 4%}.mast{padding:15px 0}textarea{font-size:16px}header{gap:3px}.inset{padding:12px}.intro{font-size:14px}.entry p{font-size:14px}.number{font-size:26px}}
+@media print{body,main,.sheet{background:white;padding:0;margin:0;box-shadow:none}.split{display:block}main>header,h1,.intro,.edit,.bar,footer{display:none}.sheet{padding:6mm}article{padding:8mm 0}.entry p{font-size:12pt}h4{font-size:17pt}h3{font-size:28pt}}
+</style>
+</head><body>
+<main>
+<header><b>ウェブオートラボ</b><span>自主制作例　／　編集作業の自動化</span></header>
+<h1>原稿から誌面の下書きをつくる</h1>
+<p class="intro">見出しと本文をまとめて流し込み、通し番号と書式を自動でそろえます。「校正例を試す」で、見出しの重複や本文の抜けを原稿の行番号から確認できます。</p>
+<div class="split">
+<section class="edit">
+<div class="bar"><h2><span>01</span>原稿を編集</h2><button id="reset">見本に戻す</button></div>
+<div class="inset">
+<label for="copy">1行に1件、見出しと本文を「｜」で区切ります。</label>
+<textarea id="copy" rows="9" maxlength="1200" autocomplete="off" spellcheck="false" aria-describedby="hint">朝の渡し舟｜川霧がほどける頃、対岸から小さな舟が戻ってくる。始発の合図は、船頭が鳴らす鈴の音だ。
+水辺の活版室｜古い倉庫の奥で、町の地図を一枚ずつ刷る。窓際の棚には、川を描いた青い絵はがきが並ぶ。
+橋の下の読書席｜川面の光がゆっくり天井を渡る。文庫を一冊持って、午後の風が吹くまでここで過ごしたい。</textarea>
+<p class="note" id="hint">入力と同時に反映します。半角の「|」も使えます。見出し14字、本文60字、3件を超えた場合は確認を促します。原稿の自動削除はしません。</p>
+<div class="row"><button id="example" class="dark">校正例を試す</button></div>
+<div id="check" role="status" aria-live="polite"></div>
+</div>
+<p class="note">処理はブラウザ内で完結します。入力した文章の保存・送信は行いません。試用には架空の文章をお使いください。</p>
+</section>
+<section>
+<div class="bar"><h2><span>02</span>誌面プレビュー</h2><button id="print">印刷・PDF保存</button></div>
+<div class="sheet">
+<div class="folio"><span>RIVER NOTES</span><span>VOL. 01　/　春</span></div>
+<div class="mast"><div><span>小さな散歩案内</span><h3>川辺の手帖</h3></div>
+<svg viewBox="0 0 120 98" aria-hidden="true"><circle cx="72" cy="34" r="30" fill="#df6d40"/><g stroke="#234864" fill="none" stroke-width="3"><path d="M3 66 Q25 15 60 54 Q92 19 117 66"/><path d="M3 70H117M13 78H87M37 86H111M9 94H65"/></g></svg></div>
+<div id="items"></div>
+<small>誌面の下書き　／　架空のまちを題材にした制作例</small>
+</div>
+</section>
+</div>
+<footer><p>制作例・AI使用　／　原稿、地名、施設は架空です。</p><p>ブラウザの印刷機能を利用します。入稿用データの生成は対象外です。</p></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const copy=el('copy'), initial=copy.value, items=el('items'), check=el('check');
+function inspect(source){
+ const list=[], warnings=[], seen=new Map();
+ source.split(/\r?\n/).forEach((line,i)=>{
+  if(!line.trim())return;
+  const sep=line.search(/[｜|]/);
+  const title=(sep<0?line:line.slice(0,sep)).trim(),body=sep<0?'':line.slice(sep+1).trim();
+  const warn=reason=>warnings.push((i+1)+'行目　'+reason);
+  if(sep<0)warn('区切り記号がありません');
+  if(!title)warn('見出しがありません');
+  if(sep>=0&&!body)warn('本文がありません');
+  if(title&&seen.has(title))warn(seen.get(title)+'行目と見出しが重複');
+  else if(title)seen.set(title,i+1);
+  if([...title].length>14)warn('見出しが14字を超えています');
+  if([...body].length>60)warn('本文が60字を超えています');
+  list.push({title,body});
+ });
+ if(list.length>3)warnings.push('4件以上あります。ページの分け方を確認してください。');
+ return {list,warnings};
+}
+function textNode(tag,content,css=''){
+ const node=document.createElement(tag);node.textContent=content;node.className=css;return node;
+}
+function update(){
+ const {list,warnings}=inspect(copy.value);
+ items.replaceChildren();
+ list.forEach(({title,body},i)=>{
+ const article=document.createElement('article'), entry=document.createElement('div');
+ entry.className='entry';
+ entry.append(textNode('h4',title||'［見出し未入力］','serif'),textNode('p',body||'［本文未入力］'));
+ article.append(textNode('span',String(i+1).padStart(2,'0'),'number'),entry);items.append(article);
+ });
+ check.classList.toggle('bad',!!warnings.length||!list.length);
+ check.replaceChildren(textNode('strong',!list.length?'原稿を入力してください。':list.length+'件を配置　／　'+(warnings.length?'要確認 '+warnings.length+'点':'形式上の指摘なし')));
+ if(warnings.length){const ul=document.createElement('ul');warnings.forEach(w=>ul.append(textNode('li',w)));check.append(ul)}
+}
+copy.addEventListener('input',update);
+el('example').onclick=()=>{const lines=initial.split('\n');copy.value=[lines[0],'水辺の活版室｜','朝の渡し舟｜岸辺のベンチから、一番舟を見送る。'].join('\n');update()};
+el('reset').onclick=()=>{copy.value=initial;update()};
+el('print').onclick=()=>window.print();
+update();
+</script></body></html>
