@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>原稿から誌面へ｜ウェブオートラボ 制作例</title>
 <style>
 *{box-sizing:border-box}
@@ -37,7 +37,16 @@ textarea{padding:12px 14px;display:block;width:100%;font:16px/1.7 "Yu Gothic",Me
 .mast span{color:#a74428;font-weight:bold;font-size:12px;letter-spacing:.15em}
 h3{font-size:clamp(25px,8cqw,48px);line-height:1.4;margin:2px 0;letter-spacing:.08em}
 .serif,h3{font-family:"Yu Mincho",YuMincho,"Hiragino Mincho ProN","Noto Serif JP",serif}
-svg{width:23%;flex:none}
+.scene{display:block;width:100%;height:auto;margin:0 0 12px}
+.mast{padding:14px 0}
+.side{font-family:"Yu Mincho",YuMincho,serif;color:#174255;font-size:clamp(11px,3cqw,15px);text-align:right}
+.pdf{display:inline-block;color:#165562;font-size:14px;font-weight:bold;text-underline-offset:4px;padding:6px 0}
+.pdf:focus-visible{outline:3px solid #c6501f}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:490px){.bar .actions{width:100%;justify-content:space-between}.bar .actions button{font-size:13px}.side{font-size:11px}}
+@page{size:A4 portrait;margin:13mm}
+@media print{.scene{width:100%;max-height:72mm;object-fit:cover}.mast{padding:4mm 0}.sheet small{font-size:8pt}}
+
 article{display:grid;grid-template-columns:14% 1fr;align-items:start;border-top:1px solid #aeb5aa;padding:18px 0;break-inside:avoid}
 .number{font:italic 32px/1 Georgia,serif;color:#b8502e}.entry{min-width:0;overflow-wrap:anywhere}
 h4{font-size:clamp(18px,5cqw,28px);line-height:1.5;margin:0 0 7px}
@@ -50,13 +59,13 @@ footer{margin:18px 0}footer p{margin:0}
 .intro{margin-bottom:8px}textarea{height:192px}
 header span{font-size:12px}.jump{padding:8px 0}label{font-size:14px}
 .split{grid-template-columns:minmax(0,1fr)}main{padding:15px 4%}.mast{padding:15px 0}textarea{font-size:16px}header{gap:3px}.inset{padding:12px}.intro{font-size:14px}.entry p{font-size:14px}.number{font-size:26px}}
-@media print{.mobile{display:none}article.flag{background:white;box-shadow:none;padding-left:0}body,main,.sheet{background:white;padding:0;margin:0;box-shadow:none}.split{display:block}main>header,h1,.intro,.edit,.bar,footer{display:none}.sheet{padding:6mm}article{padding:8mm 0}.entry p{font-size:12pt}h4{font-size:17pt}h3{font-size:28pt}}
+@media print{.mobile{display:none}article.flag{background:white;box-shadow:none;padding-left:0}body,main,.sheet{background:white;padding:0;margin:0;box-shadow:none}.split{display:block}main>header,h1,.intro,.edit,.bar,footer{display:none}.sheet{padding:6mm}article{padding:4mm 0}.entry p{font-size:12pt}h4{font-size:17pt}h3{font-size:28pt}}
 </style>
 </head><body>
 <main>
 <header><b>ウェブオートラボ</b><span>自主制作例　／　編集作業の自動化</span></header>
 <h1>原稿から誌面の下書きをつくる</h1>
-<p class="intro">原稿を編集すると、見出し・本文・通し番号が誌面に反映されます。「校正例を試す」で、本文の抜けや見出しの重複を確認できます。</p>
+<p class="intro">原稿をまとめて貼り付けると、見出し・本文・通し番号が誌面に反映されます。「校正例を試す」で、抜けや重複を確認できます。</p>
 <a href="#preview" class="mobile">誌面の見本を見る ↓</a><div class="split" id="editor">
 <section class="edit">
 <div class="bar"><h2><span>01</span>原稿を編集</h2><button id="reset">見本に戻す</button></div>
@@ -72,18 +81,18 @@ header span{font-size:12px}.jump{padding:8px 0}label{font-size:14px}
 <p class="note">処理はブラウザ内で完結します。入力した文章の保存・送信は行いません。試用には架空の文章をお使いください。</p>
 </section>
 <section id="preview">
-<div class="bar"><h2><span>02</span>誌面プレビュー</h2><button id="print">印刷・PDF保存</button></div>
+<div class="bar"><h2><span>02</span>誌面プレビュー</h2><div class="actions"><a class="pdf" href="river-notes.pdf" target="_blank" rel="noopener">A4仕上がり見本（PDF）↗</a><button id="print">下書きを印刷</button></div></div>
 <div class="sheet">
 <div class="folio"><span>RIVER NOTES</span><span>VOL. 01　/　春</span></div>
 <div class="mast"><div><span>小さな散歩案内</span><h3>川辺の手帖</h3></div>
-<svg viewBox="0 0 120 98" aria-hidden="true"><circle cx="72" cy="34" r="30" fill="#df6d40"/><g stroke="#234864" fill="none" stroke-width="3"><path d="M3 66 Q25 15 60 54 Q92 19 117 66"/><path d="M3 70H117M13 78H87M37 86H111M9 94H65"/></g></svg></div>
+<div class="side">朝の渡し場から<br>午後の読書席まで</div></div><img class="scene" src="river.svg" alt="朝日を映す川と渡し舟" width="511" height="223">
 <div id="items"></div>
-<small>誌面の下書き　／　架空のまちを題材にした制作例</small>
+<small>誌面見本　／　架空の散歩案内</small>
 </div>
 <a href="#editor" class="mobile">↑ 原稿の編集に戻る</a>
 </section>
 </div>
-<footer><p>制作例・AI使用　／　原稿、地名、施設は架空です。</p><p>ブラウザの印刷機能を利用します。入稿用データの生成は対象外です。</p></footer>
+<footer><p>制作例・AI使用　／　原稿、地名、施設は架空です。</p><p>PDF見本は初期原稿を別途組版したものです。編集結果は「下書きを印刷」で出力できます。</p></footer>
 </main>
 <script>
 const el=id=>document.getElementById(id);
