@@ -6,67 +6,71 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#f8f6ef">
+<meta name="theme-color" content="#103e39">
 <title>EC商品データの検品｜ウェブオートラボ</title>
 <style>*{box-sizing:border-box}
-:root{
- --ink:#163636;--dim:#506462;--line:#d8dfd9;--teal:#065e50;--mint:#e2f2eb;
- --amber:#924109;--cream:#fff1d9;--bg:#f8f6ef;--card:#fff;--r:12px;
- --book:"Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;
-}
-.original{color:#345568;background:#edf4f7;padding:10px 15px;font-size:13px}
-.downloads .peek{padding:0;margin:10px 0 0;border-top:1px solid var(--line)}
-.peek summary{color:var(--teal);font-size:14px;padding:12px 0 1px}
-.peek[open] summary{margin-bottom:15px}.peek h3{font-size:14px}.peek pre{color:#23465a;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.75 Consolas,"Yu Gothic",monospace;padding:12px;background:#f4f8f9;border:1px solid #dde8ea;border-radius:8px;margin:7px 0 14px}
+:root{--ink:#173431;--dim:#536764;--line:#d9e1da;--teal:#076454;--mint:#e0f1ea;--amber:#90410c;--cream:#fff0da;--bg:#f5f3eb;--book:"Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;--margin:clamp(24px,4.3vw,68px);--wide:1224px;--pad:30px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure,pre{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;padding:0;background:none;appearance:none}
+button,a,summary{touch-action:manipulation;cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #317eae;outline-offset:3px}
+[hidden]{display:none!important}svg{display:block;flex:none}.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.wrap{width:min(var(--wide),100% - var(--margin) * 2);margin:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;margin:-1px;clip-path:inset(50%);white-space:nowrap}
+.mobile{display:none}.ok{color:var(--teal)}.warn{color:var(--amber)}
+/* 表紙 */
+.cover{color:#fffcf1;position:relative;isolation:isolate;background:radial-gradient(ellipse at 42% 120%,#1a6254,transparent 73%),linear-gradient(110deg,#0d3433,#10463f 50%,#092f31);padding-bottom:49px;overflow:hidden}
+.engraving{position:absolute;inset:0;width:100%;height:100%;color:#a6d3b7;opacity:.29;z-index:-1;mask-image:linear-gradient(115deg,#000,transparent 19%,transparent 38%,#000 58%,transparent 74%,#000 99%)}
+.nav,.brand,nav,nav a,.overview,.summary,.metric,.sheetbar,.tabbar,.tab,.caption,.row,.minor,.noteMeta,#context,#context span,.question,.primary,.feedback,.file,footer,footer a,summary{display:flex;align-items:center}
+.nav,.overview,.sheetbar,.noteMeta,footer{justify-content:space-between}
+.nav{height:68px;border-bottom:1px solid #dee4d744}
+.brand{gap:12px;font-size:17px;letter-spacing:.06em;font-weight:700}
+.brand svg{width:36px;height:36px}.brand span{color:#d7e5da;font-weight:500;border-left:1px solid #ffffff58;margin-left:6px;padding-left:18px;letter-spacing:.12em;font-size:12px}
+nav{gap:28px}nav a{gap:8px;font-size:14px;font-weight:600;min-height:40px}
+nav a:hover,.metric:hover,nav a:focus-visible,.metric:focus-visible{color:#f9d495}
+nav .save{border:1px solid #f7deaf94;padding:0 15px;color:#ffe3b1;border-radius:5px}
+nav .save .ico:last-child{display:none}.cover :focus-visible{outline-color:#fee3af}
+.overview{gap:28px;min-height:192px;padding:23px 0 29px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.15em;color:#efd098;display:flex;align-items:center;gap:13px}
+.eyebrow:before{content:'';width:30px;height:1px;background:currentColor}
+.eyebrow span{font-size:12px;letter-spacing:.075em;color:#dfebe1;padding-left:14px;border-left:1px solid #efe1b583}
+h1{font:600 clamp(36px,3.6vw,49px)/1.4 var(--book);letter-spacing:.05em;margin:7px 0 8px}
+h1 span{font-family:Georgia,"Times New Roman",serif;letter-spacing:.01em;margin-right:.1em}
+.lead{font-size:14px;letter-spacing:.02em;line-height:1.8;color:#e2eee8;text-wrap:balance}.lead span{display:inline-block}
+.summary{gap:clamp(20px,2.4vw,38px);flex:none;width:34.5%;min-width:342px;justify-content:center}
+.dial{position:relative;width:clamp(120px,10vw,148px);flex:none;display:grid;place-items:center}
+.ringArt{width:100%;color:#ffeac69c;transform:rotate(-.5deg)}
+.ringText{position:absolute;text-align:center;display:grid;font-size:12px;letter-spacing:.1em;line-height:1.3}
+.ringText strong{font:normal 34px/1.05 Georgia,serif;padding-left:7px}
+.ringText small{font:500 12px "Yu Gothic",sans-serif;margin-left:2px}
+.arc{stroke:#fcc274}.arc.accepted{stroke:#82d6ba}
+.legend{flex:1;max-width:219px}
+.metric{min-height:61px;gap:7px;font-size:15px;color:#fff;white-space:nowrap}
+.metric+.metric{border-top:1px solid #d2dcd44a}
+.metric strong{margin-left:auto;font:normal 35px/1 Georgia,serif;transform:translateY(-3px)}
+.metric .ico:first-child{width:19px;height:19px;color:#89dfbd}
+.metric.warn .ico:first-child{color:#ffc373}.metric .ico:last-child{margin-left:7px;width:16px;opacity:.85}
+.metric[aria-disabled=true]{pointer-events:none}.metric[aria-disabled=true] .ico:last-child{opacity:0}
+/* 見開き */
+.ledger{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(370px,36%);margin-top:-49px;scroll-margin-top:17px;
+ background:white;border-radius:12px;box-shadow:0 1px #d8d9cf,0 4px #fffefa,0 5px #ddded4,0 8px #fffefa,0 9px #d7d8ce,0 14px 27px -9px #40361c24,0 2px 9px #272a1812}
+#catalog,#inspector{min-width:0;scroll-margin-top:15px}
+#catalog{padding:0 var(--pad) 0 23px}
+.sheetbar{height:79px;gap:12px;position:relative}
+.bookTitle{font:700 23px/1.4 var(--book);letter-spacing:.085em;position:relative;padding-left:29px}
+.bookTitle:before{content:'';position:absolute;width:16px;height:47px;left:0;top:-23px;background:linear-gradient(90deg,#075346,#14816a 20%,#0b705e 75%,#085244);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)}
+#inspector .bookTitle:before{background:linear-gradient(90deg,#a66826,#e2af5d 25%,#d79b47 80%,#b47729)}
+.tabbar{gap:3px;border-radius:8px;padding:4px;background:#f0f3ef}
+.tab{gap:8px;justify-content:center;min-height:36px;padding:0 15px;white-space:nowrap;font-size:14px;color:#445b57;font-weight:700;border-radius:6px}
+.tab:hover:not(:disabled){background:#e3ebe5}.tab[aria-pressed=true],.tab[aria-pressed=true]:hover:not(:disabled){color:#fff;background:#14584e;box-shadow:0 1px 3px #103c3933}
+.count{font:600 13px/20px Arial,sans-serif;min-width:20px;border-radius:50%;background:#dae4df;color:#334d47}
+.tab[aria-pressed=true] .count{background:#ffffff25;color:#fff}
+.tab:disabled{color:#778882}
+.original{background:#f1f5f1;padding:8px 10px;font-size:13px}
 .facts{display:contents}
-body{background:radial-gradient(ellipse at 50% 0,#fffdf7 0,transparent 65%),var(--bg);margin:0;font:15px/1.64 "Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,system-ui,sans-serif;color:var(--ink);font-feature-settings:"palt" 0;font-variant-numeric:tabular-nums}
-h1,h2,h3,p,figure,dl,dd,ul{margin:0}h1,h2,h3,strong,b,th{font-weight:700}
-h1{font:700 clamp(32px,3.4vw,42px)/1.38 var(--book);letter-spacing:.035em}
-h1 span{font-family:Georgia,"Times New Roman",serif;letter-spacing:0;margin-right:.08em}
-h2{font-size:19px;line-height:1.5}h3{font-size:16px}
-a{color:var(--teal);text-underline-offset:4px}button,a{touch-action:manipulation}button{appearance:none;background:none;padding:0;border:0;color:inherit;font:inherit;cursor:pointer}
-button:disabled{cursor:default}button,a,summary{border-radius:6px}
-button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #2377af;outline-offset:3px}
-[hidden]{display:none!important}
-svg{display:block;flex:none}.ico{width:18px;height:18px}
-.wrap{max-width:1280px;margin:auto;padding:0 42px}
-header{background:#fffefa;border-bottom:1px solid #deddd2}.nav,.cluster,.brand,.tab,.btn,.row,.mini,.caption,.boxrow,.record,.sectiontop{display:flex;align-items:center}
-.nav,.boxrow,.sectiontop{justify-content:space-between;gap:12px}.nav{min-height:66px}.brand{font-weight:700;font-size:17px;letter-spacing:.045em;gap:10px}.brand svg{width:31px;height:35px}
-.brand small{font-size:13px;color:var(--dim);padding-left:15px;border-left:1px solid #d2dfe2;margin-left:5px;font-weight:500;letter-spacing:.04em}
-.cluster{gap:13px;flex-wrap:wrap}.btn{border:1px solid #bbcfcd;background:#fff;color:#195646;text-decoration:none;line-height:1.5;font-weight:700;gap:7px;font-size:14px;border-radius:8px;justify-content:center;min-height:43px;padding:9px 15px;text-align:center}
-.btn:not(:disabled):hover,.btn:focus-visible{background:#eff9f6;border-color:var(--teal)}
-.primary{color:white;border-color:var(--teal);background:var(--teal)}.primary:not(:disabled):hover,.primary:focus-visible{background:#064d40}.plain{border-color:transparent;background:transparent;color:var(--dim)}.btn:disabled{background:#f3f6f6;border-color:#d7e2e3;color:#607481}
-.nav .save{color:#125c50;background:none;border-color:#65998d}
-.nav .save:hover{background:#eff8f4}
-.overview{
- display:grid;align-items:center;grid-template-columns:minmax(400px,1.33fr) 1fr minmax(326px,33%);
- grid-template-areas:"intro art stats" "lead art stats";column-gap:14px;position:relative;
- min-height:188px;padding:22px 0 21px;
-}
-.intro{grid-area:intro;align-self:end}
-.tagline{display:flex;align-items:center;gap:10px;color:var(--teal);font-size:13px;font-weight:700;margin-bottom:6px;letter-spacing:.08em}
-.tagline:before{content:"";width:26px;height:2px;background:#b68c47}
-.tagline span{font-weight:500;font-size:12px;letter-spacing:.035em;padding:1px 7px;color:#655b49;border:1px solid #d4cbb8;border-radius:4px}
-.lead{grid-area:lead;color:#415655;font-size:14px;line-height:1.78;align-self:start;margin-top:6px;text-wrap:pretty}
-.still{grid-area:art;position:relative;align-self:stretch;pointer-events:none}
-.still:before{content:"";position:absolute;inset:-14px 0;background:radial-gradient(#ac996d66 .8px,transparent 1px) center/13px 13px;mask-image:radial-gradient(ellipse,#000 35%,transparent 73%)}
-.still img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-3deg);width:105%;max-width:306px;height:auto;filter:drop-shadow(0 7px 6px #5c422016)}
-.summary{grid-area:stats;position:relative;align-self:center;margin-left:18px;padding:6px 5px 6px 30px;border-left:1px solid #d8d3c4}
-.meter{display:flex;align-items:center;overflow:hidden;border-radius:3px;margin:12px 0 9px;mask:linear-gradient(90deg,#000 calc(100% - 4px),transparent 0) 0 0/12.5% 100%}
-.meter>*{height:11px}.yes{background:#127663}.no{background:#dc8a2f}
-.metric{font-size:15px;font-weight:700;gap:6px;display:flex;align-items:baseline;white-space:nowrap}
-.metric strong{font:600 36px/1 Georgia,"Times New Roman",serif;margin-left:4px}
-.ok{color:var(--teal)}.warn{color:var(--amber)}
-.muted,.caption{color:var(--dim);font-size:13px}.metric .ico{align-self:center}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(336px,33%);gap:20px;align-items:start}
-.panel{border-radius:var(--r);background:white;border:1px solid var(--line);box-shadow:0 5px 14px #3a402c05,0 1px 3px #3a402c08;min-width:0}
-#catalog,#inspector,#rules{scroll-margin-top:15px}
-.tabbar{padding:0 17px;display:flex;border-bottom:1px solid var(--line);gap:8px}
-.tab{gap:8px;min-height:58px;font-size:15px;font-weight:bold;padding:0 14px;color:var(--dim);border-radius:0;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
-.tab:hover{background:#f7fafa}.tab[aria-pressed=true]{color:var(--teal);border-bottom-color:var(--teal)}
-.count{padding:1px 8px;font-size:13px;font-weight:700;line-height:1.6;border-radius:6px;background:#edf1ee;color:var(--dim)}#tab1 .count{background:var(--mint);color:var(--teal)}#tab2 .count{background:var(--cream);color:var(--amber)}
-.grid{display:grid;align-items:center;grid-template-columns:7% minmax(170px,1fr) 14% 13% 8% 19% 18px;gap:0;min-height:68px;padding:0 16px;width:100%;font-size:15px;text-align:left;line-height:1.55;position:relative;border-radius:0;border-bottom:1px solid #e3e9e5;font-variant-numeric:tabular-nums}
-.head{min-height:40px;font-size:13px;background:#f5f7f4;color:#425a56;font-weight:600;border-bottom-color:#dfe6e0}
+.grid{display:grid;align-items:center;grid-template-columns:7% minmax(170px,1fr) 14% 13% 8% 19% 18px;gap:0;min-height:70px;padding:0 11px;width:100%;font-size:15px;text-align:left;line-height:1.55;position:relative;border-radius:0;border-bottom:1px solid #e3e9e5;font-variant-numeric:tabular-nums}
+.head{min-height:40px;font-size:13px;background:#f3f5f1;color:#425a56;font-weight:600;border-bottom-color:#dfe6e0}
 .sku{font:15px/1.4 Consolas,"SFMono-Regular",monospace;color:#354f4f;overflow-wrap:anywhere}
 .rid{font:14px Georgia,serif;color:#586c69;padding-left:8px}
 .num{text-align:right;padding-right:6px}.recordBtn .num{font-family:Arial,"Yu Gothic",Meiryo,sans-serif;font-weight:500}
@@ -78,82 +82,152 @@ mark{color:#813a08;font-weight:700;background:linear-gradient(transparent 66%,#f
 .name{word-break:normal;line-break:strict}.art{width:44px;height:44px;flex:none}
 .pill{display:inline-flex;gap:5px;align-items:center;font-size:13px;line-height:1.5;border-radius:6px;padding:4px 8px;font-weight:700}
 .pill.ok{background:var(--mint)}.pill.warn{background:var(--cream)}.pill .ico{width:15px;height:15px}
-.grid .arrow{color:#6d8186}.recordBtn:hover{background:#f6faf9}.recordBtn[aria-pressed=true]{background:#edf7f4;box-shadow:inset 4px 0 var(--teal)}.recordBtn[aria-pressed=true] .arrow{color:var(--teal)}
+.grid .arrow{color:#6d8186}.recordBtn:hover{background:#f6faf9}.recordBtn[aria-pressed=true]{background:#e8f5ef;box-shadow:inset 4px 0 var(--teal)}.recordBtn[aria-pressed=true] .arrow{color:var(--teal)}
 .recordBtn:focus-visible{outline-offset:-4px}
 #rows .grid:last-child{border-bottom:0}
-.caption{gap:6px;padding:12px 17px;border-top:1px solid var(--line);line-height:1.55}.caption svg{width:16px;height:16px}
-#inspector{padding:14px 21px 16px;border-top:4px solid var(--teal)}
-.kicker{font-size:13px;color:var(--teal);font-weight:700;letter-spacing:.04em}
-#inspector h2{margin:9px 0 5px;font-size:20px;overflow-wrap:anywhere}
-.copy{font-size:14px;line-height:1.8;color:#344e4f}
-.question{font-size:14px;line-height:1.75;margin-top:9px;font-weight:700}
-.detail-note{font-size:13px;align-items:baseline;gap:12px;margin-top:8px}
-.detail-note span{color:var(--dim);white-space:nowrap}
-.reviewbox{padding:12px 16px 13px;background:#fdf9ef;margin:13px 0 15px;border-radius:4px 4px 10px 4px;position:relative;border:1px solid #ebdfc6;box-shadow:0 2px 0 #e8dcc44f}
-.reviewbox:before,.reviewbox:after{content:"";position:absolute;border:1.7px solid #a57c39;transform:rotate(17deg);border-radius:9px;right:18px;top:-8px;width:11px;height:28px}
-.reviewbox:after{top:-3px;right:21px;width:5px;height:18px;border-top:0;border-radius:0 0 6px 6px}
-.reviewbox .sectiontop{font-size:13px;margin-bottom:7px;color:#6a512c;padding-right:25px}
-.diff{display:grid;grid-template-columns:1fr 20px 1fr;gap:5px;align-items:center;font:15px/1.5 Consolas,"Yu Gothic",Meiryo,monospace;color:#45514e}
-.diff .ico{color:#867555}.diff strong{color:var(--teal);text-align:right}.diff>*{overflow-wrap:anywhere}.diff span,.diff strong{white-space:pre-wrap}
-.change{font-size:13px;margin-top:8px;border-top:1px dashed #d8caaa;padding-top:8px;font-weight:600}
-#inspector .primary,#action .btn{width:100%;min-height:46px;font-size:15px;letter-spacing:.035em}
-.sidenote{font-size:12.5px;text-align:center;color:#4f6463;margin-top:8px;line-height:1.65}
-.feedback{display:flex;align-items:flex-start;gap:6px;background:#e7f5ef;color:#0a5e4c;font-size:14px;padding:10px 12px;border-radius:7px;margin:13px 0;line-height:1.6}
-.minor{color:#345966;text-decoration:underline;text-underline-offset:4px;min-height:41px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-#reset{font-size:13px;min-height:32px}#reset:disabled{text-decoration:none;color:#576c7d;opacity:.85}#reset .ico{width:15px}
-.row{justify-content:center;gap:10px;flex-wrap:wrap}.desc{font-size:14px;margin:10px auto;color:#415a6c}
-.splitrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.blank{text-align:center;padding:30px 18px}.blank .ico{width:30px;height:30px;margin:0 auto 10px;color:var(--teal)}
-.downloads{padding:20px 22px;margin-top:20px}.download-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:14px 0 0}
-.file{border-radius:9px;border:1px solid #d4e1e3;text-decoration:none;display:flex;align-items:center;gap:12px;padding:13px;color:var(--ink);min-width:0}
-.file b{display:block;line-height:1.45;font-size:15px}.file small{display:block;margin-top:4px;color:var(--dim);font-size:13px;line-height:1.5}
-.file>.ico{margin-left:auto;color:var(--teal)}.file:hover{border-color:var(--teal);background:#f6fbfa}
-.filetype{position:relative;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,0 100%);background:#e2f1eb;color:var(--teal);display:grid;place-items:center;font-family:Arial,sans-serif;font-weight:700;font-size:12px;width:46px;height:47px;border-radius:6px;flex:none}
-.filetype:before{content:"";position:absolute;right:0;top:0;width:11px;height:11px;border-bottom-left-radius:3px;background:currentColor;opacity:.34}
-#reviewFile .filetype{background:var(--cream);color:var(--amber)}
-.excel .filetype{background:#1a6658;color:white}.file[aria-disabled=true]{background:#f3f6f7;color:var(--dim);pointer-events:none}
-.fine{font-size:13px;color:var(--dim);margin-top:12px}
-details{margin-top:15px;padding:0 20px}summary{cursor:pointer;padding:14px 0;font-weight:650}.rules{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:20px;font-size:14px}.rules p{margin-top:6px;color:#425c6b;line-height:1.8}
-footer{display:flex;justify-content:space-between;gap:6px;font-size:12px;padding:20px 0 30px;color:#52697a;flex-wrap:wrap}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.mobile{display:none}
-@media(max-width:1160px){
- .wrap{padding:0 24px}.layout{gap:14px;grid-template-columns:minmax(0,1fr) 326px}
- .overview{grid-template-columns:minmax(352px,1.3fr) 1fr 326px;column-gap:8px;min-height:178px}.still img{max-width:294px}
- .summary{padding-left:20px;margin-left:9px}.metric strong{font-size:32px}
- .grid{font-size:14px;padding:0 10px;grid-template-columns:7% minmax(148px,1fr) 14% 13% 8% 19% 16px}
- .head{font-size:12px}.item{gap:7px}.art{width:38px;height:38px}.sku{font-size:14px}
- .pill{font-size:12px;padding:3px 5px}.file{gap:9px;padding:10px}#inspector{padding:15px}
+.caption{gap:6px;padding:15px 4px;border-top:1px solid var(--line);line-height:1.6;color:var(--dim);font-size:13px}.caption svg{width:16px;height:16px}
+
+.spine{position:absolute;z-index:1;pointer-events:none;grid-column:2;left:0;transform:translateX(-50%);top:0;height:100%;width:38px;display:flex;align-items:center;flex-direction:column;justify-content:space-between;padding:34px 0;
+background:linear-gradient(90deg,transparent,#6444180a 29%,#352b0c21 47%,#4e3f1d48 49%,#fff9 52%,#48321113 57%,transparent)}
+.spine i{width:33px;height:6px;border-radius:5px;background:linear-gradient(#926834,#f4dca8 26%,#ffefc8 42%,#bb935d 65%,#86602d);position:relative;box-shadow:0 2px 2px #4c38194a}
+.spine i:before,.spine i:after{content:'';width:10px;height:10px;top:-2px;position:absolute;z-index:-1;border-radius:50%;background:#484636;box-shadow:inset 0 2px 2px #221b11,0 0 0 1px #d5d3ca}
+.spine i:before{left:-2px}.spine i:after{right:-2px}
+/* 検品メモ */
+#inspector{border-radius:0 12px 12px 0;padding:0 27px 18px calc(var(--pad) + 3px);background:linear-gradient(#fffef9,#fdfbf2)}
+#inspector .sheetbar{border-bottom:1px solid #d9d6c7;height:79px}
+.minor{color:#3f6159;font-size:13px;gap:6px;min-height:39px;text-decoration:underline;text-underline-offset:4px}
+.minor[disabled]{color:#67766d;text-decoration:none}.minor .ico{width:16px}
+.noteContent{display:flow-root}
+@media(min-width:981px) and (min-height:560px){.noteContent{position:sticky;top:8px}}
+.noteMeta{font-size:12px;color:#57675f;margin:16px 0 10px;gap:5px;flex-wrap:wrap}
+#context{gap:9px}#context span{gap:5px;font-weight:700;font-size:13px}#context .ico{width:16px;height:16px}
+#detail{font-size:clamp(18px,1.55vw,21px);line-height:1.5;letter-spacing:.015em}
+.copy,.desc,.feedback{color:#37514e;font-size:14px;line-height:1.77;margin-top:7px;text-wrap:pretty}
+.question,.feedback{gap:8px;font-size:14px;font-weight:700;align-items:flex-start;line-height:1.7;margin-top:12px}
+.question .ico,.feedback .ico{margin-top:2px;color:var(--teal)}
+.reviewbox{margin:19px 0 21px;background:#ffffff9c;border-top:1px solid #d0c9b7;border-bottom:1px solid #d0c9b7}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+th,td{padding:9px 6px;border-bottom:1px solid #e6e1d2;line-height:1.5;overflow-wrap:anywhere}
+th{font-weight:600;font-size:13px}thead{background:#f3efe2;color:#554e3b}thead th{padding:6px;font-size:12px}
+tr:last-child td,tr:last-child th[scope=row]{border-bottom:0}
+td{font-family:Consolas,"Yu Gothic",Meiryo,monospace;font-size:15px;color:#4a5953}
+td:last-child{color:var(--teal);font-weight:bold}td .ico{width:16px;color:#90744c}
+.reviewbox th:nth-child(3),.reviewbox td:nth-child(3){width:20px;padding:0 2px}
+.primary{width:100%;border-radius:6px;justify-content:center;background:#075e4f;color:white;gap:12px;min-height:48px;font-weight:bold;letter-spacing:.03em;box-shadow:0 2px 3px #21432f26}
+.primary:hover{background:#043f36}.row{justify-content:center}.sidenote,.muted,.fine{margin-top:9px;font-size:12.5px;color:var(--dim);line-height:1.7}
+.sidenote{text-align:center}.desc{margin:0 0 12px}.feedback{color:var(--teal)}
+
+/* 納品と書式 */
+.downloads{display:grid;grid-template-columns:34% 1fr;gap:5%;scroll-margin-top:20px;margin-top:58px;padding:0 24px 38px}
+.fileIntro{position:relative}.fileIntro h2{font:700 clamp(21px,2.1vw,28px)/1.5 var(--book);letter-spacing:.065em}
+.fileIntro h2:before{content:'';display:block;width:42px;height:2px;background:#b48845;margin-bottom:14px}
+.fileIntro p{margin-top:12px;color:#455b54;font-size:14px;line-height:1.9}
+.fileIntro img{width:80%;max-width:295px;height:auto;margin:20px 0 0 4%;filter:drop-shadow(0 6px 5px #482f1017);transform:rotate(-4deg)}
+.fileList{min-width:0;border-top:2px solid var(--ink)}
+.file{border-bottom:1px solid #cdd1c5;gap:16px;min-height:80px;padding:10px 12px 10px 5px}
+.filetype{position:relative;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none;font:700 12px/1 Arial,sans-serif;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,0 100%);border-radius:3px;width:41px;height:46px}
+.filetype:before{position:absolute;content:'';background:#ffffff80;right:0;top:0;width:11px;height:11px}
+#readyFile .filetype{background:#30605c}#reviewFile .filetype{background:#865721}
+.file b,.file small{display:block}.file b{font-size:16px;line-height:1.5}.file small{color:var(--dim);margin-top:3px;font-size:13px}
+.file:hover{background:#fffdf7}.file>.ico,.get{color:var(--teal)}.get{margin-left:auto;font-size:14px;white-space:nowrap;font-weight:700;margin-right:-8px}
+summary{list-style:none;font-weight:700;gap:9px;color:var(--teal);min-height:48px;font-size:14px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'＋';margin-left:auto;font-size:20px;font-weight:400}
+[open]>summary:after{content:'−'}
+.peek h3{margin:12px 0 5px;font-size:15px}
+.exportTable{margin:6px 0 16px;background:#fffefa;border-bottom:1px solid #d0dacf}
+.exportTable caption{text-align:left;padding:0 0 7px;font-weight:bold;letter-spacing:.04em}
+.exportTable th,.exportTable td{padding:7px 9px;font:13px/1.6 "Yu Gothic",Meiryo,sans-serif;border-bottom:1px solid #e0e5dc}
+.exportTable th{background:#e3ede5;font-weight:700;color:#1e5041}
+.exportTable .amount{text-align:right}
+.exportTable td.amount{font:14px/1.5 Consolas,monospace}
+.exportTable td:last-child:not(.amount){color:#623e1c}
+.exportTable .empty{color:var(--amber);font-weight:700}
+.sourceText{border-block:1px solid #d3d7ce;margin:13px 0}
+.sourceText summary{font-size:13px;min-height:42px}
+@media(max-width:1080px) and (min-width:761px),(max-width:620px){
+ .exportTable,.exportTable tbody,.exportTable caption{display:block}
+ .exportTable caption{background:var(--bg)}
+ .exportTable thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .exportTable tr{display:grid;grid-template-columns:1fr 1.6fr;padding:9px 12px;border-bottom:1px solid #dce3da}
+ .exportTable tr:nth-child(even){background:#edf2ea}
+ .exportTable tr td,.exportTable td.amount{border:0;text-align:left;padding:4px;font:14px/1.5 "Yu Gothic",Meiryo,sans-serif;color:var(--ink)}
+ .exportTable td:before{content:attr(data-col);display:block;font-size:11px;letter-spacing:.03em;color:var(--dim);font-weight:600}
+}
+.peek pre{font:13px/1.8 Consolas,"Yu Gothic",monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#fffef8;color:#244844;border:1px solid #e7e4d7;padding:14px}
+.fine{margin-top:5px;font-size:13px}
+#rules{scroll-margin-top:18px;border-top:1px solid #c4cbbf;border-bottom:1px solid #c4cbbf;padding:0 24px}
+#rules summary{font-size:16px;min-height:65px;color:var(--ink)}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:26px 56px;padding:15px 0 30px;counter-reset:rule}
+.rules div{position:relative;padding-left:38px;counter-increment:rule}
+.rules div:before{content:counter(rule,decimal-leading-zero);position:absolute;left:0;top:1px;font:italic 20px Georgia,serif;color:#906a31}
+.rules h3{font-size:16px}.rules p{font-size:14px;margin-top:6px;color:#455550;line-height:1.85}
+footer{padding:27px 24px 36px;font-size:13px;color:var(--dim);gap:14px;flex-wrap:wrap}footer a{gap:6px;color:var(--teal)}
+@media(min-width:981px){
+ #return:not(:focus-visible){position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)}
+}
+@media(min-width:981px) and (max-width:1190px){
+ :root{--margin:23px;--pad:25px}.ledger{grid-template-columns:minmax(0,1fr) minmax(339px,36%)}
+ #catalog{padding-left:14px}#inspector{padding-right:16px}
+ .tab{gap:5px;padding:0 10px}.grid{grid-template-columns:7% minmax(144px,1fr) 14% 13% 8% 19% 16px;font-size:14px;padding:0 6px}
+ .head{font-size:12px}.item{gap:7px}.art{width:36px;height:36px}
+ .sku{font-size:14px}.pill{font-size:12px;padding:3px 4px;gap:3px}
+ .caption{font-size:12px}.bookTitle{font-size:21px}
+ td{font-size:14px;padding:9px 4px}th{padding:9px 4px;font-size:12px}
+ .lead{max-width:515px}.summary{min-width:328px}
 }
 @media(max-width:980px){
- .wrap{padding:0 22px}.overview{grid-template-columns:330px 1fr 265px;column-gap:7px}
- .metric{font-size:14px;gap:4px}.metric strong{font-size:28px;margin-left:0}
- .summary{padding-left:13px;margin-left:5px}.lead{font-size:13px}.still img{max-width:282px}
- .layout{grid-template-columns:1fr;gap:15px}.mobile{display:inline-flex}
- .grid{grid-template-columns:8% minmax(160px,1fr) 14% 14% 10% 20% 18px;font-size:14px}.head{font-size:12px}
- .download-grid{grid-template-columns:1fr 1fr}.excel{grid-column:1/-1}.art{width:40px;height:40px}
- #inspector{padding:18px}.splitrow{max-width:540px}.diff strong{text-align:left}.diff{grid-template-columns:1fr 22px 1.4fr}
- .sidenote{text-align:center}.nav{min-height:64px}
+ :root{--margin:22px;--pad:22px}.mobile{display:inline-flex}
+ .ledger{grid-template-columns:1fr}.sheetbar,#inspector .sheetbar{height:70px}
+ #catalog{padding:0 var(--pad) 14px}#inspector{border-radius:0 0 12px 12px;padding:10px var(--pad) 18px}
+ .bookTitle:before{top:-20px;height:43px}
+ #inspector .bookTitle:before{height:22px;width:5px;top:4px;clip-path:none}
+ #inspector .bookTitle{padding-left:14px}
+ .spine{grid-column:1;grid-row:2;top:0;left:0;transform:translateY(-50%);width:100%;height:36px;flex-direction:row;padding:0 6%;background:linear-gradient(transparent,#6444180a 33%,#583d1430 49%,#fff2 52%,transparent 85%)}
+ .spine i{transform:rotate(90deg);width:28px}.detail-note{font-size:13px;margin-bottom:8px;gap:10px}
+ .detail-note span{color:var(--dim)}.overview{gap:15px;min-height:176px}
+ .summary{min-width:275px;gap:12px}.dial{width:108px}.metric{font-size:14px;gap:5px;min-height:53px}.metric .ico:last-child{margin-left:0}
+ .metric strong{font-size:29px}.lead{font-size:13.5px}
+ .grid{font-size:14px;grid-template-columns:7% minmax(149px,1fr) 14% 13% 8% 19% 16px;padding:0 8px}
+ .head{font-size:12px}.item{gap:7px}.art{width:38px;height:38px}.pill{padding:4px;font-size:12px}
+ .nav{height:62px}nav{gap:16px}.brand span{display:none}.tab{padding:0 13px}
+ .downloads{padding-inline:6px;gap:3%;grid-template-columns:36% 1fr}
 }
-@media(max-width:800px){
- .overview{grid-template-columns:1fr 285px;grid-template-areas:"intro art" "lead art" "stats stats";padding:21px 0 17px;min-height:0}
- .summary{padding:14px 0 0;margin:16px 0 0;border:0;border-top:1px solid #dedcd0}
- .still img{width:93%;max-width:246px;left:54%}
- .meter{margin:7px 0}.metric strong{font-size:25px}.meter>*{height:8px}
-}
-@media(max-width:750px){
- .wrap{padding:0 14px}.brand small{display:none}.btn{padding:8px 11px}.cluster{gap:6px}
- .rules{grid-template-columns:1fr;gap:15px}.nav .plain{display:none}
- .lead{font-size:14px}.tagline{margin-bottom:3px}.sectiontop{gap:5px}
- .overview{grid-template-columns:1fr 35%;grid-template-areas:"intro art" "lead lead" "stats stats"}
- .still img{max-width:175px;left:50%}.tagline{gap:7px;letter-spacing:.025em}.tagline:before{width:18px}
- .summary{padding:11px 0 0;margin:11px 0 0}.overview h1{font-size:clamp(24px,5.9vw,31px)}
+@media(max-width:760px){
+ :root{--margin:15px;--pad:14px}
+ .brand{font-size:15px;gap:7px}.brand svg{width:30px}nav .navlink:first-child{display:none}
+ .overview{display:block;padding:22px 0}.intro{width:100%}.lead{font-size:14px;text-wrap:pretty}
+ .summary{width:100%;min-width:0;gap:18px;justify-content:flex-start;margin-top:13px}
+ .dial{width:86px}.ringText{font-size:10px}.ringText strong{font-size:23px}.ringText small{font-size:10px}
+ .legend{display:flex;flex:1;justify-content:space-around;max-width:none;gap:13px}
+ .metric{gap:6px;min-height:44px;flex:1;justify-content:center}
+ .metric+.metric{border-top:none;border-left:1px solid #d2dcd44a;padding-left:14px}
+ .metric strong{margin-left:5px}.tab{font-size:13px;min-height:35px;padding:0 10px}
+ .downloads{grid-template-columns:1fr;gap:17px;padding:0 0 28px;margin-top:44px}
+ .fileIntro img{position:absolute;width:27%;max-width:165px;right:2%;top:6%;margin:0}
+ .fileIntro p{font-size:13px;line-height:1.7;margin-top:7px;max-width:72%}.fileIntro h2:before{margin-bottom:9px}
+ .rules{grid-template-columns:1fr;gap:18px;padding-top:4px}
+ #rules,footer{padding-inline:4px}
 }
 @media(max-width:675px){
- .overview{padding:19px 0 16px;grid-template-columns:minmax(0,1fr) 28%}
- .intro h1{font-size:clamp(21px,6.05vw,31px)}
- .still img{width:106%}
- .lead{font-size:13.5px;margin-top:9px;line-height:1.65}.tagline{font-size:12px;letter-spacing:.025em}
- .tagline span{font-size:11px;padding:0 5px}.tagline:before{display:none}.tagline{margin-bottom:5px}
- .summary .boxrow{padding-right:3px}
+ .nav{height:55px}.nav .save{min-height:35px;font-size:13px;padding:0 10px;gap:6px}nav .navlink{display:none}
+ .eyebrow{font-size:12px;gap:9px;letter-spacing:.08em}.eyebrow span{font-size:11px;padding-left:9px}.eyebrow:before{width:18px}
+ h1{font-size:clamp(26px,7.25vw,35px);margin:6px 0 7px}.lead{line-height:1.65;font-size:13px;letter-spacing:0}
+ .summary{gap:6px;margin-top:8px}.legend{gap:0}.metric{font-size:13px;gap:4px}.metric:first-child{flex:1.12}.metric strong{transform:translateY(-2px)}
+ .metric .ico:first-child{width:15px;height:15px}.metric strong{font-size:25px;margin-left:1px}
+ .metric+.metric{padding-left:4px}.metric .ico:last-child{width:12px}
+ .dial{width:76px}.ringText strong{font-size:20px}.ringText{font-size:10px}
+ .overview{padding:18px 0 14px}.ledger{border-radius:9px}
+ #catalog{padding-inline:0}.sheetbar{height:auto;gap:12px;display:block;padding:14px var(--pad) 12px}
+ .bookTitle{font-size:19px;padding-left:23px}.bookTitle:before{height:35px;width:13px;top:-14px}
+ #inspector .sheetbar{display:flex;height:55px;padding:0}
+ .tabbar{margin-top:10px}.tab{padding:0 5px;flex:1;gap:6px}.count{font-size:12px;min-width:18px;line-height:18px}
+ .noteMeta{margin:12px 0 6px}.minor{min-height:40px}.primary{font-size:14px}
+ .caption{font-size:12px;padding:10px 13px}.caption svg{width:15px}
+ .file{padding:10px 3px;gap:11px;min-height:72px}.file b{font-size:14px}.file small{font-size:12px}
+ .filetype{width:36px;height:42px;font-size:11px}.get{font-size:13px;margin-right:-5px}
+ .fileIntro img{width:28%;max-width:150px;top:15%}
+ footer{padding-top:17px;font-size:12px}
  .head{display:none}
  .grid{grid-template-columns:44px minmax(0,1fr) 95px 16px;grid-template-rows:auto auto;padding:9px 11px;column-gap:7px;row-gap:2px;min-height:80px}
  .grid .item{display:contents}.art{grid-row:1;grid-column:1;width:40px;height:40px;justify-self:center}
@@ -164,22 +238,37 @@ footer{display:flex;justify-content:space-between;gap:6px;font-size:12px;padding
  .num:before,.sku:before{font:12px "Yu Gothic",Meiryo,sans-serif;color:var(--dim)}
  .sku:before{content:'品番 '}.yen:before{content:'税込 '}.qty:before{content:'在庫 '}
  .grid .status{grid-column:3;grid-row:1;justify-content:end}.arrow{grid-column:4;grid-row:1/3}
-.tabbar{padding:0 5px;gap:0}.tab{justify-content:center;flex:1;min-height:51px;padding:0 3px;gap:5px;font-size:14px}.count{padding:1px 6px;font-size:12px}.download-grid{grid-template-columns:1fr;gap:9px}.file{padding:10px 13px;gap:11px}.downloads{padding:15px}.downloads .sectiontop{align-items:start;flex-direction:column}h2{font-size:17px}.caption{padding:10px 11px;font-size:12px}.brand{gap:6px;font-size:15px}.brand svg{width:25px}.nav .save{font-size:13px;min-height:40px}.nav{gap:6px}.boxrow{gap:6px}.summary .muted{font-size:12px}.btn .wide{display:none}.lead{line-height:1.7}
-.actions{display:block}.sidenote{text-align:center}.diff{grid-template-columns:1fr 15px 1fr;font-size:13px}.diff strong{text-align:right}.diff .ico{width:15px}.reviewbox{padding:12px}.metric{font-size:13px;gap:4px}#inspector h2{font-size:18px}.file b{font-size:14px}}
-@media(max-width:385px){.wrap{padding:0 10px}.brand{font-size:14px}.grid{grid-template-columns:35px 1fr 77px 12px;gap:3px 5px;padding:8px 8px}.facts{grid-template-columns:minmax(86px,1fr) minmax(69px,.9fr) minmax(47px,.68fr)}.art{width:34px;height:34px}.rid{font-size:10px}.name{font-size:14px}.pill{font-size:11.5px;padding:4px}.pill .ico{display:none}.nav .save{font-size:12px;padding:6px 9px}.btn .ico{width:16px}.tab{font-size:13px}.arrow{width:13px}.metric strong{font-size:23px}.metric .ico{width:15px}.file{padding:8px}.tagline{font-size:11px}.overview h1{font-size:clamp(21px,6.05vw,23px)}.overview{grid-template-columns:minmax(0,1fr) 26%}.still img{width:108%}.filetype{width:40px}}
-@media(max-width:354px){
+
+ .grid .name{font-weight:bold}.pill{white-space:nowrap}
+}
+@media(max-width:410px){
+ :root{--margin:11px;--pad:13px}.grid{grid-template-columns:35px 1fr 77px 12px;gap:3px 5px;padding:8px 8px}
+ .facts{grid-template-columns:minmax(86px,1fr) minmax(69px,.9fr) minmax(47px,.68fr)}
+ .art{width:34px;height:34px}.rid{font-size:10px}.name{font-size:14px}.pill{font-size:11.5px;padding:4px}.pill .ico{display:none}
+ .brand{font-size:14px;letter-spacing:.03em}.metric{gap:3px}.tab{gap:4px;padding:0 2px}
+ td{font-size:14px;padding:8px 4px}th{font-size:12px;padding:8px 4px}
+ .fileIntro h2{font-size:20px}.fileIntro img{width:26%}
+}
+@media(max-width:359px){
+ :root{--margin:9px;--pad:10px}.brand svg{width:25px}.brand{font-size:13px}
+ .nav .save{font-size:12px;padding:0 7px}.overview{padding-top:16px}.lead{font-size:12.5px}
+ .metric{font-size:12px}.metric .ico:first-child{display:none}.ringText{font-size:9px}.ringText strong{font-size:19px}
+ .dial{width:69px}.tab{font-size:12px;gap:3px}
  .facts{grid-template-columns:1fr 70px 47px}.sku,.num{font-size:13px}.num:before,.sku:before{font-size:11px}
- .overview{grid-template-columns:minmax(0,1fr) 22%}.overview h1{font-size:21px}.still img{width:112%}.nav .kind{display:none}
- .lead{font-size:12.75px}.tab{font-size:12.5px}.nav .save{padding:6px;gap:4px}.brand{font-size:13px;letter-spacing:0}
- .pill{font-size:11.5px}.diff{font-size:13px}.btn{letter-spacing:0!important}
+ .fileIntro h2{font-size:18px}.get{display:none}.file>.ico{margin-left:auto}.file small{font-size:11.5px}
+ .copy,.question{font-size:13px}#detail{font-size:17px}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
- .tab,.btn,.recordBtn,.file{transition:background-color .15s,border-color .15s}
- .recordBtn .art,.recordBtn .arrow,.file>.ico{transition:transform .18s ease-out}
- .recordBtn:hover .art{transform:translateY(-2px) rotate(4deg)}
- .recordBtn:hover .arrow{transform:translateX(2px)}.file:hover>.ico{transform:translateY(2px)}
+ .nav a,.tab,.primary,.recordBtn,.file,.metric{transition:background-color .17s,color .17s}
+ .art,.arrow,.metric .ico:last-child,.file>.ico{transition:transform .18s ease-out}
+ .recordBtn:hover .art{transform:translateY(-2px) rotate(4deg)}.recordBtn:hover .arrow,.metric:hover .ico:last-child{transform:translateX(2px)}
+ .file:hover>.ico{transform:translateY(2px)}.arc{transition:stroke .35s}
+ #detailBody{animation:enter .2s ease-out}
+ @keyframes enter{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}
 }
-@media print{.still{display:none}.overview{grid-template-columns:1fr 270px;grid-template-areas:"intro stats" "lead stats";min-height:0}body{background:white}header,.actions,.downloads,.tabbar,.mobile,#inspector,details,.arrow,footer{display:none!important}.layout{display:block}.wrap{padding:0}.panel{box-shadow:none}.grid{break-inside:avoid}.overview{padding:8px 0}.head{display:grid}.grid{grid-template-columns:7% 1fr 16% 13% 10% 20% 0}.grid[aria-pressed=true]{box-shadow:none}}
+@media print{body{background:white}.nav,.spine,.downloads,.mobile,#inspector,details,.arrow,footer,.engraving,.dial,.tabbar,.lead{display:none!important}
+ .wrap{width:100%}.cover{padding:0;color:black;background:none}.overview{min-height:0;padding:10px 0}.ledger{display:block;margin:0;box-shadow:none}.metric,.eyebrow,.eyebrow span{color:black}
+ .bookTitle{padding:0}.bookTitle:before{display:none}.grid{break-inside:avoid}.head{display:grid}.grid[aria-pressed=true]{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -193,67 +282,86 @@ footer{display:flex;justify-content:space-between;gap:6px;font-size:12px;padding
 <symbol id="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="m7.8 12 3 3 5.5-6"/></symbol>
 <symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 6.8V13m0 3.5v.4"/></symbol>
 <symbol id="back" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+<symbol id="rowsIcon" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol>
+<symbol id="memo" viewBox="0 0 24 24"><path d="M20 13v7H4V4h7M9 15l1-4L19 2l3 3-9 9-4 1zm8-11 3 3"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M2 18V5h8l2 3h9v3M2 19l2-8h18l-2 8H2Z"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-4v.5"/></symbol>
+<symbol id="preview" viewBox="0 0 24 24"><path d="M2 12C5 6 8 5 12 5s7 1 10 7c-3 6-6 7-10 7S5 18 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="markBrand" viewBox="0 0 38 38"><path d="M19 10C14 6 8 5 2 6v22c6-1 12 0 17 4 5-4 11-5 17-4V6c-6-1-12 0-17 4Zm0 0v22M7 12l7 2m-7 4 7 2m-7 4 7 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m23 18 3 3 6-9" fill="none" stroke="#edc480" stroke-linecap="round" stroke-width="2.6"/></symbol>
 </defs></svg>
-<header><div class="wrap nav">
-<div class="brand"><svg viewBox="0 0 32 36" aria-hidden="true"><rect x="2" y="1" width="24" height="32" rx="5" fill="#18334a"/><path d="M8 9H19M8 15H15M8 21H11" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="23" cy="25" r="10" fill="#fff"/><circle cx="23" cy="25" r="8.5" fill="#0b7965"/><path d="m19 25 3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ウェブオートラボ<small>制作例</small></div>
-<div class="cluster">
-<a id="openRules" class="btn plain" href="#rules"><svg class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#book"/></svg>検品ルール</a>
-<a class="btn save" href="inspection.xlsx" download="商品検品表_初回.xlsx" aria-label="初回の検品表をダウンロード（Excel）"><svg class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><use href="#down"/></svg><span>初回検品表<span class="wide">を保存</span><span class="kind">（Excel）</span></span></a>
-</div></div></header>
-<main class="wrap">
-<section class="overview" aria-labelledby="title">
-<div class="intro"><p class="tagline">文具メーカーの商品台帳<span>架空データ</span></p>
-<h1 id="title"><span>EC</span>商品データの検品</h1></div>
-<p class="lead">商品を選ぶと、保留理由と修正例が分かります。<br>回答例を使って再検品できます。</p>
-<div class="still" aria-hidden="true"><img src="stationery.webp" alt="" width="800" height="400"></div>
-<div class="summary"><div class="boxrow">
-<span class="metric ok"><svg aria-hidden="true" class="ico" fill="none" stroke="currentColor" stroke-width="2"><use href="#tick"/></svg>取込候補 <strong id="pass">3</strong>件</span>
-<span class="metric warn"><svg aria-hidden="true" class="ico" fill="none" stroke="currentColor" stroke-width="2"><use href="#alert"/></svg>要確認 <strong id="hold">5</strong>件</span></div>
-<div class="meter" aria-hidden="true"><div class="yes" id="yes" style="flex:3"></div><div id="no" class="no" style="flex:5"></div></div>
-<div class="boxrow muted"><span>元台帳 8件</span><span id="stage">確認事項 4項目</span></div></div>
+<div class="cover" id="top">
+<svg class="engraving" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1700 285" fill="none">
+<defs><path id="wave" d="M-220 293C260 492 355 66 805 203S1380 175 1570 52 2010 57 2020 90"/><path id="wave2" d="M-100 128Q70 56 263 240T934 197 1590 72T2030 32"/></defs>
+<g stroke="currentColor" stroke-width=".72"><use href="#wave" transform="rotate(0 1070 244)"/><use href="#wave" transform="rotate(-0.96 1070 244)"/><use href="#wave" transform="rotate(-1.92 1070 244)"/><use href="#wave" transform="rotate(-2.88 1070 244)"/><use href="#wave" transform="rotate(-3.84 1070 244)"/><use href="#wave" transform="rotate(-4.8 1070 244)"/><use href="#wave" transform="rotate(-5.76 1070 244)"/><use href="#wave" transform="rotate(-6.72 1070 244)"/><use href="#wave" transform="rotate(-7.68 1070 244)"/><use href="#wave" transform="rotate(-8.64 1070 244)"/><use href="#wave" transform="rotate(-9.6 1070 244)"/><use href="#wave" transform="rotate(-10.559999999999999 1070 244)"/><use href="#wave" transform="rotate(-11.52 1070 244)"/><use href="#wave" transform="rotate(-12.48 1070 244)"/><use href="#wave" transform="rotate(-13.44 1070 244)"/><use href="#wave" transform="rotate(-14.399999999999999 1070 244)"/><use href="#wave" transform="rotate(-15.36 1070 244)"/><use href="#wave" transform="rotate(-16.32 1070 244)"/><use href="#wave" transform="rotate(-17.28 1070 244)"/><use href="#wave" transform="rotate(-18.24 1070 244)"/></g>
+<g stroke="#debd76" stroke-width=".72" opacity=".63"><use href="#wave2" transform="rotate(0 690 255)"/><use href="#wave2" transform="rotate(0.6 690 255)"/><use href="#wave2" transform="rotate(1.2 690 255)"/><use href="#wave2" transform="rotate(1.7999999999999998 690 255)"/><use href="#wave2" transform="rotate(2.4 690 255)"/><use href="#wave2" transform="rotate(3 690 255)"/><use href="#wave2" transform="rotate(3.5999999999999996 690 255)"/><use href="#wave2" transform="rotate(4.2 690 255)"/><use href="#wave2" transform="rotate(4.8 690 255)"/><use href="#wave2" transform="rotate(5.3999999999999995 690 255)"/><use href="#wave2" transform="rotate(6 690 255)"/></g></svg>
+<header class="nav wrap"><div class="brand"><svg aria-hidden="true" viewBox="0 0 38 38"><use href="#markBrand"/></svg>ウェブオートラボ<span>制作見本</span></div>
+<nav aria-label="ページ内メニュー"><a class="navlink" href="#ledger"><svg aria-hidden="true" class="ico "><use href="#rowsIcon"/></svg>検品結果</a><a class="navlink" id="openRules" href="#rules"><svg aria-hidden="true" class="ico "><use href="#book"/></svg>検品ルール</a><a class="save" href="#files"><svg aria-hidden="true" class="ico "><use href="#folder"/></svg>納品ファイル<svg aria-hidden="true" class="ico "><use href="#down"/></svg></a></nav>
+</header>
+<section class="overview wrap" aria-labelledby="title">
+<div class="intro">
+<p class="eyebrow">文具メーカーの商品台帳<span>架空データ</span></p>
+<h1 id="title"><span>EC</span>商品データの検品</h1>
+<p class="lead"><span>商品を選ぶと、保留理由と修正例が分かります。</span><span>回答例で再検品し、結果をCSVで保存できます。</span></p>
+</div>
+<div class="summary" aria-label="検品結果の集計">
+<div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true" class="ringArt"><circle cx="60" cy="60" r="56" stroke-width=".7" stroke="currentColor" stroke-dasharray="1 4" fill="none"/><g fill="none" stroke-width="9" stroke-linecap="round"><circle cx="60" cy="60" r="46" pathLength="360" stroke-dasharray="30 330" class="arc accepted" transform="rotate(-82.5 60 60)"/><circle cx="60" cy="60" r="46" pathLength="360" stroke-dasharray="30 330" class="arc accepted" transform="rotate(-37.5 60 60)"/><circle cx="60" cy="60" r="46" pathLength="360" stroke-dasharray="30 330" class="arc accepted" transform="rotate(7.5 60 60)"/><circle cx="60" cy="60" r="46" pathLength="360" stroke-dasharray="30 330" class="arc" transform="rotate(52.5 60 60)"/><circle cx="60" cy="60" r="46" pathLength="360" stroke-dasharray="30 330" class="arc" transform="rotate(97.5 60 60)"/><circle cx="60" cy="60" r="46" pathLength="360" stroke-dasharray="30 330" class="arc" transform="rotate(142.5 60 60)"/><circle cx="60" cy="60" r="46" pathLength="360" stroke-dasharray="30 330" class="arc" transform="rotate(187.5 60 60)"/><circle cx="60" cy="60" r="46" pathLength="360" stroke-dasharray="30 330" class="arc" transform="rotate(232.5 60 60)"/></g></svg><div class="ringText"><span>元台帳</span><strong>8<small>件</small></strong></div></div>
+<div class="legend">
+<a href="#ledger" id="showReady" class="metric ok"><svg aria-hidden="true" class="ico "><use href="#tick"/></svg>取込候補<strong id="pass">3</strong>件<svg aria-hidden="true" class="ico "><use href="#next"/></svg></a>
+<a href="#ledger" id="showHeld" class="metric warn"><svg aria-hidden="true" class="ico "><use href="#alert"/></svg>要確認<strong id="hold">5</strong>件<svg aria-hidden="true" class="ico "><use href="#next"/></svg></a>
+</div>
+</div>
 </section>
+</div>
+<main class="wrap">
 <noscript>この見本の操作にはJavaScriptが必要です。初回の検品結果はExcelとCSVで確認できます。</noscript>
-<div class="layout">
-<section class="panel" id="catalog" aria-label="商品一覧" tabindex="-1">
+<div class="ledger" id="ledger">
+<section id="catalog" aria-labelledby="catalogTitle" tabindex="-1">
+<div class="sheetbar">
+<h2 class="bookTitle" id="catalogTitle">商品一覧</h2>
 <div class="tabbar" role="group" aria-label="表示するデータ">
 <button id="tab0" class="tab" aria-pressed="false" aria-controls="rows">元台帳 <span class="count">8</span></button>
 <button id="tab1" class="tab" aria-pressed="false" aria-controls="rows">取込候補 <span class="count">3</span></button>
 <button id="tab2" class="tab" aria-pressed="true" aria-controls="rows">要確認 <span class="count">5</span></button>
-</div>
-<p class="original" id="original" hidden>この一覧は初回の値と判定です。回答後の結果は「取込候補」と「要確認」で確認できます。</p>
+</div></div>
+<p class="original" id="original" hidden>元台帳には初回の値と判定を表示しています。再検品の結果は「取込候補」と「要確認」で確認できます。</p>
 <div class="grid head" aria-hidden="true"><span>元No.</span><span>商品名</span><span>品番</span><span class="num">税込価格</span><span class="num">在庫</span><span class="status" id="reason">保留理由</span><span></span></div>
 <div id="rows"></div>
-<p class="caption" id="caption">元No.は見出しを除いた、元台帳の明細番号です。</p>
+<p class="caption" id="caption">元No.は元台帳での明細番号です。</p>
 </section>
-<section class="panel" id="inspector" aria-labelledby="detail" tabindex="-1">
-<div class="sectiontop"><span class="kicker" id="context">検品の詳細</span><button class="minor" id="reset" disabled><svg class="ico" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><use href="#undo"/></svg>初期化</button></div>
+<div class="spine" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<section id="inspector" aria-labelledby="detail" tabindex="-1">
+<div class="sheetbar"><h2 class="bookTitle">検品メモ</h2><button class="minor" id="reset" disabled><svg aria-hidden="true" class="ico "><use href="#undo"/></svg>初期化</button></div>
+<div class="noteContent"><div class="noteMeta"><span id="context"></span><span id="stage"></span></div>
 <p class="detail-note mobile"><b id="subject"></b><span id="pending"></span></p>
 <div id="detailBody"></div>
-<div class="row"><button id="return" class="minor mobile"><svg class="ico" aria-hidden="true" stroke="currentColor" stroke-width="1.8" fill="none"><use href="#back"/></svg>商品一覧に戻る</button></div>
+<div class="row"><button id="return" class="minor mobile"><svg aria-hidden="true" class="ico "><use href="#back"/></svg>商品一覧に戻る</button></div></div>
 </section>
 </div>
 <div class="sr" id="live" role="status" aria-atomic="true"></div>
-<section class="panel downloads" aria-labelledby="files">
-<div class="sectiontop"><h2 id="files">納品ファイルの見本</h2><span class="muted">CSVは画面の再検品結果を反映します。</span></div>
-<div class="download-grid">
-<a class="file excel" id="xlsx" href="inspection.xlsx" download="商品検品表_初回.xlsx"><span class="filetype">XLSX</span><span><b>初回の検品表・回答欄</b><small>全8件の初回判定を収録</small></span></a>
-<a class="file" id="readyFile" href="ready.csv" download="ready.csv"><span class="filetype">CSV</span><span><b>取込候補 <span id="csvOk">3件</span></b><small id="readyDesc">整形済みの商品データ</small></span></a>
-<a class="file" id="reviewFile" href="review.csv" download="review.csv"><span class="filetype">CSV</span><span><b>要確認 <span id="csvHold">5件</span></b><small id="reviewDesc">元No.・商品情報・保留理由</small></span></a>
-</div>
-<p class="fine">CSVはUTF-8（BOM付き）です。Excelでは「データ」からCSVを読み込み、品番列を文字列に指定してください。先頭の0を保持できます。</p>
-<details class="peek"><summary>保存前にCSVの内容を見る</summary>
+<section class="downloads" aria-labelledby="fileHeading" id="files">
+<div class="fileIntro"><h2 id="fileHeading">納品ファイルの見本</h2>
+<p>Excelは初回の検品表です。<br>再検品するとCSVも更新されます。</p>
+<img src="stationery.webp" alt="" width="800" height="400" loading="lazy"></div>
+<div class="fileList">
+<a class="file" id="xlsx" href="inspection.xlsx" download="商品検品表_初回.xlsx"><span class="filetype">Excel</span><span><b>初回の検品表・回答欄</b><small>全8件の初回判定と記入欄</small></span><span class="get">保存</span></a>
+<a class="file" id="readyFile" href="ready.csv" download="ready.csv"><span class="filetype">CSV</span><span><b>取込候補 <span id="csvOk">3件</span></b><small>品番・品名・税込価格・在庫数</small></span><span class="get">保存</span></a>
+<a class="file" id="reviewFile" href="review.csv" download="review.csv"><span class="filetype">CSV</span><span><b>要確認 <span id="csvHold">5件</span></b><small id="reviewDesc">元No.・商品情報・保留理由</small></span><span class="get">保存</span></a>
+<details class="peek"><summary><svg aria-hidden="true" class="ico "><use href="#preview"/></svg>保存前にCSVの内容を見る</summary>
+<div id="previewTables"></div>
+<details class="sourceText"><summary>CSVの原文を見る</summary>
 <h3 id="readyTitle">取込候補</h3><pre id="rawReady" aria-labelledby="readyTitle"></pre>
-<h3 id="reviewTitle">要確認</h3><pre id="rawReview" aria-labelledby="reviewTitle"></pre>
-<p class="fine">「元データ番号」は上の一覧の「元No.」と同じです。価格には桁区切りと円記号を含めません。</p></details>
-</section>
-<details id="rules" class="panel"><summary>検品ルールと納品範囲</summary>
+<h3 id="reviewTitle">要確認</h3><pre id="rawReview" aria-labelledby="reviewTitle"></pre></details>
+<p class="fine">「元データ番号」は商品一覧の「元No.」です。表の「空欄」はCSVでは空の値です。</p></details>
+<p class="fine">CSVはUTF-8（BOM付き）です。<br>Excelでは「データ」から読み込み、品番列を文字列に指定すると先頭の0が残ります。</p>
+</div></section>
+<details id="rules" ><summary><svg aria-hidden="true" class="ico "><use href="#book"/></svg>検品ルールと納品範囲</summary>
 <div class="rules">
 <div><h3>元台帳の読み方</h3><p>入力は「品番・品名・税込価格・在庫数」の4列、1書式50件までを想定。元No.は見出しを除いた明細の通し番号です。画面の元台帳は初期状態のまま保持します。</p></div>
 <div><h3>品番と品名</h3><p>この例では1品番を1種類として扱い、色違いで同じ品番がある場合は両方を保留します。品名前後の空白は取り除きます。表計算ソフトで数式と解釈され得る先頭記号は確認し、要確認CSVには「【文字列】」を付けます。</p></div>
 <div><h3>価格・在庫・出力列</h3><p>税込価格の桁区切りを外し、空欄と0円は保留。在庫は0以上の整数とします。取込候補CSVの列順は product_id、product_name、price_jpy、stock です。画面の価格は読みやすいよう円表示にしています。</p></div>
 <div><h3>この見本で分かること</h3><p>架空の8件を使った移行準備の例です。回答例は仮定で、実際には発注者に品番や価格を確認します。特定モールの取込形式ではありません。管理画面への接続・商品登録・在庫更新は行いません。</p></div>
 </div></details>
-<footer><span>ウェブオートラボ　／　自主制作・AI使用</span><span>再検品はブラウザ内で完結します。再読み込みで回答例をリセットします。</span></footer>
+<footer><div>ウェブオートラボ　／　自主制作・AI使用<p>回答はブラウザ内でのみ反映され、再読み込みで初期状態に戻ります。</p></div><a href="#top">ページ上部へ<svg aria-hidden="true" class="ico "><use href="#back"/></svg></a></footer>
 </main>
 <script>const dataset={"source":[["00101","木製ペントレー","2,400","12"],["00102","真鍮クリップ","1,200","0"],["00103"," 便箋セット（白） ","680","24"],["00104","一筆箋（青）","450","8"],["00104","一筆箋（緑）","450","6"],["00105","封筒セット","","10"],["00106","卓上カレンダー","0","5"],["00107","+限定色ノート","950","9"]],"variants":[{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"]],"review":[[4,"00104","一筆箋（青）","450","8","品番が重複"],[5,"00104","一筆箋（緑）","450","6","品番が重複"],[6,"00105","封筒セット","","10","税込価格が空欄"],[7,"00106","卓上カレンダー","0","5","税込価格が0円"],[8,"00107","【文字列】+限定色ノート","950","9","品名が数式開始記号で始まる"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[4,"00104-BL","一筆箋（青）","450","8"],[5,"00104-GR","一筆箋（緑）","450","6"]],"review":[[6,"00105","封筒セット","","10","税込価格が空欄"],[7,"00106","卓上カレンダー","0","5","税込価格が0円"],[8,"00107","【文字列】+限定色ノート","950","9","品名が数式開始記号で始まる"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[6,"00105","封筒セット","520","10"]],"review":[[4,"00104","一筆箋（青）","450","8","品番が重複"],[5,"00104","一筆箋（緑）","450","6","品番が重複"],[7,"00106","卓上カレンダー","0","5","税込価格が0円"],[8,"00107","【文字列】+限定色ノート","950","9","品名が数式開始記号で始まる"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[4,"00104-BL","一筆箋（青）","450","8"],[5,"00104-GR","一筆箋（緑）","450","6"],[6,"00105","封筒セット","520","10"]],"review":[[7,"00106","卓上カレンダー","0","5","税込価格が0円"],[8,"00107","【文字列】+限定色ノート","950","9","品名が数式開始記号で始まる"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[7,"00106","卓上カレンダー","880","5"]],"review":[[4,"00104","一筆箋（青）","450","8","品番が重複"],[5,"00104","一筆箋（緑）","450","6","品番が重複"],[6,"00105","封筒セット","","10","税込価格が空欄"],[8,"00107","【文字列】+限定色ノート","950","9","品名が数式開始記号で始まる"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[4,"00104-BL","一筆箋（青）","450","8"],[5,"00104-GR","一筆箋（緑）","450","6"],[7,"00106","卓上カレンダー","880","5"]],"review":[[6,"00105","封筒セット","","10","税込価格が空欄"],[8,"00107","【文字列】+限定色ノート","950","9","品名が数式開始記号で始まる"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[6,"00105","封筒セット","520","10"],[7,"00106","卓上カレンダー","880","5"]],"review":[[4,"00104","一筆箋（青）","450","8","品番が重複"],[5,"00104","一筆箋（緑）","450","6","品番が重複"],[8,"00107","【文字列】+限定色ノート","950","9","品名が数式開始記号で始まる"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[4,"00104-BL","一筆箋（青）","450","8"],[5,"00104-GR","一筆箋（緑）","450","6"],[6,"00105","封筒セット","520","10"],[7,"00106","卓上カレンダー","880","5"]],"review":[[8,"00107","【文字列】+限定色ノート","950","9","品名が数式開始記号で始まる"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[8,"00107","限定色ノート","950","9"]],"review":[[4,"00104","一筆箋（青）","450","8","品番が重複"],[5,"00104","一筆箋（緑）","450","6","品番が重複"],[6,"00105","封筒セット","","10","税込価格が空欄"],[7,"00106","卓上カレンダー","0","5","税込価格が0円"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[4,"00104-BL","一筆箋（青）","450","8"],[5,"00104-GR","一筆箋（緑）","450","6"],[8,"00107","限定色ノート","950","9"]],"review":[[6,"00105","封筒セット","","10","税込価格が空欄"],[7,"00106","卓上カレンダー","0","5","税込価格が0円"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[6,"00105","封筒セット","520","10"],[8,"00107","限定色ノート","950","9"]],"review":[[4,"00104","一筆箋（青）","450","8","品番が重複"],[5,"00104","一筆箋（緑）","450","6","品番が重複"],[7,"00106","卓上カレンダー","0","5","税込価格が0円"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[4,"00104-BL","一筆箋（青）","450","8"],[5,"00104-GR","一筆箋（緑）","450","6"],[6,"00105","封筒セット","520","10"],[8,"00107","限定色ノート","950","9"]],"review":[[7,"00106","卓上カレンダー","0","5","税込価格が0円"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[7,"00106","卓上カレンダー","880","5"],[8,"00107","限定色ノート","950","9"]],"review":[[4,"00104","一筆箋（青）","450","8","品番が重複"],[5,"00104","一筆箋（緑）","450","6","品番が重複"],[6,"00105","封筒セット","","10","税込価格が空欄"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[4,"00104-BL","一筆箋（青）","450","8"],[5,"00104-GR","一筆箋（緑）","450","6"],[7,"00106","卓上カレンダー","880","5"],[8,"00107","限定色ノート","950","9"]],"review":[[6,"00105","封筒セット","","10","税込価格が空欄"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[6,"00105","封筒セット","520","10"],[7,"00106","卓上カレンダー","880","5"],[8,"00107","限定色ノート","950","9"]],"review":[[4,"00104","一筆箋（青）","450","8","品番が重複"],[5,"00104","一筆箋（緑）","450","6","品番が重複"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[4,"00104-BL","一筆箋（青）","450","8"],[5,"00104-GR","一筆箋（緑）","450","6"],[6,"00105","封筒セット","520","10"],[7,"00106","卓上カレンダー","880","5"],[8,"00107","限定色ノート","950","9"]],"review":[]}],"headers":[["品番","品名","税込価格","在庫数"],["product_id","product_name","price_jpy","stock"],["元データ番号","品番","品名","税込価格","在庫数","保留理由"]]};
 'use strict';
@@ -274,7 +382,7 @@ noteIcon(true),noteIcon(false),
 ];
 const art=n=>'<svg aria-hidden="true" class="art" viewBox="0 0 48 48"><rect x=".5" y=".5" width="47" height="47" rx="10" fill="'+['#f9f1e6','#f9f4e3','#edf2f7','#e8f1fc','#e8f4ed','#f9f1e4','#fbefea','#f0edf7'][n-1]+'"/><g transform="rotate(-7 24 24)">'+pictures[n-1]+'</g></svg>';
 const groups=[
- {ids:[4,5],col:0,label:'品番重複',subject:'色違いの2点が同じ品番です',note:'青と緑の一筆箋の品番はともに「00104」です。色別に在庫を管理できるよう、両方を保留しました。',ask:'色別に使う品番をご指定ください。',caption:'色ごとに品番を分けた例'},
+ {ids:[4,5],col:0,label:'品番重複',subject:'色違いの2点が同じ品番です',note:'青と緑の一筆箋の品番が同じ「00104」のため、どちらも保留しました。',ask:'色ごとの品番をご指定ください。',caption:'色ごとに品番を分けた例'},
  {ids:[6],col:2,label:'価格空欄',subject:'封筒セットの価格が空欄です',note:'空欄のまま登録したり、他の商品の価格で補ったりせず、確認に回しました。',ask:'販売する税込価格をお知らせください。',caption:'価格の回答を受けた例'},
  {ids:[7],col:2,label:'価格0円',subject:'卓上カレンダーが0円です',note:'在庫は5点ありますが、この例では有料商品のみを対象とするため保留しました。',ask:'無料配布品か、販売価格の入力漏れかをご確認ください。',caption:'有料商品と確認できた例'},
  {ids:[8],col:1,label:'先頭記号',subject:'品名が「+」で始まります',note:'表計算ソフトで数式として読まれる可能性があります。要確認CSVでは先頭に「【文字列】」を付け、元台帳は変更しません。',ask:'先頭の「+」が正式な品名の一部かご確認ください。',caption:'記号は不要と確認できた例'}
@@ -313,6 +421,18 @@ function csvFor(m,v){
  const data=variants[m], output=v===1?data.ready.map(r=>r.slice(1)):data.review;
  return '\uFEFF'+[headers[v],...output].map(r=>r.map(a=>'"'+String(a).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
 }
+function previewTable(v,label){
+ const rows=v===1?variants[mask].ready.map(row=>row.slice(1)):variants[mask].review;
+ const titles=headers[v], stockColumn=v===1?3:4;
+ const numeric=i=>i===stockColumn||i===stockColumn-1;
+ const head=titles.map((x,i)=>'<th scope="col"'+(numeric(i)?' class="amount"':'')+'>'+esc(x)+'</th>').join('');
+ const body=rows.map(row=>'<tr>'+row.map((value,i)=>{
+  const content=value===''?'<span class="empty">空欄</span>':esc(value);
+  return '<td data-col="'+esc(titles[i])+'"'+(numeric(i)?' class="amount"':'')+'>'+content+'</td>';
+ }).join('')+'</tr>').join('');
+ return '<table class="exportTable"><caption>'+label+'　'+count(rows.length)+'</caption><thead><tr>'+head+
+  '</tr></thead><tbody>'+body+'</tbody></table>'+(rows.length?'':'<p class="muted">保留の商品はありません。CSVには見出し行だけが入ります。</p>');
+}
 function updateFile(id,v,rows){
  const link=$(id);
  if(link.href.startsWith('blob:'))URL.revokeObjectURL(link.href);
@@ -322,39 +442,41 @@ function updateFile(id,v,rows){
  $(v===1?'csvOk':'csvHold').textContent=count(rows);
 }
 function compare(label,old,next){
- return '<div class="change">'+esc(label)+'</div><div class="diff"><span>'+esc(old)+'</span>'+icon('move')+'<strong>'+esc(next)+'</strong></div>';
+ return '<tr><th scope="row">'+esc(label)+'</th><td>'+esc(old)+'</td><td>'+icon('move')+'</td><td>'+esc(next)+'</td></tr>';
 }
-function card(head,body){
- return '<div class="reviewbox"><div class="sectiontop"><b>'+head+'</b></div>'+body+'</div>';
+function card(first,before,after,body){
+ return '<div class="reviewbox"><table><thead><tr><th scope="col">'+first+'</th><th scope="col">'+before+'</th><th aria-label="変更方向"></th><th scope="col">'+after+'</th></tr></thead><tbody>'+body+'</tbody></table></div>';
 }
 function describe(){
  const n=selected,g=groupFor(n), group=groups[g], done=g>=0&&!!(mask&(1<<g));
  const c=$('context'), host=$('detailBody');
- c.textContent='検品の詳細　／　元No. '+(group?group.ids.join('・'):n);
+ c.innerHTML='<span class="'+(g<0||done?'ok':'warn')+'">'+icon(g<0||done?'tick':'alert')+(g<0?'整形済み':done?'回答反映':group.label)+'</span> 元No. '+(group?group.ids.join('・'):n);
  $('subject').textContent=g===0?'一筆箋（青・緑）':(view===1?readyRow(mask,n):source[n-1])[1].trim();
  $('pending').textContent='要確認 '+count(variants[mask].review.length);
  if(g<0){
   const orig=source[n-1],clean=readyRow(0,n);
   const visible=value=>value.replace(/^ | $/g,'␣');
   const parts=headers[0].map((key,i)=>compare(key,visible(orig[i]),clean[i])).join('');
-  host.innerHTML='<h2 id="detail">'+baseNotes[n-1][0]+'</h2><p class="copy">'+baseNotes[n-1][1]+'</p>'+
-    card('元台帳　→　取込候補CSV',parts)+(n===3?'<p class="muted">␣ は半角の空白を表します。</p>':'');
+  host.innerHTML='<h3 id="detail">'+baseNotes[n-1][0]+'</h3><p class="copy">'+baseNotes[n-1][1]+'</p>'+
+    card('項目','元台帳','取込候補',parts)+(n===3?'<p class="muted">␣ は半角の空白を表します。</p>':'');
   return;
  }
  const pairs=group.ids.map(i=>{
   const old=source[i-1],sample=readyRow(15,i),k=group.col;
-  return compare('No. '+i+'　'+old[1],k===2?yen(old[k]):old[k],k===2?yen(sample[k]):sample[k]);
+  return compare(g===0?old[1]:'No. '+i,k===2?yen(old[k]):old[k],k===2?yen(sample[k]):sample[k]);
  }).join('');
- let html='<h2 id="detail">'+(done?group.caption:group.subject)+'</h2>';
+ const diff=card(g===0?'商品名':'元No.', ['元の品番','元の価格','元の価格','元の品名'][g],done?'反映後':'回答例',pairs);
+ let html='<h3 id="detail">'+(done?group.caption:group.subject)+'</h3>';
  if(done){
   html+='<div class="feedback">'+icon('tick')+'<span>回答例を反映し、'+count(group.ids.length)+'を取込候補に移しました。</span></div>';
-  html+=card('元台帳　→　回答反映後',pairs);
+  html+=diff;
   if(mask===15)html+='<p class="desc">全8件が取込候補です。結果は下のCSVで確認できます。</p>';
   html+='<div id="action">'+(mask===15?'<a class="btn primary" href="#files">納品ファイルを見る</a>':'<button id="continue" class="btn primary">次の要確認商品を見る'+icon('move')+'</button>')+'</div>'+
     '<div class="row"><button class="minor" id="revert">'+icon('undo')+'この回答を取り消す</button></div>';
  }else{
-  html+='<p class="copy">'+group.note+'</p><p class="question">'+group.ask+'</p>'+card('回答例　／　'+['色別の品番','販売価格','有料商品として販売','先頭記号を削除'][g],pairs)+
-   '<div id="action"><button id="apply" class="btn primary">この回答例で再検品する'+icon('move')+'</button></div><p class="sidenote">架空の回答を使います。元台帳は変わりません。</p>';
+  html+='<p class="copy">'+group.note+'</p><div class="question">'+icon('memo')+'<p>'+group.ask+'</p></div>'+diff+
+   '<div id="action"><button id="apply" class="btn primary">この回答例で再検品する'+icon('move')+'</button></div>'+
+   '<p class="sidenote">元台帳を残し、'+count(group.ids.length)+'を取込候補に移します。</p>';
  }
  host.innerHTML=html;
  if($('apply'))$('apply').onclick=()=>resolve(g,true);
@@ -374,7 +496,7 @@ function listFocus(){
 }
 function resolve(g,add){
  mask=add?mask|(1<<g):mask&~(1<<g);
- view=add?1:2;selected=groups[g].ids[0];
+ view=add?1:2;
  render(add?'回答例を反映しました。':'回答例を取り消しました。');showDetail();
 }
 function render(message=''){
@@ -389,19 +511,32 @@ function render(message=''){
  }
  $('tab2').disabled=!hn;
  $('pass').textContent=pn;$('hold').textContent=hn;
- $('yes').style.flex=pn;$('no').style.flex=hn;$('no').hidden=!hn;
- $('stage').textContent=mask?'回答例を反映　'+mask.toString(2).replaceAll('0','').length+' / 4項目':'確認事項 4項目';
+document.querySelectorAll('.arc').forEach((node,i)=>node.classList.toggle('accepted',i<pn));
+ $('showHeld').tabIndex=hn?0:-1;
+ $('showHeld').setAttribute('aria-disabled',String(!hn));
+ const answered=groups.filter((item,i)=>mask&(1<<i)).length;
+ $('stage').textContent='回答済み '+answered+' / '+groups.length+' 項目';
  $('reset').disabled=mask===0;
  $('original').hidden=!(view===0&&mask!==0);
+ $('previewTables').innerHTML=previewTable(1,'取込候補')+previewTable(2,'要確認');
  $('rawReady').textContent=csvFor(mask,1).slice(1);
  $('rawReview').textContent=csvFor(mask,2).slice(1);
  $('reason').textContent=['初回判定','整形・確認','保留理由'][view];
  $('rows').innerHTML=ids.map(rowButton).join('');
- $('caption').innerHTML=icon('alert')+['元台帳は初回の値です。品名前後の空白は詳細で確認できます。','元No.は照合用です。取込候補CSVには品番・品名・価格・在庫の4列を出力します。','元No.は見出しを除いた元台帳の明細番号です。品番重複は両方を保留します。'][view];
+ $('caption').innerHTML=icon('info')+['元台帳は初回の値です。品名前後の空白は詳細で確認できます。','元No.は照合用です。取込候補CSVには品番・品名・価格・在庫の4列を出力します。','元No.は元台帳の明細番号です。品番が重複した2点は一緒に確認します。'][view];
  $('reviewDesc').textContent=hn?'元No.・商品情報・保留理由':'保留なし。見出し行のみ';
  updateFile('readyFile',1,pn);updateFile('reviewFile',2,hn);
  describe();
  if(message)$('live').textContent=message+'取込候補'+count(pn)+'、要確認'+count(hn)+'。'+$('detail').textContent;
+}
+for(const [id,v] of [['showReady',1],['showHeld',2]]){
+ $(id).onclick=e=>{
+  e.preventDefault();
+  if($('tab'+v).disabled)return;
+  $('tab'+v).click();
+  $('tab'+v).focus({preventScroll:true});
+  $('ledger').scrollIntoView({block:'start'});
+ };
 }
 for(const v of [0,1,2]){
  $('tab'+v).onclick=()=>{
@@ -414,7 +549,7 @@ $('rows').addEventListener('click',e=>{
  selected=Number(trigger.dataset.no);
  for(const b of $('rows').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===trigger));
  describe();$('live').textContent='元No.'+selected+'。'+$('detail').textContent;
- if(smallScreen()||e.detail===0||$('inspector').getBoundingClientRect().top<0)showDetail();
+ if(smallScreen()||e.detail===0||$('detail').getBoundingClientRect().top<0)showDetail();
 });
 $('return').onclick=listFocus;
 $('reset').onclick=()=>{mask=0;view=2;selected=4;render('初回の状態に戻しました。');listFocus()};
