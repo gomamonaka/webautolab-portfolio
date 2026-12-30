@@ -13,7 +13,13 @@ header,.bar,footer,.row,.folio{display:flex;align-items:center;justify-content:s
 header,footer{color:#45616a;font-size:13px}header{border-bottom:1px solid #bdccd0;padding-bottom:14px}
 header b{font-size:16px;color:#153f49}
 h1{font-size:clamp(24px,3vw,33px);margin:20px 0 3px;line-height:1.45}
-.intro{margin:5px 0 20px;max-width:60em}
+.intro{margin:6px 0 19px;max-width:63em}
+.mobile{display:none}
+.jump{background:none;border:0;margin:0;padding:5px 0;line-height:1.7;color:#83350d;text-decoration:underline;text-underline-offset:4px;text-align:left}
+.jump:hover{background:#ffe0b3}
+article.flag{background:#fff0dc;box-shadow:inset 3px 0 #b8502e;padding-left:10px}
+.entry p{line-break:strict}
+:target{scroll-margin-top:10px}
 .split{display:grid;grid-template-columns: minmax(310px, .91fr) minmax(400px,1.09fr);align-items:start;gap:26px}
 h2{font-size:16px;margin:0}h2 span{color:#547079;font-size:12px;margin-right:10px}
 button{border:1px solid #94acb1;background:#fff;color:#224952;padding:7px 12px;font:inherit;font-size:14px;font-weight:600;border-radius:5px;cursor:pointer}
@@ -38,29 +44,34 @@ h4{font-size:clamp(18px,5cqw,28px);line-height:1.5;margin:0 0 7px}
 .entry p{margin:0;font-size:15px;line-height:1.95;letter-spacing:.04em}
 .sheet small{display:block;border-top:2px solid;padding-top:9px;font-size:12px;letter-spacing:.08em}
 footer{margin:18px 0}footer p{margin:0}
-@media(max-width:830px){.split{grid-template-columns:minmax(0,1fr)}main{padding:15px 4%}.mast{padding:15px 0}textarea{font-size:16px}header{gap:3px}.inset{padding:12px}.intro{font-size:14px}.entry p{font-size:14px}.number{font-size:26px}}
-@media print{body,main,.sheet{background:white;padding:0;margin:0;box-shadow:none}.split{display:block}main>header,h1,.intro,.edit,.bar,footer{display:none}.sheet{padding:6mm}article{padding:8mm 0}.entry p{font-size:12pt}h4{font-size:17pt}h3{font-size:28pt}}
+@media(max-width:830px){
+.mobile{display:block;margin:0 0 19px;color:#164d57;font-weight:bold;text-underline-offset:4px}
+#preview .mobile{margin:16px 0 0}
+.intro{margin-bottom:8px}textarea{height:192px}
+header span{font-size:12px}.jump{padding:8px 0}label{font-size:14px}
+.split{grid-template-columns:minmax(0,1fr)}main{padding:15px 4%}.mast{padding:15px 0}textarea{font-size:16px}header{gap:3px}.inset{padding:12px}.intro{font-size:14px}.entry p{font-size:14px}.number{font-size:26px}}
+@media print{.mobile{display:none}article.flag{background:white;box-shadow:none;padding-left:0}body,main,.sheet{background:white;padding:0;margin:0;box-shadow:none}.split{display:block}main>header,h1,.intro,.edit,.bar,footer{display:none}.sheet{padding:6mm}article{padding:8mm 0}.entry p{font-size:12pt}h4{font-size:17pt}h3{font-size:28pt}}
 </style>
 </head><body>
 <main>
 <header><b>ウェブオートラボ</b><span>自主制作例　／　編集作業の自動化</span></header>
 <h1>原稿から誌面の下書きをつくる</h1>
-<p class="intro">見出しと本文をまとめて流し込み、通し番号と書式を自動でそろえます。「校正例を試す」で、見出しの重複や本文の抜けを原稿の行番号から確認できます。</p>
-<div class="split">
+<p class="intro">原稿を編集すると、見出し・本文・通し番号が誌面に反映されます。「校正例を試す」で、本文の抜けや見出しの重複を確認できます。</p>
+<a href="#preview" class="mobile">誌面の見本を見る ↓</a><div class="split" id="editor">
 <section class="edit">
 <div class="bar"><h2><span>01</span>原稿を編集</h2><button id="reset">見本に戻す</button></div>
 <div class="inset">
-<label for="copy">1行に1件、見出しと本文を「｜」で区切ります。</label>
-<textarea id="copy" rows="9" maxlength="1200" autocomplete="off" spellcheck="false" aria-describedby="hint">朝の渡し舟｜川霧がほどける頃、対岸から小さな舟が戻ってくる。始発の合図は、船頭が鳴らす鈴の音だ。
+<label for="copy">原稿の形式　見出し｜本文（1行1件）</label>
+<textarea id="copy" rows="9" autocomplete="off" spellcheck="false" aria-describedby="hint">朝の渡し舟｜川霧がほどける頃、対岸から小さな舟が戻ってくる。始発の合図は、船頭が鳴らす鈴の音だ。
 水辺の活版室｜古い倉庫の奥で、町の地図を一枚ずつ刷る。窓際の棚には、川を描いた青い絵はがきが並ぶ。
 橋の下の読書席｜川面の光がゆっくり天井を渡る。文庫を一冊持って、午後の風が吹くまでここで過ごしたい。</textarea>
-<p class="note" id="hint">入力と同時に反映します。半角の「|」も使えます。見出し14字、本文60字、3件を超えた場合は確認を促します。原稿の自動削除はしません。</p>
+<p class="note" id="hint">目安は見出し14字、本文60字、全3件。長い文章も省略せずに表示します。区切りは半角の「|」も使えます。</p>
 <div class="row"><button id="example" class="dark">校正例を試す</button></div>
 <div id="check" role="status" aria-live="polite"></div>
 </div>
 <p class="note">処理はブラウザ内で完結します。入力した文章の保存・送信は行いません。試用には架空の文章をお使いください。</p>
 </section>
-<section>
+<section id="preview">
 <div class="bar"><h2><span>02</span>誌面プレビュー</h2><button id="print">印刷・PDF保存</button></div>
 <div class="sheet">
 <div class="folio"><span>RIVER NOTES</span><span>VOL. 01　/　春</span></div>
@@ -69,6 +80,7 @@ footer{margin:18px 0}footer p{margin:0}
 <div id="items"></div>
 <small>誌面の下書き　／　架空のまちを題材にした制作例</small>
 </div>
+<a href="#editor" class="mobile">↑ 原稿の編集に戻る</a>
 </section>
 </div>
 <footer><p>制作例・AI使用　／　原稿、地名、施設は架空です。</p><p>ブラウザの印刷機能を利用します。入稿用データの生成は対象外です。</p></footer>
@@ -90,7 +102,7 @@ function inspect(source){
   else if(title)seen.set(title,i+1);
   if([...title].length>14)warn('見出しが14字を超えています');
   if([...body].length>60)warn('本文が60字を超えています');
-  list.push({title,body});
+  list.push({title,body,line:i+1});
  });
  if(list.length>3)warnings.push('4件以上あります。ページの分け方を確認してください。');
  return {list,warnings};
@@ -101,15 +113,38 @@ function textNode(tag,content,css=''){
 function update(){
  const {list,warnings}=inspect(copy.value);
  items.replaceChildren();
- list.forEach(({title,body},i)=>{
+ list.forEach(({title,body,line},i)=>{
  const article=document.createElement('article'), entry=document.createElement('div');
- entry.className='entry';
+ entry.className='entry';if(warnings.some(w=>w.startsWith(line+'行目　')))article.className='flag';
  entry.append(textNode('h4',title||'［見出し未入力］','serif'),textNode('p',body||'［本文未入力］'));
  article.append(textNode('span',String(i+1).padStart(2,'0'),'number'),entry);items.append(article);
  });
  check.classList.toggle('bad',!!warnings.length||!list.length);
  check.replaceChildren(textNode('strong',!list.length?'原稿を入力してください。':list.length+'件を配置　／　'+(warnings.length?'要確認 '+warnings.length+'点':'形式上の指摘なし')));
- if(warnings.length){const ul=document.createElement('ul');warnings.forEach(w=>ul.append(textNode('li',w)));check.append(ul)}
+ if(warnings.length){
+  const ul=document.createElement('ul');
+  warnings.forEach(w=>{
+    const li=document.createElement('li'), match=w.match(/^(\d+)行目/);
+    if(match){
+      const b=textNode('button',w,'jump');
+      b.title='該当箇所を編集する';
+      b.onclick=()=>{
+        const target=Number(match[1])-1, lines=copy.value.split('\n');
+        const raw=lines[target], offset=lines.slice(0,target).reduce((total,str)=>total+str.length+1,0);
+        const k=raw.search(/[｜|]/), end=offset+raw.length;
+        let start=offset, stop=end;
+        if(w.includes('区切り'))start=end;
+        else if(w.includes('見出し'))stop=offset+(k<0?raw.length:k);
+        else if(w.includes('本文'))start=offset+k+1;
+        copy.focus();copy.setSelectionRange(start,stop);
+        copy.scrollIntoView({block:'center'});
+      };
+      li.append(b);
+    }else li.textContent=w;
+    ul.append(li);
+  });
+  check.append(ul)
+ }
 }
 copy.addEventListener('input',update);
 el('example').onclick=()=>{const lines=initial.split('\n');copy.value=[lines[0],'水辺の活版室｜','朝の渡し舟｜岸辺のベンチから、一番舟を見送る。'].join('\n');update()};
