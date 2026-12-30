@@ -1,52 +1,324 @@
 <!doctype html>
-<html lang="ja"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
-<title>EC商品台帳の整形・検品例｜ウェブオートラボ</title>
-<style>
-*{box-sizing:border-box}body{background:#f5f7f4;color:#163330;font-family:"Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;margin:0;font-size:16px;line-height:1.75}
-main{max-width:1120px;margin:auto;padding:0 5% 32px}
-header,footer{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#445e59;gap:12px;flex-wrap:wrap}
-header{border-bottom:1px solid #b5ccc4;padding:20px 0}strong{color:#095c51;font-size:17px}h1{margin:28px 0 4px;font-size:clamp(25px,4vw,38px);line-height:1.45;letter-spacing:.014em}p{margin:8px 0 18px}p,aside{max-width:54em}
-nav{display:flex;gap:8px;margin-top:23px;flex-wrap:wrap}
-nav a{color:#146658;background:#fff;font-weight:700;border:1px solid #aec9c0;padding:10px 16px;text-decoration:none;border-radius:7px}
-nav a[aria-current=true]{background:#10594d;color:white;border-color:#10594d}
-a:focus-visible,.scroll:focus-visible{outline:3px solid #db8119}h2{font-size:18px;margin:24px 0 10px}
-.scroll{overflow:auto;background:#fff;border:1px solid #d5e1dc;border-radius:10px}
-table{width:100%;border-collapse:collapse;text-align:left;white-space:pre;font-variant-numeric:tabular-nums}
-td,th{padding:13px 16px;border-bottom:1px solid #e4ebe7;font-size:15px}th{color:#3c5a52;background:#e7efea;font-size:13px}
-tr:last-child td{border:none}td:first-child,#list2 td:nth-child(2){font-family:Consolas,monospace}
-.why,em{color:#923e0e;font-weight:bold;font-style:normal}.why{background:#fff5e8}
-aside{margin-top:20px;color:#364e48;padding:0 0 0 16px;border-left:4px solid #82b4a8;font-size:15px}
-footer{margin-top:29px;padding:16px 0;border-top:1px solid #c9d7d1}.hint{display:none}
-@media(max-width:760px){main{padding:0 16px 16px}nav{gap:5px}nav a{padding:9px 6px;flex:1;font-size:13px;text-align:center}td,th{padding:10px 11px;font-size:13px}.hint{display:block;font-size:12px;margin:9px 0;color:#425b54}header{font-size:12px;padding:14px 0}h2{font-size:16px}p{font-size:15px}#list2 td.why,#list2 th:last-child{position:sticky;right:0;white-space:normal;min-width:104px;max-width:128px;box-shadow:-1px 0 #dfd5c9}#list2 td.why{font-size:12px}}
-@media print{section[hidden]{display:block}nav,.hint{display:none}td,th{font-size:10px;padding:4px}.scroll{overflow:visible}section{break-inside:avoid}}
-</style></head><body><main>
-<header><strong>ウェブオートラボ</strong><span>制作例　／　商品データの整形</span></header>
-<h1>商品登録の前に、確認が必要な行を分ける</h1>
-<p>架空の文具メーカーの台帳8件を、取込候補3件と要確認5件に整理しました。同じ品番が付いた青と緑の一筆箋は、どちらも残して確認に回します。</p>
-<nav aria-label="処理前後のデータを切り替える"><a href="#list0">元台帳 8件</a><a href="#list1">取込候補 3件</a><a href="#list2">要確認 5件</a></nav>
-<div class="hint">横にスクロールすると表全体を確認できます。</div>
-<section id="list0"><h2>元台帳　｜　メーカーからの支給例</h2><div class="scroll" role="region" aria-label="元台帳　｜　メーカーからの支給例" tabindex="0"><table><thead><tr><th scope="col">品番</th><th scope="col">品名</th><th scope="col">税込価格</th><th scope="col">在庫数</th></tr></thead><tbody><tr><td>00101</td><td>木製ペントレー</td><td>2,400</td><td>12</td></tr>
-<tr><td>00102</td><td>真鍮クリップ</td><td>1,200</td><td>0</td></tr>
-<tr><td>00103</td><td> 便箋セット（白） </td><td>680</td><td>24</td></tr>
-<tr><td>00104</td><td>一筆箋（青）</td><td>450</td><td>8</td></tr>
-<tr><td>00104</td><td>一筆箋（緑）</td><td>450</td><td>6</td></tr>
-<tr><td>00105</td><td>封筒セット</td><td><em>空欄</em></td><td>10</td></tr>
-<tr><td>00106</td><td>卓上カレンダー</td><td>0</td><td>5</td></tr>
-<tr><td>00107</td><td>+限定色ノート</td><td>950</td><td>9</td></tr></tbody></table></div></section>
-<section id="list1"><h2>取込候補　｜　検査を通過した商品</h2><div class="scroll" role="region" aria-label="取込候補　｜　検査を通過した商品" tabindex="0"><table><thead><tr><th scope="col">product_id</th><th scope="col">product_name</th><th scope="col">price_jpy</th><th scope="col">stock</th></tr></thead><tbody><tr><td>00101</td><td>木製ペントレー</td><td>2400</td><td>12</td></tr>
-<tr><td>00102</td><td>真鍮クリップ</td><td>1200</td><td>0</td></tr>
-<tr><td>00103</td><td>便箋セット（白）</td><td>680</td><td>24</td></tr></tbody></table></div></section>
-<section id="list2"><h2>要確認　｜　元の行番号と保留理由</h2><div class="scroll" role="region" aria-label="要確認　｜　元の行番号と保留理由" tabindex="0"><table><thead><tr><th scope="col">元データ番号</th><th scope="col">品番</th><th scope="col">品名</th><th scope="col">税込価格</th><th scope="col">在庫数</th><th scope="col">保留理由</th></tr></thead><tbody><tr><td>4</td><td>00104</td><td>一筆箋（青）</td><td>450</td><td>8</td><td class="why">品番が重複</td></tr>
-<tr><td>5</td><td>00104</td><td>一筆箋（緑）</td><td>450</td><td>6</td><td class="why">品番が重複</td></tr>
-<tr><td>6</td><td>00105</td><td>封筒セット</td><td><em>空欄</em></td><td>10</td><td class="why">税込価格が空欄</td></tr>
-<tr><td>7</td><td>00106</td><td>卓上カレンダー</td><td>0</td><td>5</td><td class="why">税込価格が0円</td></tr>
-<tr><td>8</td><td>00107</td><td>【文字列】+限定色ノート</td><td>950</td><td>9</td><td class="why">品名が数式開始記号で始まる</td></tr></tbody></table></div></section>
-<aside>品番の先頭のゼロを残し、品名の前後の空白と価格の桁区切りを取り除きます。在庫ゼロは有効です。価格の空欄と0円は保留し、数式と誤認され得る品名には確認用の印を付けます。<br>ExcelでCSVを確認する際は品番列を文字列として読み込んでください。</aside>
-<footer><span>自主制作・AI使用　／　全データ架空</span><span>掲載用の見本です。実店舗への登録・接続は行っていません。</span></footer>
-</main><script>
-const views=[...document.querySelectorAll('section')],links=[...document.querySelectorAll('nav a')];
-function show(){const id=links.some(a=>a.hash===location.hash)?location.hash:'#list2';links.forEach((a,i)=>{a.setAttribute('aria-current',String(a.hash===id));views[i].hidden=a.hash!==id;});}
-links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',a.hash);show()}));show();
-</script></body></html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EC商品データの検品｜ウェブオートラボ</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#18334a;--dim:#4b6475;--line:#d6e0e4;--teal:#086553;--mint:#e3f3ee;--amber:#92400b;--cream:#fff0d8;--bg:#f3f6f7;--card:#fff;--r:15px}
+.original{color:#345568;background:#edf4f7;padding:10px 15px;font-size:13px}
+.downloads .peek{padding:0;margin:10px 0 0;border-top:1px solid var(--line)}
+.peek summary{color:var(--teal);font-size:14px;padding:12px 0 1px}
+.peek[open] summary{margin-bottom:15px}.peek h3{font-size:14px}.peek pre{color:#23465a;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.75 Consolas,"Yu Gothic",monospace;padding:12px;background:#f4f8f9;border:1px solid #dde8ea;border-radius:8px;margin:7px 0 14px}
+@media(max-width:675px){#rows .recordBtn{grid-template-columns:44px minmax(0,1fr) 104px 16px}#rows .yen{text-align:right;justify-self:end}#rows .qty{text-align:right;justify-self:end}#rows .yen:before,#rows .qty:before{font-size:12px;color:var(--dim)}}
+@media(max-width:385px){#rows .recordBtn{grid-template-columns:35px minmax(0,1fr) 85px 12px}}
+body{background:var(--bg);margin:0;font:15px/1.64 "Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,system-ui,sans-serif;color:var(--ink);font-feature-settings:"palt" 0;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure,dl,dd,ul{margin:0}h1,h2,h3,strong,b,th{font-weight:700}
+h1{font-size:clamp(26px,3vw,35px);line-height:1.4;letter-spacing:.025em}h2{font-size:19px;line-height:1.5}h3{font-size:16px}
+a{color:var(--teal);text-underline-offset:4px}button,a{touch-action:manipulation}button{appearance:none;background:none;padding:0;border:0;color:inherit;font:inherit;cursor:pointer}
+button:disabled{cursor:default}button,a,summary{border-radius:6px}
+button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #2377af;outline-offset:3px}
+[hidden]{display:none!important}
+svg{display:block;flex:none}.ico{width:18px;height:18px}
+.wrap{max-width:1280px;margin:auto;padding:0 42px}
+header{background:var(--card);border-bottom:1px solid var(--line)}.nav,.cluster,.brand,.tab,.btn,.row,.mini,.caption,.boxrow,.record,.sectiontop{display:flex;align-items:center}
+.nav,.boxrow,.sectiontop{justify-content:space-between;gap:12px}.nav{min-height:72px}.brand{font-weight:700;font-size:17px;gap:10px}.brand svg{width:31px;height:35px}
+.brand small{font-size:13px;color:var(--dim);padding-left:15px;border-left:1px solid #d2dfe2;margin-left:5px;font-weight:500;letter-spacing:.04em}
+.cluster{gap:13px;flex-wrap:wrap}.btn{border:1px solid #bbcfcd;background:#fff;color:#195646;text-decoration:none;line-height:1.5;font-weight:700;gap:7px;font-size:14px;border-radius:8px;justify-content:center;min-height:43px;padding:9px 15px;text-align:center}
+.btn:not(:disabled):hover,.btn:focus-visible{background:#eff9f6;border-color:var(--teal)}
+.primary{color:white;border-color:var(--teal);background:var(--teal)}.primary:not(:disabled):hover,.primary:focus-visible{background:#064d40}.plain{border-color:transparent;background:transparent;color:var(--dim)}.btn:disabled{background:#f3f6f6;border-color:#d7e2e3;color:#607481}
+.overview{display:grid;grid-template-columns:1fr 340px;align-items:center;gap:32px;padding:31px 0 25px}.lead{color:var(--dim);margin-top:8px;line-height:1.8}.tagline{color:var(--teal);font-size:13px;font-weight:bold;margin-bottom:6px;letter-spacing:.055em}.tagline span{font-weight:500;font-size:12px;letter-spacing:.03em;margin-left:8px;padding:2px 7px;background:#e6eeef;color:#476073;border-radius:4px}
+.meter{display:flex;align-items:center;overflow:hidden;gap:3px;border-radius:5px;margin:9px 0 7px}.meter>*{height:9px}.yes{background:#16806b}.no{background:#df9436}
+.metric{font-size:14px;font-weight:600;gap:6px;display:flex;align-items:baseline}.metric strong{font-size:25px;line-height:1.1}.ok{color:var(--teal)}.warn{color:var(--amber)}
+.muted,.caption{color:var(--dim);font-size:13px}.summary{align-self:center}.metric .ico{align-self:center}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(336px,33%);gap:20px;align-items:start}
+.panel{border-radius:var(--r);background:white;border:1px solid var(--line);box-shadow:0 3px 7px #19324a04;min-width:0}
+#catalog,#inspector,#rules{scroll-margin-top:15px}
+.tabbar{padding:0 17px;display:flex;border-bottom:1px solid var(--line);gap:8px}
+.tab{gap:8px;min-height:60px;font-size:15px;font-weight:bold;padding:0 14px;color:var(--dim);border-radius:0;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab:hover{background:#f7fafa}.tab[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.count{padding:1px 8px;font-size:13px;font-weight:700;line-height:1.6;border-radius:6px;background:#edf1f3;color:var(--dim)}#tab1 .count{background:var(--mint);color:var(--teal)}#tab2 .count{background:var(--cream);color:var(--amber)}
+.grid{display:grid;align-items:center;grid-template-columns:7% minmax(170px,1fr) 13% 13% 8% 19% 18px;gap:0;min-height:65px;padding:0 15px;width:100%;font-size:14px;text-align:left;line-height:1.55;position:relative;border-radius:0;border-bottom:1px solid #e4ebed;font-variant-numeric:tabular-nums}
+.head{min-height:39px;font-size:12px;background:#f6f8fa;color:#465e6e;font-weight:600;border-bottom:1px solid #dfe7eb}
+.sku{font:14px/1.4 Consolas,"SFMono-Regular",monospace;color:#354f62;overflow-wrap:anywhere}.rid{font-size:13px;color:#566e7c}
+.num{text-align:right;padding-right:6px}.status{text-align:center;display:flex;justify-content:center;min-width:0}
+.item{display:flex;gap:10px;align-items:center;min-width:0;font-weight:650}.name{word-break:normal;line-break:strict}.art{width:40px;height:40px;flex:none}
+.pill{display:inline-flex;gap:4px;align-items:center;font-size:12.5px;line-height:1.5;border-radius:5px;padding:4px 7px;font-weight:650}
+.pill.ok{background:var(--mint)}.pill.warn{background:#fff0db}.pill .ico{width:14px;height:14px}
+.grid .arrow{color:#6d8186}.recordBtn:hover{background:#f6faf9}.recordBtn[aria-pressed=true]{background:#edf7f4;box-shadow:inset 4px 0 var(--teal)}.recordBtn[aria-pressed=true] .arrow{color:var(--teal)}
+.recordBtn:focus-visible{outline-offset:-4px}
+#rows .grid:last-child{border-bottom:0}
+.caption{gap:6px;padding:12px 17px;border-top:1px solid var(--line);line-height:1.55}.caption svg{width:16px;height:16px}
+#inspector{padding:19px 21px 20px;border-top:4px solid var(--teal)}.kicker{font-size:13px;color:var(--teal);font-weight:bold;letter-spacing:.04em}
+#inspector h2{margin:12px 0 5px;font-size:20px;overflow-wrap:anywhere}
+.copy{font-size:14px;line-height:1.75;color:#3b5566}
+.question{font-size:14px;line-height:1.75;margin-top:10px;font-weight:600}
+.reviewbox{padding:13px 15px;background:#f3f6f7;margin:14px 0 12px;border-radius:9px}
+.reviewbox .sectiontop{font-size:13px;margin-bottom:7px}
+.diff{display:grid;grid-template-columns:1fr 20px 1fr;gap:5px;align-items:center;font-size:14px;color:#40596c;line-height:1.5}
+.diff .ico{color:#647f8a}.diff strong{color:var(--teal);text-align:right}.diff>*{overflow-wrap:anywhere}.diff span,.diff strong{white-space:pre-wrap}
+.change{font-size:13px;margin-top:10px;border-top:1px solid #d5dfe2;padding-top:10px;font-weight:600}.change:first-of-type{padding-top:0;margin-top:0;border-top:0}
+#inspector .primary,#action .btn{width:100%}.sidenote{font-size:12.5px;text-align:center;color:#506876;margin-top:8px;line-height:1.65}.feedback{display:flex;align-items:flex-start;gap:6px;background:#e7f5ef;color:#0a5e4c;font-size:14px;padding:10px 12px;border-radius:7px;margin:13px 0;line-height:1.6}
+.minor{color:#345966;text-decoration:underline;text-underline-offset:4px;min-height:41px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#reset{font-size:13px;min-height:32px}#reset:disabled{text-decoration:none;color:#576c7d;opacity:.85}#reset .ico{width:15px}
+.row{justify-content:center;gap:10px;flex-wrap:wrap}.desc{font-size:14px;margin:10px auto;color:#415a6c}
+.splitrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.blank{text-align:center;padding:30px 18px}.blank .ico{width:30px;height:30px;margin:0 auto 10px;color:var(--teal)}
+.downloads{padding:20px 22px;margin-top:20px}.download-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:14px 0 0}
+.file{border-radius:9px;border:1px solid #d4e1e3;text-decoration:none;display:flex;align-items:center;gap:12px;padding:13px;color:var(--ink);min-width:0}
+.file b{display:block;line-height:1.45;font-size:15px}.file small{display:block;margin-top:4px;color:#536a7a;font-size:12px;line-height:1.5}
+.file>.ico{margin-left:auto;color:var(--teal)}.file:hover{border-color:var(--teal);background:#f6fbfa}
+.filetype{background:#e6f3ef;color:var(--teal);display:grid;place-items:center;font-family:Arial,sans-serif;font-weight:700;font-size:12px;width:46px;height:47px;border-radius:6px;flex:none}
+.excel .filetype{background:#1a6658;color:white}.file[aria-disabled=true]{background:#f3f6f7;color:var(--dim);pointer-events:none}
+.fine{font-size:13px;color:var(--dim);margin-top:12px}
+details{margin-top:15px;padding:0 20px}summary{cursor:pointer;padding:14px 0;font-weight:650}.rules{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:20px;font-size:14px}.rules p{margin-top:6px;color:#425c6b;line-height:1.8}
+footer{display:flex;justify-content:space-between;gap:6px;font-size:12px;padding:20px 0 30px;color:#52697a;flex-wrap:wrap}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.mobile{display:none}
+@media(max-width:1160px){.wrap{padding:0 24px}.layout{gap:14px;grid-template-columns:minmax(0,1fr) 326px}.grid{font-size:13px;padding:0 10px;grid-template-columns:7% minmax(148px,1fr) 14% 13% 8% 19% 16px}.head{font-size:12px}.item{gap:7px}.art{width:34px;height:34px}.sku{font-size:13px}.pill{font-size:12px;padding:3px 5px}.file{gap:9px;padding:10px}#inspector{padding:15px}}
+@media(max-width:980px){.wrap{padding:0 22px}.overview{grid-template-columns:1fr 270px;gap:15px}.layout{grid-template-columns:1fr;gap:15px}.mobile{display:inline-flex}.grid{grid-template-columns:8% minmax(160px,1fr) 14% 14% 10% 20% 18px;font-size:14px}.head{font-size:12px}.download-grid{grid-template-columns:1fr 1fr}.excel{grid-column:1/-1}.art{width:40px;height:40px}#inspector{padding:18px}.splitrow{max-width:540px}.diff strong{text-align:left}.diff{grid-template-columns:1fr 22px 1.4fr}.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}#action{flex:1}.sidenote{text-align:left}.nav{min-height:64px}}
+@media(max-width:750px){.overview{grid-template-columns:1fr;gap:16px;padding:20px 0}.brand small{display:none}.summary{max-width:480px;width:100%}.btn{padding:8px 11px}.cluster{gap:6px}.rules{grid-template-columns:1fr;gap:15px}.nav .plain{display:none}.lead{font-size:14px}.metric strong{font-size:21px}.tagline{margin-bottom:3px}.meter{margin:7px 0}.sectiontop{gap:5px}.wrap{padding:0 14px}}
+@media(max-width:675px){.head{display:none}.grid{grid-template-columns:44px 1fr auto 16px;grid-template-rows:auto auto auto;padding:12px 11px;column-gap:7px;row-gap:4px;min-height:88px}.grid .item{display:contents}.art{grid-row:1/3;grid-column:1;width:42px;height:42px;align-self:center}.rid{grid-row:3;grid-column:1;align-self:start;text-align:center;line-height:1.4;font-size:11px}.rid:before{content:'No. '}.name{grid-column:2;grid-row:1;font-size:15px}.sku{grid-column:2;grid-row:2;font-size:13px}.sku:before{content:'品番 ';font:12px Meiryo,sans-serif}.num{font-size:13px;padding:0;text-align:left;color:#354f62}
+.grid .yen{grid-area:3/2}.grid .yen:before{content:'税込 '}.grid .qty{grid-area:3/3;text-align:right}.grid .qty:before{content:'在庫 '}.grid .status{grid-column:3;grid-row:1/3;justify-content:end}.arrow{grid-column:4;grid-row:1/4}
+.tabbar{padding:0 5px;gap:0}.tab{justify-content:center;flex:1;min-height:51px;padding:0 3px;gap:5px;font-size:14px}.count{padding:1px 6px;font-size:12px}.download-grid{grid-template-columns:1fr;gap:9px}.file{padding:10px 13px;gap:11px}.downloads{padding:15px}h2{font-size:17px}.caption{padding:10px 11px;font-size:12px}.brand{gap:6px;font-size:15px}.brand svg{width:25px}.nav .primary{font-size:13px;min-height:40px}.nav{gap:6px}.boxrow{gap:6px}.summary .muted{font-size:12px}.btn .wide{display:none}.lead{line-height:1.7}
+.actions{display:block}.sidenote{text-align:center}.diff{grid-template-columns:1fr 15px 1fr;font-size:13px}.diff strong{text-align:right}.diff .ico{width:15px}.reviewbox{padding:12px}.metric{font-size:13px;gap:4px}#inspector h2{font-size:18px}.file b{font-size:14px}}
+@media(max-width:385px){.wrap{padding:0 10px}.brand{font-size:14px}.grid{grid-template-columns:35px 1fr auto 12px;gap:4px;padding:11px 8px}.art{width:34px;height:34px}.rid{font-size:10px}.name{font-size:14px}.pill{font-size:11.5px;padding:4px}.pill .ico{display:none}.nav .primary{font-size:12px;padding:6px 9px}.btn .ico{width:16px}.tab{font-size:13px}.arrow{width:13px}.metric strong{font-size:19px}.metric .ico{width:15px}.file{padding:8px}h1{font-size:24px}.filetype{width:40px}.downloads .sectiontop{align-items:start;flex-direction:column}}
+@media print{body{background:white}header,.actions,.downloads,.tabbar,.mobile,#inspector,details,.arrow,footer{display:none!important}.layout{display:block}.wrap{padding:0}.panel{box-shadow:none}.grid{break-inside:avoid}.overview{padding:8px 0}.head{display:grid}.grid{grid-template-columns:7% 1fr 16% 13% 10% 20% 0}.grid[aria-pressed=true]{box-shadow:none}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="move" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M3 4v7h7M4 10a8.7 8.7 0 1 1 .7 6"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="m7.8 12 3 3 5.5-6"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 6.8V13m0 3.5v.4"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+</defs></svg>
+<header><div class="wrap nav">
+<div class="brand"><svg viewBox="0 0 32 36" aria-hidden="true"><rect x="2" y="1" width="24" height="32" rx="5" fill="#18334a"/><path d="M8 9H19M8 15H15M8 21H11" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="23" cy="25" r="10" fill="#fff"/><circle cx="23" cy="25" r="8.5" fill="#0b7965"/><path d="m19 25 3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ウェブオートラボ<small>制作例</small></div>
+<div class="cluster">
+<a id="openRules" class="btn plain" href="#rules"><svg class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#book"/></svg>検品ルール</a>
+<a class="btn primary" href="inspection.xlsx" download="商品検品表_初回.xlsx" aria-label="初回の検品表をダウンロード（Excel）"><svg class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><use href="#down"/></svg><span>初回検品表<span class="wide">を保存</span>（Excel）</span></a>
+</div></div></header>
+<main class="wrap">
+<section class="overview" aria-labelledby="title">
+<div><p class="tagline">文具メーカーの商品台帳<span>架空データ</span></p>
+<h1 id="title">EC商品データの検品</h1>
+<p class="lead">商品を選ぶと保留理由と修正例が分かります。回答例を使って再検品できます。</p></div>
+<div class="summary"><div class="boxrow">
+<span class="metric ok"><svg aria-hidden="true" class="ico" fill="none" stroke="currentColor" stroke-width="2"><use href="#tick"/></svg>取込候補 <strong id="pass">3</strong>件</span>
+<span class="metric warn"><svg aria-hidden="true" class="ico" fill="none" stroke="currentColor" stroke-width="2"><use href="#alert"/></svg>要確認 <strong id="hold">5</strong>件</span></div>
+<div class="meter" aria-hidden="true"><div class="yes" id="yes" style="flex:3"></div><div id="no" class="no" style="flex:5"></div></div>
+<div class="boxrow muted"><span>元台帳 8件</span><span id="stage">初回の検品結果</span></div></div>
+</section>
+<noscript>この見本の操作にはJavaScriptが必要です。初回の検品結果はExcelとCSVで確認できます。</noscript>
+<div class="layout">
+<section class="panel" id="catalog" aria-label="商品一覧" tabindex="-1">
+<div class="tabbar" role="group" aria-label="表示するデータ">
+<button id="tab0" class="tab" aria-pressed="false" aria-controls="rows">元台帳 <span class="count">8</span></button>
+<button id="tab1" class="tab" aria-pressed="false" aria-controls="rows">取込候補 <span class="count">3</span></button>
+<button id="tab2" class="tab" aria-pressed="true" aria-controls="rows">要確認 <span class="count">5</span></button>
+</div>
+<p class="original" id="original" hidden>この一覧は初回の値と判定です。回答後の結果は「取込候補」と「要確認」で確認できます。</p>
+<div class="grid head" aria-hidden="true"><span>元No.</span><span>商品名</span><span>品番</span><span class="num">税込価格</span><span class="num">在庫</span><span class="status" id="reason">保留理由</span><span></span></div>
+<div id="rows"></div>
+<p class="caption" id="caption">元No.は見出しを除いた、元台帳の明細番号です。</p>
+</section>
+<section class="panel" id="inspector" aria-labelledby="detail" tabindex="-1">
+<div class="sectiontop"><span class="kicker" id="context">検品の詳細</span><button class="minor" id="reset" disabled><svg class="ico" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><use href="#undo"/></svg>初期化</button></div>
+<div id="detailBody"></div>
+<div class="row"><button id="return" class="minor mobile"><svg class="ico" aria-hidden="true" stroke="currentColor" stroke-width="1.8" fill="none"><use href="#back"/></svg>商品一覧に戻る</button></div>
+</section>
+</div>
+<div class="sr" id="live" role="status" aria-atomic="true"></div>
+<section class="panel downloads" aria-labelledby="files">
+<div class="sectiontop"><h2 id="files">納品ファイルの見本</h2><span class="muted">CSVは画面の再検品結果を反映します。</span></div>
+<div class="download-grid">
+<a class="file excel" id="xlsx" href="inspection.xlsx" download="商品検品表_初回.xlsx"><span class="filetype">XLSX</span><span><b>初回の検品表・回答欄</b><small>全8件の初回判定を収録</small></span></a>
+<a class="file" id="readyFile" href="ready.csv" download="ready.csv"><span class="filetype">CSV</span><span><b>取込候補 <span id="csvOk">3件</span></b><small id="readyDesc">整形済みの商品データ</small></span></a>
+<a class="file" id="reviewFile" href="review.csv" download="review.csv"><span class="filetype">CSV</span><span><b>要確認 <span id="csvHold">5件</span></b><small id="reviewDesc">元No.・商品情報・保留理由</small></span></a>
+</div>
+<p class="fine">CSVはUTF-8（BOM付き）です。Excelでは「データ」からCSVを読み込み、品番列を文字列に指定してください。先頭の0を保持できます。</p>
+<details class="peek"><summary>保存前にCSVの内容を見る</summary>
+<h3 id="readyTitle">取込候補</h3><pre id="rawReady" aria-labelledby="readyTitle"></pre>
+<h3 id="reviewTitle">要確認</h3><pre id="rawReview" aria-labelledby="reviewTitle"></pre>
+<p class="fine">「元データ番号」は上の一覧の「元No.」と同じです。価格には桁区切りと円記号を含めません。</p></details>
+</section>
+<details id="rules" class="panel"><summary>検品ルールと納品範囲</summary>
+<div class="rules">
+<div><h3>元台帳の読み方</h3><p>入力は「品番・品名・税込価格・在庫数」の4列、1書式50件までを想定。元No.は見出しを除いた明細の通し番号です。画面の元台帳は初期状態のまま保持します。</p></div>
+<div><h3>品番と品名</h3><p>この例では1品番を1種類として扱い、色違いで同じ品番がある場合は両方を保留します。品名前後の空白は取り除きます。表計算ソフトで数式と解釈され得る先頭記号は確認し、要確認CSVには「【文字列】」を付けます。</p></div>
+<div><h3>価格・在庫・出力列</h3><p>税込価格の桁区切りを外し、空欄と0円は保留。在庫は0以上の整数とします。取込候補CSVの列順は product_id、product_name、price_jpy、stock です。画面の価格は読みやすいよう円表示にしています。</p></div>
+<div><h3>この見本で分かること</h3><p>架空の8件を使った移行準備の例です。回答例は仮定で、実際には発注者に品番や価格を確認します。特定モールの取込形式ではありません。管理画面への接続・商品登録・在庫更新は行いません。</p></div>
+</div></details>
+<footer><span>ウェブオートラボ　／　自主制作・AI使用</span><span>再検品はブラウザ内で完結します。再読み込みで回答例をリセットします。</span></footer>
+</main>
+<script>const dataset={"source":[["00101","木製ペントレー","2,400","12"],["00102","真鍮クリップ","1,200","0"],["00103"," 便箋セット（白） ","680","24"],["00104","一筆箋（青）","450","8"],["00104","一筆箋（緑）","450","6"],["00105","封筒セット","","10"],["00106","卓上カレンダー","0","5"],["00107","+限定色ノート","950","9"]],"variants":[{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"]],"review":[[4,"00104","一筆箋（青）","450","8","品番が重複"],[5,"00104","一筆箋（緑）","450","6","品番が重複"],[6,"00105","封筒セット","","10","税込価格が空欄"],[7,"00106","卓上カレンダー","0","5","税込価格が0円"],[8,"00107","【文字列】+限定色ノート","950","9","品名が数式開始記号で始まる"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[4,"00104-BL","一筆箋（青）","450","8"],[5,"00104-GR","一筆箋（緑）","450","6"]],"review":[[6,"00105","封筒セット","","10","税込価格が空欄"],[7,"00106","卓上カレンダー","0","5","税込価格が0円"],[8,"00107","【文字列】+限定色ノート","950","9","品名が数式開始記号で始まる"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[6,"00105","封筒セット","520","10"]],"review":[[4,"00104","一筆箋（青）","450","8","品番が重複"],[5,"00104","一筆箋（緑）","450","6","品番が重複"],[7,"00106","卓上カレンダー","0","5","税込価格が0円"],[8,"00107","【文字列】+限定色ノート","950","9","品名が数式開始記号で始まる"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[4,"00104-BL","一筆箋（青）","450","8"],[5,"00104-GR","一筆箋（緑）","450","6"],[6,"00105","封筒セット","520","10"]],"review":[[7,"00106","卓上カレンダー","0","5","税込価格が0円"],[8,"00107","【文字列】+限定色ノート","950","9","品名が数式開始記号で始まる"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[7,"00106","卓上カレンダー","880","5"]],"review":[[4,"00104","一筆箋（青）","450","8","品番が重複"],[5,"00104","一筆箋（緑）","450","6","品番が重複"],[6,"00105","封筒セット","","10","税込価格が空欄"],[8,"00107","【文字列】+限定色ノート","950","9","品名が数式開始記号で始まる"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[4,"00104-BL","一筆箋（青）","450","8"],[5,"00104-GR","一筆箋（緑）","450","6"],[7,"00106","卓上カレンダー","880","5"]],"review":[[6,"00105","封筒セット","","10","税込価格が空欄"],[8,"00107","【文字列】+限定色ノート","950","9","品名が数式開始記号で始まる"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[6,"00105","封筒セット","520","10"],[7,"00106","卓上カレンダー","880","5"]],"review":[[4,"00104","一筆箋（青）","450","8","品番が重複"],[5,"00104","一筆箋（緑）","450","6","品番が重複"],[8,"00107","【文字列】+限定色ノート","950","9","品名が数式開始記号で始まる"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[4,"00104-BL","一筆箋（青）","450","8"],[5,"00104-GR","一筆箋（緑）","450","6"],[6,"00105","封筒セット","520","10"],[7,"00106","卓上カレンダー","880","5"]],"review":[[8,"00107","【文字列】+限定色ノート","950","9","品名が数式開始記号で始まる"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[8,"00107","限定色ノート","950","9"]],"review":[[4,"00104","一筆箋（青）","450","8","品番が重複"],[5,"00104","一筆箋（緑）","450","6","品番が重複"],[6,"00105","封筒セット","","10","税込価格が空欄"],[7,"00106","卓上カレンダー","0","5","税込価格が0円"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[4,"00104-BL","一筆箋（青）","450","8"],[5,"00104-GR","一筆箋（緑）","450","6"],[8,"00107","限定色ノート","950","9"]],"review":[[6,"00105","封筒セット","","10","税込価格が空欄"],[7,"00106","卓上カレンダー","0","5","税込価格が0円"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[6,"00105","封筒セット","520","10"],[8,"00107","限定色ノート","950","9"]],"review":[[4,"00104","一筆箋（青）","450","8","品番が重複"],[5,"00104","一筆箋（緑）","450","6","品番が重複"],[7,"00106","卓上カレンダー","0","5","税込価格が0円"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[4,"00104-BL","一筆箋（青）","450","8"],[5,"00104-GR","一筆箋（緑）","450","6"],[6,"00105","封筒セット","520","10"],[8,"00107","限定色ノート","950","9"]],"review":[[7,"00106","卓上カレンダー","0","5","税込価格が0円"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[7,"00106","卓上カレンダー","880","5"],[8,"00107","限定色ノート","950","9"]],"review":[[4,"00104","一筆箋（青）","450","8","品番が重複"],[5,"00104","一筆箋（緑）","450","6","品番が重複"],[6,"00105","封筒セット","","10","税込価格が空欄"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[4,"00104-BL","一筆箋（青）","450","8"],[5,"00104-GR","一筆箋（緑）","450","6"],[7,"00106","卓上カレンダー","880","5"],[8,"00107","限定色ノート","950","9"]],"review":[[6,"00105","封筒セット","","10","税込価格が空欄"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[6,"00105","封筒セット","520","10"],[7,"00106","卓上カレンダー","880","5"],[8,"00107","限定色ノート","950","9"]],"review":[[4,"00104","一筆箋（青）","450","8","品番が重複"],[5,"00104","一筆箋（緑）","450","6","品番が重複"]]},{"ready":[[1,"00101","木製ペントレー","2400","12"],[2,"00102","真鍮クリップ","1200","0"],[3,"00103","便箋セット（白）","680","24"],[4,"00104-BL","一筆箋（青）","450","8"],[5,"00104-GR","一筆箋（緑）","450","6"],[6,"00105","封筒セット","520","10"],[7,"00106","卓上カレンダー","880","5"],[8,"00107","限定色ノート","950","9"]],"review":[]}],"headers":[["品番","品名","税込価格","在庫数"],["product_id","product_name","price_jpy","stock"],["元データ番号","品番","品名","税込価格","在庫数","保留理由"]]};
+'use strict';
+const $=id=>document.getElementById(id);
+const icon=(id,css='')=>'<svg aria-hidden="true" class="ico '+css+'" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#'+id+'"/></svg>';
+const count=n=>n+'件';
+const yen=n=>n===''?'空欄':Number(String(n).replaceAll(',','')).toLocaleString('ja-JP')+'円';
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const noteIcon=(blue)=>'<rect x="11" y="6.5" width="25" height="35" rx="2" fill="#fffffa" stroke="'+(blue?'#42719d':'#508470')+'"/><rect x="11" y="6" width="25" height="7" rx="1" fill="'+(blue?'#5785b6':'#549b82')+'"/><path d="M16 19H31 M16 24H31 M16 29H31" stroke="#c8d0d0"/><circle cx="29" cy="35" r="2.7" fill="'+(blue?'#5785b6':'#549b82')+'"/>';
+const pictures=[
+'<rect x="4" y="12" width="40" height="24" rx="6" fill="#c59565" stroke="#935d35"/><rect x="7" y="15" width="34" height="17" rx="4" fill="#f4dab4" stroke="#a67141"/><path d="M12 20H34M13 28H29" stroke="#d5ae78"/><path d="M12 24H34" stroke="#945031" stroke-width="2.5"/>',
+'<path d="M20 20V11C20 4 29 4 29 11V20M25 20V11C25 3 35 3 35 12V20" stroke="#92682e" fill="none" stroke-width="1.7"/><path d="M10 23H38L34 37H14Z" fill="#b88643" stroke="#936a2a"/><rect x="8" y="18" width="32" height="6" rx="2" fill="#ecd999" stroke="#ad8947"/><path d="M16 34H32" stroke="#e2be7c" stroke-width="2"/>',
+'<path d="M9 12H34V41H9Z" stroke="#a0a7a5" fill="#e0e7ed"/><rect x="14" y="6" width="24" height="31" fill="#fff" stroke="#7792a6"/><path d="M18 14H34M18 19H34M18 24H34M18 29H29" stroke="#a5bbcd"/>',
+noteIcon(true),noteIcon(false),
+'<rect x="4" y="12" width="40" height="25" rx="2" fill="#edd5b3" stroke="#ae794c"/><path d="M5 36L23 22 43 36" stroke="#af8557" fill="#f6e5c6"/><path d="M5 13L24 28 43 13" stroke="#ae794c" fill="#fff0d7"/>',
+'<path d="M10 15L4 39H32L41 32" fill="#ce8267" stroke="#9b4d39"/><rect x="10" y="10" width="31" height="25" rx="2" fill="#fff8ee" stroke="#a45e48"/><path d="M10 16H41" stroke="#c36c4d" stroke-width="5"/><path d="M16 7V13 M24 7V13 M33 7V13" stroke="#444f56" stroke-width="2"/><path d="M17 23H35 M17 28H29" stroke="#ac816e" stroke-width="2" stroke-dasharray="3,3"/>',
+'<rect x="10" y="6" width="28" height="36" rx="3" fill="#d6c9df" stroke="#665476"/><rect x="10" y="6" width="5" height="36" rx="2" fill="#685480"/><rect x="18" y="13" width="16" height="9" rx="1" fill="#fffdf6"/><path d="M21 17.5H31" stroke="#977caa"/><path d="M31 36V44L28 41 25 44V36" fill="#956174"/>'
+];
+const art=n=>'<svg aria-hidden="true" class="art" viewBox="0 0 48 48"><rect x=".5" y=".5" width="47" height="47" rx="10" fill="'+['#f9f1e6','#f9f4e3','#edf2f7','#e8f1fc','#e8f4ed','#f9f1e4','#fbefea','#f0edf7'][n-1]+'"/><g transform="rotate(-7 24 24)">'+pictures[n-1]+'</g></svg>';
+const groups=[
+ {ids:[4,5],col:0,label:'品番重複',subject:'色違いの2点が同じ品番です',note:'青と緑の一筆箋に「00104」が付いています。別々に在庫を扱えるよう、両方を保留しました。',ask:'色別に使う品番をご指定ください。',caption:'色ごとに品番を分けた例'},
+ {ids:[6],col:2,label:'価格空欄',subject:'封筒セットの価格が空欄です',note:'空欄のまま登録したり、他の商品の価格で補ったりせず、確認に回しました。',ask:'販売する税込価格をお知らせください。',caption:'価格の回答を受けた例'},
+ {ids:[7],col:2,label:'価格0円',subject:'卓上カレンダーが0円です',note:'在庫は5点ありますが、この例では有料商品のみを対象とするため保留しました。',ask:'無料配布品か、販売価格の入力漏れかをご確認ください。',caption:'有料商品と確認できた例'},
+ {ids:[8],col:1,label:'先頭記号',subject:'品名が「+」で始まります',note:'表計算ソフトで数式として読まれる可能性があります。要確認CSVでは先頭に「【文字列】」を付け、元台帳は変更しません。',ask:'先頭の「+」が正式な品名の一部かご確認ください。',caption:'記号は不要と確認できた例'}
+];
+const baseNotes=[
+ ['価格の桁区切りを外しました','「2,400」を半角数字の「2400」に整えました。品番の先頭の0は残しています。','桁区切り除去'],
+ ['在庫0をそのまま残しました','在庫0は入力済みの有効な値です。価格0円や価格の空欄とは区別して扱います。','在庫0を保持'],
+ ['品名の前後を整えました','品名の前後にあった半角の空白だけを取り除きました。品番や価格は変更していません。','空白除去']
+];
+const groupFor=n=>groups.findIndex(g=>g.ids.includes(n));
+const source=dataset.source, variants=dataset.variants, headers=dataset.headers;
+const readyRow=(mask,n)=>variants[mask].ready.find(r=>r[0]===n)?.slice(1);
+const smallScreen=()=>window.matchMedia('(max-width:980px)').matches;
+let mask=0, view=['#list0','#list1','#list2'].indexOf(location.hash), selected=4; 
+if(view<0)view=2;
+function shown(){
+ if(!view)return source.map((_,i)=>i+1);
+ return (view===1?variants[mask].ready:variants[mask].review).map(r=>r[0]);
+}
+function rowButton(n){
+ const orig=source[n-1], corrected=readyRow(mask,n), g=groupFor(n), active=selected===n;
+ const [sku,name,price,qty]=view===1?corrected:orig;
+ const flag=view===0?!!readyRow(0,n):!!corrected;
+ const state=flag?(g<0?baseNotes[n-1][2]:'回答反映'):groups[g].label;
+ const bg=flag?'ok':'warn',showPrice=yen(price);
+ const title='元No.'+n+'　'+name+'　品番 '+sku+'　税込価格 '+showPrice+'　在庫 '+qty+'　'+state+'　詳細を見る';
+ return '<button class="grid recordBtn" data-no="'+n+'" aria-label="'+esc(title)+'" aria-controls="inspector" aria-pressed="'+active+'">'+
+ '<span class="rid">'+n+'</span><span class="item">'+art(n)+'<span class="name">'+esc(name.trim())+'</span></span><span class="sku">'+esc(sku)+'</span>'+
+ '<span class="num yen'+(price===''||price==='0'?' warn':'')+'">'+showPrice+'</span><span class="num qty">'+qty+'</span>'+
+ '<span class="status"><span class="pill '+bg+'">'+icon(flag?'tick':'alert')+state+'</span></span>'+icon('next','arrow')+'</button>';
+}
+function csvFor(m,v){
+ const data=variants[m], output=v===1?data.ready.map(r=>r.slice(1)):data.review;
+ return '\uFEFF'+[headers[v],...output].map(r=>r.map(a=>'"'+String(a).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
+}
+function updateFile(id,v,rows){
+ const link=$(id);
+ if(link.href.startsWith('blob:'))URL.revokeObjectURL(link.href);
+ const stem=v===1?'ready':'review';
+ link.href=mask?URL.createObjectURL(new Blob([csvFor(mask,v)],{type:'text/csv;charset=utf-8'})):stem+'.csv';
+ link.download=mask?stem+'-example-'+mask+'.csv':stem+'.csv';
+ $(v===1?'csvOk':'csvHold').textContent=count(rows);
+}
+function compare(label,old,next){
+ return '<div class="change">'+esc(label)+'</div><div class="diff"><span>'+esc(old)+'</span>'+icon('move')+'<strong>'+esc(next)+'</strong></div>';
+}
+function card(head,body){
+ return '<div class="reviewbox"><div class="sectiontop"><b>'+head+'</b></div>'+body+'</div>';
+}
+function describe(){
+ const n=selected,g=groupFor(n), group=groups[g], done=g>=0&&!!(mask&(1<<g));
+ const c=$('context'), host=$('detailBody');
+ c.textContent='検品の詳細　／　元No. '+(group?group.ids.join('・'):n);
+ if(g<0){
+  const orig=source[n-1],clean=readyRow(0,n);
+  const visible=value=>value.replace(/^ | $/g,'␣');
+  const parts=headers[0].map((key,i)=>compare(key,visible(orig[i]),clean[i])).join('');
+  host.innerHTML='<h2 id="detail">'+baseNotes[n-1][0]+'</h2><p class="copy">'+baseNotes[n-1][1]+'</p>'+
+    card('元台帳　→　取込候補CSV',parts)+(n===3?'<p class="muted">␣ は半角の空白を表します。</p>':'');
+  return;
+ }
+ const pairs=group.ids.map(i=>{
+  const old=source[i-1],sample=readyRow(15,i),k=group.col;
+  return compare('No. '+i+'　'+old[1],k===2?yen(old[k]):old[k],k===2?yen(sample[k]):sample[k]);
+ }).join('');
+ let html='<h2 id="detail">'+(done?group.caption:group.subject)+'</h2>';
+ if(done){
+  html+='<div class="feedback">'+icon('tick')+'<span>回答例を反映し、'+count(group.ids.length)+'を取込候補に移しました。</span></div>';
+  html+=card('元台帳　→　回答反映後',pairs);
+  if(mask===15)html+='<p class="desc">全8件が取込候補です。結果は下のCSVで確認できます。</p>';
+  html+='<div id="action">'+(mask===15?'<a class="btn primary" href="#files">納品ファイルを見る</a>':'<button id="continue" class="btn primary">次の要確認商品を見る'+icon('move')+'</button>')+'</div>'+
+    '<div class="row"><button class="minor" id="revert">'+icon('undo')+'この回答を取り消す</button></div>';
+ }else{
+  html+='<p class="copy">'+group.note+'</p><p class="question">'+group.ask+'</p>'+card('回答例　／　'+group.caption,pairs)+
+   '<div id="action"><button id="apply" class="btn primary">この回答例で再検品する'+icon('move')+'</button></div><p class="sidenote">架空の回答を使います。元台帳は変わりません。</p>';
+ }
+ host.innerHTML=html;
+ if($('apply'))$('apply').onclick=()=>resolve(g,true);
+ if($('revert'))$('revert').onclick=()=>resolve(g,false);
+ if($('continue'))$('continue').onclick=()=>{
+  view=2;selected=variants[mask].review[0][0];
+  render('次の確認項目を表示しました。');showDetail();
+ };
+}
+function showDetail(){
+ const panel=$('inspector');panel.focus({preventScroll:true});
+ if(smallScreen()||panel.getBoundingClientRect().top<0)panel.scrollIntoView({block:'start'});
+}
+function listFocus(){
+ const b=document.querySelector('.recordBtn[aria-pressed="true"]')||$('tab'+view);
+ b.focus({preventScroll:true});b.scrollIntoView({block:'center',inline:'nearest'});
+}
+function resolve(g,add){
+ mask=add?mask|(1<<g):mask&~(1<<g);
+ view=add?1:2;selected=groups[g].ids[0];
+ render(add?'回答例を反映しました。':'回答例を取り消しました。');showDetail();
+}
+function render(message=''){
+ const val=variants[mask], pn=val.ready.length, hn=val.review.length;
+ if(view===2&&!hn){view=1}
+ const ids=shown();
+ if(!ids.includes(selected))selected=ids[0];
+ for(const i of [0,1,2]){
+  const t=$('tab'+i);
+  t.setAttribute('aria-pressed',String(view===i));
+  t.querySelector('.count').textContent=[8,pn,hn][i];
+ }
+ $('tab2').disabled=!hn;
+ $('pass').textContent=pn;$('hold').textContent=hn;
+ $('yes').style.flex=pn;$('no').style.flex=hn;$('no').hidden=!hn;
+ $('stage').textContent=mask?'回答例を反映　'+mask.toString(2).replaceAll('0','').length+' / 4項目':'初回の検品結果';
+ $('reset').disabled=mask===0;
+ $('original').hidden=!(view===0&&mask!==0);
+ $('rawReady').textContent=csvFor(mask,1).slice(1);
+ $('rawReview').textContent=csvFor(mask,2).slice(1);
+ $('reason').textContent=['初回判定','整形・確認','保留理由'][view];
+ $('rows').innerHTML=ids.map(rowButton).join('');
+ $('caption').innerHTML=icon('alert')+['元台帳は初回の値です。品名前後の空白は詳細で確認できます。','元No.は照合用です。取込候補CSVには品番・品名・価格・在庫の4列を出力します。','元No.は見出しを除いた元台帳の明細番号です。品番重複は両方を保留します。'][view];
+ $('reviewDesc').textContent=hn?'元No.・商品情報・保留理由':'保留なし。見出し行のみ';
+ updateFile('readyFile',1,pn);updateFile('reviewFile',2,hn);
+ describe();
+ if(message)$('live').textContent=message+'取込候補'+count(pn)+'、要確認'+count(hn)+'。'+$('detail').textContent;
+}
+for(const v of [0,1,2]){
+ $('tab'+v).onclick=()=>{
+  view=v;
+  render(['元台帳','取込候補','要確認'][v]+'を表示。');
+ };
+}
+$('rows').addEventListener('click',e=>{
+ const trigger=e.target.closest('.recordBtn');if(!trigger)return;
+ selected=Number(trigger.dataset.no);
+ for(const b of $('rows').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===trigger));
+ describe();$('live').textContent='元No.'+selected+'。'+$('detail').textContent;
+ if(smallScreen()||e.detail===0||$('inspector').getBoundingClientRect().top<0)showDetail();
+});
+$('return').onclick=listFocus;
+$('reset').onclick=()=>{mask=0;view=2;selected=4;render('初回の状態に戻しました。');listFocus()};
+$('openRules').onclick=()=>{$('rules').open=true};
+for(const id of ['xlsx','readyFile','reviewFile'])$(id).insertAdjacentHTML('beforeend',icon('down'));
+render();
+</script>
+</body>
+</html>
