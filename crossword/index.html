@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>雪の日のクロスワード｜ウェブオートラボ</title>
+<style>
+:root{--paper:#F8F5EE;--ink:#123453;--red:#C44129;--ice:#DBEBF4;--rule:#12345340;--mincho:"Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif JP",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic Medium",Meiryo,sans-serif;font-size:16px;line-height:1.55}
+main,footer{width:min(1056px,92%);margin:auto}
+button,a,input{color:inherit;font:inherit}
+button{background:none;border:none;padding:0;cursor:pointer}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+a{text-underline-offset:4px}
+a:hover,button:hover{color:var(--red)}
+header{display:flex;align-items:center;justify-content:space-between;position:relative;border-bottom:2px solid var(--ink);padding:22px 0 17px}
+.kicker{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.17em;font-weight:bold}
+.kicker b{color:var(--red)}
+.kicker i{height:1px;width:32px;background:var(--red)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--mincho);font-weight:700}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.3;letter-spacing:.05em;margin:5px 0 0}
+header svg{width:30%;height:auto;max-height:115px;position:absolute;bottom:0;right:0}
+.lead{padding:14px 0 19px;font-size:15px}
+.layout{display:grid;grid-template-columns:minmax(340px,43%) minmax(0,1fr);gap:clamp(28px,5vw,68px);align-items:start}
+#board{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);aspect-ratio:1;gap:1.5px;padding:2px;background:var(--ink);container-type:inline-size}
+.cell{position:relative;min-width:0;background:#fff}
+.cell.inWord{background:var(--ice)}
+.cell.current{background:#fff;box-shadow:inset 0 0 0 3px var(--red)}
+.cell input{display:block;position:absolute;inset:0;width:100%;height:100%;border:none;border-radius:0;background:none;text-align:center;outline:none;font:600 38px/1 "Yu Gothic","Hiragino Sans",sans-serif;font-size:9.3cqw;padding:5% 0 0;caret-color:var(--red);cursor:text;appearance:none}
+.num,.letter,.mark{position:absolute;line-height:1;pointer-events:none;font:600 14px/1 Georgia,serif;font-size:3.5cqw;z-index:1}
+.num{left:8%;top:7%}
+.letter{right:7%;top:7%;color:var(--red)}
+.mark{right:6%;bottom:5%;color:var(--red);font-family:sans-serif;font-weight:bold}
+.mark.ok{color:var(--ink)}
+#active{display:flex;align-items:center;gap:13px;min-height:74px;font-size:15px;padding:9px 0;border-bottom:1px solid var(--rule)}
+#dir{border:1px solid var(--ink);padding:7px 9px;min-width:94px;white-space:nowrap;font-weight:bold}
+#dir:hover{border-color:var(--red)}
+.actions{display:flex;justify-content:space-between;gap:7px;padding-top:14px;align-items:center}
+.actions button{font-weight:bold;min-height:43px;font-size:15px;padding:0 8px}
+#check{color:white;background:var(--ink);padding:0 20px}
+#check:not(:disabled):hover{background:var(--red)}
+button:disabled{opacity:.48;cursor:default}
+#status{font-size:14px;line-height:1.5;margin-top:10px;min-height:1.5em}
+.clues h2{display:flex;align-items:center;gap:.55em;font-size:21px;letter-spacing:.06em;margin-bottom:5px}
+.clues h2:after{content:"";background:var(--rule);height:1px;flex:1;margin-left:8px}
+.clues h2 span{color:var(--red);font:bold 20px/1 sans-serif}
+.clues section+section{margin-top:17px}
+.hint{display:flex;gap:10px;text-align:left;align-items:baseline;min-height:34px;line-height:1.5;padding:5px 6px;width:100%;font-size:clamp(14px,1.5vw,16px)}
+.hint b{color:var(--red);font:bold 18px/1.2 Georgia,serif;min-width:1.4em;text-align:center}
+.hint[aria-current=true]{background:var(--ice);box-shadow:inset 3px 0 var(--red);font-weight:bold}
+.final{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-top:17px;border-top:1px solid var(--ink)}
+.final h3{font-size:20px;letter-spacing:.07em}
+.final p{font-size:14px}
+#phrase{display:flex;gap:4px}
+#phrase span{display:grid;place-items:center;background:white;border-bottom:2px solid var(--ink);position:relative;width:clamp(42px,5vw,54px);aspect-ratio:1;padding-top:6px;font-size:24px;font-weight:bold}
+#phrase b{position:absolute;top:2px;left:3px;font:600 12px/1 Georgia,serif;color:var(--red)}
+footer{margin-top:22px;border-top:1px solid var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0 26px;font-size:13px}
+footer nav{display:flex;gap:12px 18px;font-size:14px;flex-wrap:wrap}
+footer strong{margin-right:18px;letter-spacing:.08em}
+@media(max-width:850px){
+.layout{grid-template-columns:42% 1fr;gap:22px}
+.final{flex-wrap:wrap}#check{padding:0 10px}.actions button{padding:0 3px;font-size:14px}
+}
+@media(max-width:730px){
+main,footer{max-width:500px;width:91%}
+header{padding:19px 0 12px}
+header svg{width:28%;bottom:0}
+h1{font-size:clamp(21px,6vw,31px);letter-spacing:0}
+.kicker{font-size:11px;gap:7px}
+.kicker i{width:20px}
+.lead{font-size:14px;padding:12px 0 14px}
+.layout{display:block}
+#active{min-height:70px;font-size:14px;gap:10px}
+#dir{min-width:84px;padding:9px 5px}
+.actions{padding-top:12px}
+.actions button{font-size:15px}
+#check{padding:0 14px}
+#status{margin:8px 0 13px}
+.hint{font-size:15px;min-height:42px;padding:8px 4px}
+.final{gap:9px}.final h3{font-size:18px}.final p{font-size:13px}
+#phrase span{width:clamp(38px,10vw,50px)}
+footer{display:block;font-size:12px}
+footer nav{margin:0 0 18px}
+footer strong{margin-right:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <div class="kicker"><b>冬の号</b><i></i>ことば遊び</div>
+    <h1>雪の日のクロスワード</h1>
+  </div>
+  <svg viewBox="0 0 340 120" fill="none" aria-hidden="true">
+    <circle fill="#C44129" cx="224" cy="52" r="28"/>
+    <path fill="#DBEBF4" d="M0 120Q38 100 71 97Q104 93 144 74Q160 66 187 79Q221 92 259 88Q306 84 340 99V120Z"/>
+    <path fill="#fff" d="M40 120Q111 109 147 97Q171 89 198 94Q238 103 280 95T340 85V120Z"/>
+    <defs><g id="pine" fill="#123453">
+      <path d="M0 0L-10 23H-6L-15 37H-9L-20 55Q0 58 20 55L9 37H15L6 23H10Z"/>
+      <path d="M-2 49H2V65H-2Z"/>
+      <path d="M-10 23L0 0L10 23L1 17Z" fill="#fff"/>
+      <path d="M-15 37L-6 23L-9 33L-1 30Z" fill="#DBEBF4"/>
+    </g></defs>
+    <use href="#pine" transform="translate(304 22) scale(1.2)"/>
+    <use href="#pine" transform="translate(278 44) scale(.9)"/>
+    <use href="#pine" transform="translate(98 64) scale(.7)"/>
+    <use href="#pine" transform="translate(78 78) scale(.45)"/>
+    <path fill="#123453" d="M136 83H187V106H136Z M143 65H150V81H143Z"/>
+    <path fill="#F8F5EE" d="M157 63L190 84H125Z"/>
+    <path d="M126 84L156 63L187 84M125 84H192" stroke="#123453" stroke-width="2.6"/>
+    <path d="M144 91H153V99H144Z M164 91H173V99H164Z" fill="#F8F5EE"/>
+    <path d="M57 120Q124 97 171 106T253 120" fill="#DBEBF4"/>
+    <path d="M146 61C141 51 163 56 157 43Q154 37 161 34" stroke="#123453" opacity=".45" stroke-width="2"/>
+    <g fill="#123453" opacity=".44"><circle cx="45" cy="64" r="2.3"/><circle cx="87" cy="39" r="1.6"/><circle cx="124" cy="21" r="2.6"/><circle cx="289" cy="19" r="2"/><circle cx="324" cy="52" r="2.4"/><circle cx="186" cy="45" r="2"/><circle cx="123" cy="56" r="1.6"/><circle cx="263" cy="63" r="2.5"/></g>
+  </svg>
+</header>
+<p class="lead">白いマスに、かなを一文字ずつ入れましょう。同じマスをもう一度押すと、ヨコとタテが切り替わります。</p>
+<noscript>このパズルを遊ぶにはJavaScriptを有効にするか、下の「問題面 PNG」をご利用ください。</noscript>
+<div class="layout">
+  <section aria-label="クロスワードの盤面">
+    <div id="board"></div>
+    <div id="active"><button id="dir" type="button" aria-label="ヨコとタテを切り替える"></button><span id="cue" aria-live="polite"></span></div>
+    <div class="actions">
+      <button id="check">答え合わせ</button>
+      <button id="reset">やり直し</button>
+      <button id="reveal">答えを表示</button>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+  <div class="clues">
+    <section><h2><span>→</span>ヨコのカギ</h2><div id="across"></div></section>
+    <section><h2><span>↓</span>タテのカギ</h2><div id="down"></div></section>
+    <section class="final">
+      <div><h3>冬のことば</h3><p>A から D の順に読むと？</p></div>
+      <output id="phrase" aria-label="冬のことば"></output>
+    </section>
+  </div>
+</div>
+</main>
+<footer>
+  <nav aria-label="印刷用ファイル"><a href="snow-crossword.pdf" target="_blank" rel="noopener">印刷用 PDF（A5）</a><a href="question.png" target="_blank" rel="noopener">問題面 PNG</a><a href="answer.png" target="_blank" rel="noopener">解答面 PNG</a></nav>
+  <p><strong>ウェブオートラボ</strong>自主制作見本　AI使用</p>
+</footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const answer = 'コマ■アサコ■ミカンアヒル■タ■ツクシ■フジ■タラ';
+const starts = [0,3,4,7,10,11,16,18,20,23];
+const picks = [8,1,17,24];
+const letters = 'ABCD';
+const clues = [
+  [1,1,'お正月、ひもを巻いて回すおもちゃ'],
+  [2,1,'一日の始まり。反対は夜'],
+  [4,1,'冬、こたつで皮をむいて食べる果物'],
+  [5,1,'ガーガーと鳴く、くちばしの平たい鳥'],
+  [7,1,'春の土手に顔を出す、筆に似た植物'],
+  [9,1,'日本一高い山は「○○山」'],
+  [10,1,'魚へんに雪。冬の鍋に合う魚'],
+  [1,5,'カカオから作る、茶色い飲み物'],
+  [2,5,'紅白のうち、紅が表す色'],
+  [3,5,'トナカイが引くそりに乗る「○○○クロース」'],
+  [4,5,'牛乳を英語で言うと？'],
+  [6,5,'セーターの毛をくれる、もこもこの動物'],
+  [8,5,'口の中で味を感じるところ']
+].map(([number,step,text])=>{
+  const cells=[];
+  const first=starts[number-1];
+  for(let i=first; i<25 && answer[i]!=='■'; i+=step){
+    if(step===1 && i!==first && i%5===0) break;
+    cells.push(i);
+  }
+  const button=document.createElement('button');
+  button.className='hint';
+  button.innerHTML='<b>'+number+'</b><span>'+text+'</span>';
+  $(step===1?'across':'down').append(button);
+  const clue={number,step,text,cells,button};
+  button.onclick=()=>{
+    const i=cells.find(n=>!values[n]);
+    select(i===undefined?first:i,clue,true);
+    if($('active').getBoundingClientRect().top<0) $('board').scrollIntoView({block:'center'});
+  };
+  return clue;
+});
+const fields=new Map(), values=Array(25).fill('');
+let current=0, chosen=clues[0], shown=false;
+function select(i,clue,focus=false){
+  if(!fields.has(i))return;
+  const options=clues.filter(c=>c.cells.includes(i));
+  current=i;
+  chosen=clue||options.find(c=>c.step===chosen.step)||options[0];
+  for(const [n,field] of fields){
+    field.parentElement.classList.toggle('current',n===i);
+    field.parentElement.classList.toggle('inWord',chosen.cells.includes(n));
+  }
+  for(const c of clues)c.button.setAttribute('aria-current',String(c===chosen));
+  $('dir').textContent=(chosen.step===1?'→ ヨコ ':'↓ タテ ')+chosen.number;
+  $('dir').disabled=options.length===1;
+  $('cue').textContent=chosen.text;
+  if(focus){
+    const field=fields.get(i);
+    field.focus({preventScroll:true});
+    field.select();
+  }
+}
+function switchDir(){
+  const other=clues.find(c=>c!==chosen&&c.cells.includes(current));
+  select(current,other,true);
+}
+function render(message=''){
+  for(const [i,field] of fields){
+    field.value=shown?answer[i]:values[i];
+    field.readOnly=shown;
+    field.nextElementSibling.textContent='';
+  }
+  $('phrase').innerHTML=picks.map((n,j)=>'<span><b>'+letters[j]+'</b>'+(shown?answer[n]:values[n])+'</span>').join('');
+  $('status').textContent=message;
+  $('check').disabled=shown;
+  $('reveal').textContent=shown?'入力に戻る':'答えを表示';
+}
+function typeKana(i,raw){
+  if(shown)return;
+  const kana=Array.from(raw.normalize('NFKC')).map(c=>
+    /[ぁ-ゖ]/.test(c)?String.fromCharCode(c.charCodeAt(0)+96):c
+  ).filter(c=>/[ァ-ヶー]/.test(c));
+  if(!kana.length){
+    if(!raw) values[i]='';
+    render(raw?'ひらがなかカタカナで入力してください。':'');
+    fields.get(i).select();
+    return;
+  }
+  const slots=chosen.cells, start=slots.indexOf(i);
+  for(let j=0;j<kana.length && start+j<slots.length;j++)values[slots[start+j]]=kana[j];
+  render();
+  select(slots[Math.min(slots.length-1,start+kana.length)],chosen,true);
+}
+Array.from(answer).forEach((a,i)=>{
+  const cell=document.createElement('div');
+  $('board').append(cell);
+  if(a==='■')return;
+  cell.className='cell';
+  const n=starts.indexOf(i)+1, letter=letters[picks.indexOf(i)]||'';
+  cell.innerHTML='<span class="num">'+(n||'')+'</span><span class="letter">'+letter+'</span>'+
+    '<input type="text" lang="ja" autocomplete="off" autocapitalize="none" spellcheck="false"><span aria-hidden="true" class="mark"></span>';
+  const field=cell.querySelector('input');
+  field.setAttribute('aria-label', (Math.floor(i/5)+1)+'行'+(i%5+1)+'列 '+(n?'カギ'+n:'')+' '+letter);
+  field.setAttribute('aria-describedby','cue');
+  fields.set(i,field);
+  let composing=false, flip=false, justCommitted=false;
+  field.onpointerdown=()=>{flip=document.activeElement===field&&current===i};
+  field.onfocus=()=>select(i);
+  field.onclick=()=>{
+    if(flip)switchDir();
+    else select(i,null,true);
+    flip=false;
+  };
+  field.oncompositionstart=()=>{composing=true};
+  field.oncompositionend=e=>{
+    composing=false;
+    justCommitted=true;
+    setTimeout(()=>{justCommitted=false},0);
+    if(e.data) typeKana(i,e.data);
+    else field.value=values[i];
+  };
+  field.oninput=e=>{
+    if(composing||e.isComposing)return;
+    if(justCommitted||shown){field.value=shown?answer[i]:values[i];return}
+    typeKana(i,(e.inputType||'').startsWith('delete')?'':e.data||field.value);
+  };
+  field.onkeydown=e=>{
+    if(composing||e.isComposing||e.keyCode===229)return;
+    const step={ArrowRight:1,ArrowLeft:-1,ArrowDown:5,ArrowUp:-5}[e.key];
+    if(step){
+      e.preventDefault();
+      const next=i+step;
+      if(Math.abs(step)===1&&Math.floor(next/5)!==Math.floor(i/5))return;
+      select(next,clues.find(c=>c.step===Math.abs(step)&&c.cells.includes(next)),true);
+    }else if(e.key==='Enter'||e.key===' '){
+      e.preventDefault();switchDir();
+    }else if(!shown&&(e.key==='Backspace'||e.key==='Delete')){
+      e.preventDefault();
+      const prev=chosen.cells[chosen.cells.indexOf(i)-1];
+      const target=e.key==='Backspace'&&!values[i]&&prev!==undefined?prev:i;
+      values[target]='';render();select(target,chosen,true);
+    }
+  };
+});
+$('dir').onclick=switchDir;
+$('check').onclick=()=>{
+  let empty=0,wrong=0;
+  for(const [i,field] of fields){
+    if(!values[i]){empty++;continue}
+    const correct=values[i]===answer[i],mark=field.nextElementSibling;
+    mark.textContent=correct?'○':'×';
+    mark.classList.toggle('ok',correct);
+    if(!correct)wrong++;
+  }
+  $('status').textContent=empty+wrong===0?'全問正解！ 冬のことばは「'+picks.map(i=>answer[i]).join('')+'」です。':
+    [wrong?'まちがい '+wrong+' マス':'',empty?'未入力 '+empty+' マス':''].filter(Boolean).join('　');
+};
+$('reset').onclick=()=>{
+  shown=false;values.fill('');render('最初の状態に戻しました。');select(0,clues[0]);
+};
+$('reveal').onclick=()=>{
+  shown=!shown;render(shown?'解答を表示中です。入力は残っています。':'入力に戻りました。');
+};
+render();
+select(0,clues[0]);
+</script>
+</body>
+</html>
