@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#112f48">
+<title>受付はこちら｜川辺の手帖 春の散歩会｜会場案内の表示見本</title>
+<style>
+  :root {
+    --paper: #fffaf1;
+    --ink: #112f48;
+    --pine: #216567;
+    --vermilion: #c94725;
+    --serif: "Yu Mincho", YuMincho, "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+    --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, Meiryo, "Noto Sans CJK JP", sans-serif;
+    --latin: "Helvetica Neue", Arial, sans-serif;
+    font-size: min(1vw, 1.77777778vh);
+    font-size: min(1vw, 1.77777778dvh);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100dvh;
+    display: grid; place-items: center;
+    color: var(--ink); background: #091f30;
+    font: 700 1rem/1.2 var(--sans);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  h1, p { margin: 0; }
+  svg, img { display: block; }
+  main {
+    width: min(100%, 100rem); height: 56.25rem;
+    display: flex; flex-direction: column;
+    background: var(--paper);
+    white-space: nowrap;
+  }
+  header, .brand, .when, .where, .direction { display: flex; align-items: center; }
+  header {
+    justify-content: space-between;
+    margin: 0 4.7rem; height: 9.15rem;
+    border-bottom: max(1px, .12rem) solid var(--ink);
+  }
+  .brand { gap: 1.25rem; }
+  .brand svg { width: 5.2rem; }
+  .title { font: 700 2.55rem/1.32 var(--serif); letter-spacing: .055em; }
+  .title span { margin-left: .82em; font-size: .8em; color: var(--vermilion); }
+  .edition {
+    padding-top: .27rem; font: 700 .84rem/1.2 var(--latin);
+    text-transform: uppercase; letter-spacing: .26em;
+  }
+  .when { gap: 2rem; font: 700 2.1rem/1.17 var(--latin); font-variant-numeric: tabular-nums; }
+  .when p + p { border-left: max(1px, .085rem) solid #99a5a6; padding-left: 2rem; }
+  .when small { display: block; margin-bottom: .35rem; font: 700 .99rem/1.22 var(--sans); color: var(--pine); }
+  .when [lang="en"] { margin-left: .7em; font: 700 .9em/1 var(--latin); letter-spacing: .1em; }
+  .when .day { font: 700 .72em/1 var(--sans); }
+  .direction { flex: 1; justify-content: space-between; padding: 0 4.7rem; }
+  h1 { font: 900 9.55rem/1.2 var(--sans); letter-spacing: .005em; margin-left: -.043em; }
+  .en { display: block; margin: 1rem 0 0 .055em; font: 700 5.7rem/1 var(--latin); color: var(--pine); letter-spacing: -.025em; }
+  .arrow { width: 25.25rem; color: var(--vermilion); }
+  footer { display: grid; grid-template-columns: 1fr 41.28rem; color: var(--paper); background: var(--ink); }
+  .river { width: 100%; height: 18rem; object-fit: cover; }
+  .where { position: relative; padding: 0 4.7rem 1.15rem; gap: 2.4rem; }
+  .boat { width: 7.55rem; flex: none; }
+  .distance { font: 700 3.47rem/1.05 var(--sans); }
+  .distance b { font: 700 7rem/1 var(--latin); margin-left: .24em; letter-spacing: -.045em; }
+  .distance .unit { font: 700 3.95rem/1 var(--latin); margin-left: .12em; }
+  .translation { margin-top: .56rem; font: 500 2.35rem/1.1 var(--latin); color: #c0e4df; letter-spacing: .018em; }
+  .note {
+    position: absolute; left: 4.7rem; bottom: .86rem;
+    font: 500 max(9px, .82rem)/1.2 var(--sans);
+    color: #bad1d6; letter-spacing: .085em; text-underline-offset: .24em;
+  }
+  .note:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+  @media (max-aspect-ratio: 1/1) {
+    :root { font-size: min(1vw, .47vh); font-size: min(1vw, .47svh); }
+    main { width: 100%; height: auto; min-height: 100vh; min-height: 100dvh; }
+    header { margin: 0 6vw; height: auto; flex-direction: column; }
+    .brand { padding: 4.25rem 0; gap: 3rem; }
+    .brand svg { width: 12rem; }
+    .title { font-size: max(17px, 6.18rem); }
+    .edition { font-size: max(8px, 2.15rem); padding-top: .65rem; }
+    .when { width: 100%; justify-content: center; gap: 5rem; font-size: max(16px, 5rem); padding: 3rem 0; border-top: 1px solid #9badac; }
+    .when p + p { padding-left: 5rem; }
+    .when small { margin-bottom: .65rem; font-size: max(10px, 2.68rem); }
+    .direction { display: grid; align-content: center; grid-template-columns: 1fr 36rem; gap: 4rem 1rem; padding: 6rem 6vw; }
+    h1 { display: contents; }
+    h1 .ja { font-size: 14.15vw; grid-column: 1 / -1; justify-self: center; }
+    .en { font-size: 10.52vw; margin: 0; }
+    .arrow { width: 36rem; }
+    footer { display: flex; flex-direction: column; }
+    .where { justify-content: center; gap: 4.5rem; padding: 6rem 0 10rem; }
+    .boat { width: 15rem; }
+    .distance { font-size: 6.5rem; }
+    .distance b { font-size: 13rem; }
+    .distance .unit { font-size: 7.2rem; }
+    .translation { margin-top: 1rem; font-size: 5.1rem; }
+    .river { height: min(43.6vw, 26svh); object-position: 50% 60%; }
+    .note { left: 50%; transform: translateX(-50%); bottom: 2.6rem; font-size: max(10px, 2.6rem); }
+  }
+  @media (max-aspect-ratio: 1/1) and (min-aspect-ratio: 3/4) {
+    .direction { grid-template-columns: 1fr 40rem; padding: 3.5rem 8vw; gap: 2rem; }
+    h1 .ja { font-size: 12.75vw; }
+    .en { font-size: 9vw; }
+    .arrow { width: 40rem; }
+    .river { height: 48rem; object-position: 50% 62%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 80 70" aria-hidden="true">
+        <circle cx="40" cy="24" r="22" fill="#dc613c"/>
+        <path d="M0 34H80V70H0Z" fill="#fffaf1"/>
+        <path d="M2 39Q13 33 26 39T51 39T78 39M6 50Q16 44 27 50T51 50T74 50M15 61Q20 58 28 61T50 61T65 61" fill="none" stroke="#216567" stroke-width="5.5"/>
+      </svg>
+      <div>
+        <p class="title">川辺の手帖<span>春の散歩会</span></p>
+        <p class="edition" lang="en">River Notes &nbsp; / &nbsp; Spring Walk</p>
+      </div>
+    </div>
+    <div class="when">
+      <p><small>開催日<span lang="en">DATE</span></small><time datetime="2027-04-17">2027.4.17 <span class="day">土</span></time></p>
+      <p><small>出発時刻<span lang="en">DEPARTURES</span></small><time datetime="09:00">9:00</time> ／ <time datetime="14:00">14:00</time></p>
+    </div>
+  </header>
+  <div class="direction">
+    <h1><span class="ja">受付はこちら</span><span class="en" lang="en">Check-in</span></h1>
+    <svg class="arrow" viewBox="0 0 320 260" role="img" aria-label="右へ / To the right">
+      <path d="M0 94H183L139 50 189 0 319 130 189 260 139 210 183 166H0Z" fill="currentColor"/>
+    </svg>
+  </div>
+  <footer>
+    <div class="where">
+      <svg class="boat" viewBox="0 0 108 96" aria-hidden="true">
+        <path d="M54 17V2" stroke="#fffaf1" stroke-width="5"/>
+        <path d="M57 2H84L75 9 84 16H57Z" fill="#ff9069"/>
+        <path d="M20 25H88M29 53V25M54 51V25M79 53V25" stroke="#fffaf1" stroke-width="6" fill="none"/>
+        <path d="M4 45Q54 55 104 45L86 69H22Z" fill="#fffaf1"/>
+        <path d="M2 79Q12 73 20 79T37 79T54 79T71 79T88 79T106 79M13 91Q17 88 23 91T39 91T55 91T71 91T87 91T96 91" stroke="#a2d1ce" stroke-width="4.5" fill="none"/>
+      </svg>
+      <div>
+        <p class="distance">渡し場まで <b>80</b> <span class="unit">m</span></p>
+        <p class="translation" lang="en">Ferry landing &nbsp;·&nbsp; 80 m</p>
+      </div>
+      <a class="note" href="./" aria-label="架空の表示見本。散歩会の案内に戻る">架空の表示見本</a>
+    </div>
+    <img class="river" src="river.svg" alt="">
+  </footer>
+</main>
+</body>
+</html>
